@@ -138,7 +138,23 @@
   .meter{height:6px;border-radius:6px;background:#26262c;overflow:hidden;}
   .meter > i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--brass2));}
   .scrollbox::-webkit-scrollbar{width:6px}.scrollbox::-webkit-scrollbar-thumb{background:#33333a;border-radius:6px}
-  #toast{transition:all .25s;}
+  /* ポップアップ（重ねて表示）とメッセージ履歴 */
+  #toastBox{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9500;display:flex;flex-direction:column;align-items:center;gap:6px;
+    width:max-content;max-width:min(640px,calc(100vw - 120px));pointer-events:none;}
+  .toast{pointer-events:auto;cursor:pointer;padding:.55rem 1rem;border-radius:10px;background:#1d1d22;border:1px solid var(--brass);color:var(--ink);
+    font-size:.875rem;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.55);opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s;}
+  .toast.in{opacity:1;transform:none;}
+  #toastLogBtn{position:fixed;left:12px;bottom:12px;z-index:9400;width:42px;height:42px;border-radius:50%;background:#1d1d22;border:1px solid var(--brass);
+    font-size:1.1rem;box-shadow:0 6px 18px rgba(0,0,0,.5);transition:transform .12s;}
+  #toastLogBtn:hover{transform:scale(1.08);}
+  #toastLogBadge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--red);color:#fff;
+    font-size:10px;font-weight:800;line-height:18px;text-align:center;}
+  #toastLogPanel{position:fixed;left:12px;bottom:62px;z-index:9450;width:min(420px,calc(100vw - 24px));max-height:min(60vh,520px);display:none;flex-direction:column;
+    padding:.8rem .9rem;border-radius:12px;background:#141417;border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.6);}
+  #toastLogPanel.open{display:flex;}
+  #toastLogList{overflow-y:auto;}
+  .tlog-row{display:flex;gap:.6rem;font-size:.78rem;padding:.4rem 0;border-bottom:1px solid #222228;line-height:1.5;}
+  .tlog-time{flex-shrink:0;color:var(--mute);font-variant-numeric:tabular-nums;font-size:.7rem;padding-top:.1rem;}
   .privacy{font-size:.72rem;color:#9c958a;border:1px dashed #3a3a42;border-radius:10px;padding:.55rem .75rem;background:rgba(255,255,255,.015);}
   .tag{font-size:10px;padding:.1rem .4rem;border-radius:4px;background:#23232a;color:#cfc8b8;}
   .tag.gold{background:#3a2c10;color:#f1d68e;}
@@ -211,8 +227,6 @@
   .stain.fadeaway,.roach-dead.fadeaway{transition:opacity 1.5s ease-in;opacity:0 !important;}
   @keyframes twitch{50%{transform:translate(-50%,-50%) rotate(186deg) scaleY(.3)}}
   .fixed-pop{position:fixed;transform:translateX(-50%);z-index:7070;}
-  .parasite-card.flee{animation:flee .7s ease-in forwards;}
-  @keyframes flee{to{transform:translateX(40px) skewX(-20deg);opacity:0}}
   .parasite-pop{left:50%;top:40%;}
   .parasite-pop{position:absolute;z-index:5;font-weight:800;color:#6dffa0;font-size:1.1rem;text-shadow:0 0 6px rgba(0,0,0,.8);pointer-events:none;animation:popUp 1.2s ease-out forwards;}
   @keyframes popUp{0%{transform:translateY(0) scale(.6);opacity:0}15%{transform:translateY(-6px) scale(1.2);opacity:1}100%{transform:translateY(-38px) scale(1);opacity:0}}
@@ -242,13 +256,6 @@
     animation:redDot .7s cubic-bezier(.2,1.5,.4,1) both;}
   @keyframes redDot{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}
   /* ===== 追加ウィザード ===== */
-  .wsteps{display:flex;align-items:center;gap:.25rem;flex-wrap:wrap;}
-  .wsteps:empty{display:none;}
-  .wstep{display:flex;align-items:center;gap:.35rem;font-size:.72rem;color:var(--mute);padding:.2rem .5rem;border-radius:999px;border:1px solid #2c2c33;background:#111114;}
-  .wstep b{display:inline-grid;place-items:center;width:1.15rem;height:1.15rem;border-radius:50%;background:#26262c;font-size:.65rem;}
-  .wstep.on{color:#fff;border-color:var(--brass);} .wstep.on b{background:var(--brass);color:#111;}
-  .wstep.done{color:var(--brass2);} .wstep.done b{background:#3a3220;}
-  .warrow{color:#44444c;font-size:.7rem;}
   .addtabs{display:flex;border:1px solid #3a3a42;border-radius:999px;padding:2px;background:#0f0f12;}
   .addtab{font-size:.8rem;font-weight:700;padding:.35rem .9rem;border-radius:999px;color:var(--mute);}
   .addtab.on{background:var(--brass);color:#111;}
@@ -294,7 +301,7 @@
                radial-gradient(circle at 30% 70%,rgba(150,0,12,.7) 0 12%,transparent 13%);}
   .splat i{position:absolute;border-radius:50%;background:rgba(150,0,12,.8);transform:translate(-50%,-50%);}
   @keyframes splat{0%{opacity:0;transform:rotate(var(--rot)) scale(.2)}8%{opacity:1;transform:rotate(var(--rot)) scale(1.08)}14%{transform:rotate(var(--rot)) scale(1)}70%{opacity:.85}100%{opacity:0;transform:rotate(var(--rot)) scale(1) translateY(18px)}}
-  #nkBanner{position:fixed;left:12px;bottom:12px;z-index:7200;max-width:min(520px,92vw);padding:.45rem .75rem;border-radius:10px;
+  #nkBanner{position:fixed;left:64px;bottom:12px;z-index:7200;max-width:min(520px,92vw);padding:.45rem .75rem;border-radius:10px;
     background:rgba(40,0,4,.92);border:1px solid #c4141c;color:#ffd8d8;font-size:.78rem;pointer-events:none;
     transform:translateY(160%);transition:transform .3s cubic-bezier(.2,1.4,.4,1);}
   #nkBanner.on{transform:none;}
@@ -370,11 +377,10 @@
     transform-origin:top center;border-radius:0 0 3px 3px;animation:tail 1.3s ease-in-out infinite;}
   #hachi i+i{right:22px;height:46px;animation-delay:-.6s;}
   @keyframes tail{0%,100%{transform:rotate(14deg)}50%{transform:rotate(30deg)}}
-  .white-lens{position:fixed;top:38vh;left:-360px;z-index:7000;pointer-events:none;width:320px;height:74px;border-radius:12px 30px 30px 12px;
-    background:linear-gradient(180deg,#ffffff,#e6e3dc 55%,#c9c5bb);box-shadow:0 10px 30px rgba(0,0,0,.5);animation:lensFly 2.6s ease-in-out forwards;}
-  .white-lens::before{content:"";position:absolute;right:70px;top:0;bottom:0;width:10px;background:#d7262f;}
-  .white-lens::after{content:"";position:absolute;right:-6px;top:6px;bottom:6px;width:22px;border-radius:50%;background:radial-gradient(circle,#3a5a8a,#0c1424 70%);}
-  @keyframes lensFly{0%{transform:translateX(0) rotate(-4deg)}100%{transform:translateX(calc(100vw + 420px)) rotate(3deg)}}
+  .white-lens{position:fixed;top:34vh;left:-560px;z-index:7000;pointer-events:none;width:520px;height:153px;
+    filter:drop-shadow(0 14px 18px rgba(0,0,0,.55));animation:lensFly 2.6s ease-in-out forwards;}
+  .white-lens svg{width:100%;height:100%;display:block;overflow:visible;}
+  @keyframes lensFly{0%{transform:translateX(0) translateY(0) rotate(-3deg)}50%{transform:translateX(calc(50vw + 280px)) translateY(-14px) rotate(0deg)}100%{transform:translateX(calc(100vw + 600px)) translateY(6px) rotate(2deg)}}
   /* 請求書 */
   .invoice{position:fixed;right:16px;bottom:-200px;z-index:7400;width:min(320px,90vw);pointer-events:auto;cursor:pointer;
     transition:bottom .6s cubic-bezier(.2,1.3,.4,1);}
@@ -472,6 +478,12 @@
   .solved-stamp.pop{animation:stampPop .45s cubic-bezier(.2,1.8,.4,1) both;}
   @keyframes stampPop{from{transform:rotate(-14deg) scale(2.4);opacity:0}to{transform:rotate(-14deg) scale(1);opacity:1}}
   .award.cosina{color:#b8ffd6;text-shadow:0 0 22px rgba(60,220,140,.8),0 3px 0 #0b3a22;}
+  /* レーダーのギャグ */
+  .radar-shape{min-width:0;}
+  .radar-shape .rs-name{font-size:.8rem;font-weight:800;color:var(--brass2);}
+  .radar-shape .rs-text{font-size:.72rem;color:var(--mute);line-height:1.5;margin-top:.1rem;}
+  #radar.ufo{animation:ufoSpin 9s linear infinite;}
+  @keyframes ufoSpin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body class="antialiased">
@@ -562,7 +574,6 @@
           <div class="text-sm font-bold text-[color:var(--brass2)]" id="bodyFormTitle">ボディ台帳に追加</div>
           <button data-cancel="body" id="bodyCancel" class="text-xs text-[color:var(--mute)] hover:text-white hidden">編集をキャンセル ✕</button>
         </div>
-        <div id="bodySteps" class="wsteps"></div>
         <div id="bodyStep1Extra"></div>
         <div class="fsec"><span>1</span>どんなボディ？</div>
         <div id="bodyFields" class="space-y-3"></div>
@@ -590,7 +601,6 @@
           <div class="text-sm font-bold text-[color:var(--brass2)]" id="lensFormTitle">レンズ台帳に追加</div>
           <button data-cancel="lens" id="lensCancel" class="text-xs text-[color:var(--mute)] hover:text-white hidden">編集をキャンセル ✕</button>
         </div>
-        <div id="lensSteps" class="wsteps"></div>
         <div id="lensStep1Extra"></div>
         <div class="fsec"><span>1</span>どんなレンズ？</div>
         <div id="lensFields" class="space-y-3"></div>
@@ -670,6 +680,10 @@
           <div>
             <div class="panel-title mb-2">5軸レーダー</div>
             <div class="relative h-72"><canvas id="radar"></canvas><div id="chartFallback" class="hidden absolute inset-0 flex items-center justify-center text-xs text-[color:var(--mute)]">Chart.jsを読み込めませんでした</div></div>
+            <div class="flex items-start justify-between gap-2 mt-1">
+              <div id="radarShape" class="radar-shape"></div>
+              <button type="button" id="famToggle" class="chip rk shrink-0" aria-pressed="false">👪 家計から見た図</button>
+            </div>
             <div id="axisList" class="space-y-1.5 mt-2"></div>
           </div>
         </div>
@@ -849,7 +863,18 @@
   </div>
 </div>
 
-<div id="toast"class="fixed left-1/2 -translate-x-1/2 bottom-6 z-50 px-4 py-2 rounded-lg bg-[#1d1d22] border border-[color:var(--brass)] text-sm opacity-0 pointer-events-none"></div>
+<div id="toastBox" aria-live="polite"></div>
+<button id="toastLogBtn" type="button" aria-label="メッセージ履歴を開く" title="メッセージ履歴">💬<span id="toastLogBadge" style="display:none"></span></button>
+<div id="toastLogPanel" role="dialog" aria-label="メッセージ履歴">
+  <div class="flex items-center justify-between mb-2">
+    <b class="text-sm text-[color:var(--brass2)]">💬 メッセージ履歴</b>
+    <div class="flex gap-3 text-xs">
+      <button type="button" id="toastLogClear" class="text-[color:var(--mute)] hover:text-[color:var(--red2)]">全消去</button>
+      <button type="button" id="toastLogClose" class="text-[color:var(--mute)] hover:text-white">閉じる ✕</button>
+    </div>
+  </div>
+  <div id="toastLogList" class="scrollbox pr-1"></div>
+</div>
 
 <script>
 (() => {
@@ -857,7 +882,7 @@
 /* ================= 定数 ================= */
 const STORAGE_KEY = 'cameraSN_diagnosis_v1';          // v1と同じキーを使い、中身のversionで判定・移行
 const BACKUP_KEY  = 'cameraSN_diagnosis_v1_backup';   // 移行前の生データを退避
-const SCHEMA_VERSION = 3;   // データ構造の版（アプリ表記の v0.x とは別管理）
+const SCHEMA_VERSION = 3;   // データ構造の版（アプリ表記の v1.0.0 とは別管理）
 
 const MOUNTS = [
   {v:1, l:'1マウント一筋'},
@@ -869,7 +894,7 @@ const STYLES = [
   {v:'used', l:'🔁 中古（マップ巡回）',  s:'中古'},
   {v:'loan', l:'💳 ローン・分割',        s:'ローン'},
 ];
-const buyField = {k:'buy', label:'購入スタイル（この機材を買ったとき）', opts:STYLES, cls:'brass', step:3};
+const buyField = {k:'buy', label:'購入スタイル（この機材を買ったとき）', opts:STYLES, cls:'brass'};
 /* --- ボディ --- */
 const BODY_GRADES = [
   {v:'flagship', l:'フラッグシップ / ハイエンド', s:'ハイエンド'},
@@ -1013,19 +1038,19 @@ const LEDGER = {
     key: 'bodies', noun: 'ボディ', unit: '台', btnCls: 'btn-brass',
     ranks: RANKS,
     fields: [
-      {step:1, k:'medium', virtual:true, label:'デジタル or フィルム（まずここから）', opts:MEDIA, cls:'brass',
+      {k:'medium', virtual:true, label:'デジタル or フィルム（まずここから）', opts:MEDIA, cls:'brass',
        valFn: f => isFilmF(f) ? 'film' : 'digital'},
-      {step:2, k:'grade',  label:'格・種別',       opts:BODY_GRADES, cls:'brass',
+      {k:'grade',  label:'格・種別',       opts:BODY_GRADES, cls:'brass',
        showIf: f => !f || !isFilmF(f), optsFn: () => BODY_GRADES.filter(g => g.v !== 'film')},
-      {step:1, k:'system', label:'カメラ方式',     opts:SYSTEMS,
+      {k:'system', label:'カメラ方式',     opts:SYSTEMS,
        optsFn: f => isFilmF(f) ? SYSTEMS.filter(x => x.v !== 'ml') : SYSTEMS},
-      {step:1, k:'sensor', label:'センサーサイズ', opts:SENSORS,
+      {k:'sensor', label:'センサーサイズ', opts:SENSORS,
        labelFn: f => isFilmF(f) ? 'フィルムフォーマット' : 'センサーサイズ',
        optsFn: f => isFilmF(f) ? FILM_FORMATS : SENSORS,
        valFn: f => isFilmF(f) ? 'ff' : f.sensor,
        noteFn: f => isFilmF(f) ? 'ブローニー？ 4×5？ ハーフ？ そこまでやってらんねぇから、ここは35mmだけだ！ 文句あんのか！ゴルァ！' : '',
        tagFn: it => isFilmF(it) ? '35mmフィルム' : short(SENSORS, it.sensor)},
-      {step:2, k:'pixel',  label:'画素数クラス',   opts:PIXELS,
+      {k:'pixel',  label:'画素数クラス',   opts:PIXELS,
        showIf: f => !f || !isFilmF(f)},
       buyField,
     ],
@@ -1037,13 +1062,13 @@ const LEDGER = {
     key: 'lenses', noun: 'レンズ', unit: '本', btnCls: 'btn-red',
     ranks: RANKS.filter(r => r.v !== 'sold'),        // レンズは現役のみ管理（売却は本数カウンターで代替）
     fields: [
-      {k:'type',  label:'レンズ種別',   opts:TYPES,  step:1},
-      {k:'focal', label:'焦点距離タグ', opts:FOCALS, step:1},
-      {k:'grade', label:'明るさ・格',   opts:GRADES, step:2,
+      {k:'type',  label:'レンズ種別',   opts:TYPES},
+      {k:'focal', label:'焦点距離タグ', opts:FOCALS},
+      {k:'grade', label:'明るさ・格',   opts:GRADES,
        labelFn: f => `明るさ・格（${isZoomType(f.type) ? 'ズーム' : '単焦点・その他'}）`, optsFn: apertureOpts, valFn: apertureVal,
        tagFn: it => short(isZoomType(it.type) ? APERTURE_ZOOM : APERTURE_PRIME, apertureVal(it))},
       {k:'line',  label:'高級ライン（L・GM・S-Line など）', opts:LINES, cls:'brass', tagFn: it => short(LINES, it.line || 'none')},
-      {k:'maker', label:'メーカー区分', opts:MAKERS, cls:'brass', step:2,
+      {k:'maker', label:'メーカー区分', opts:MAKERS, cls:'brass',
        noteFn: f => f.maker === 'cosina' ? 'コシナを選んだ。これで全てが解決する。' : ''},
       buyField,
     ],
@@ -1222,11 +1247,47 @@ const f1 = n => (Math.round(n * 10) / 10).toLocaleString('ja-JP', {maximumFracti
 const f2 = n => (Math.round(n * 100) / 100).toFixed(2);
 const fmtDate = ts => { const d = new Date(ts); const p = n => String(n).padStart(2, '0');
   return `${d.getFullYear()}/${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
-let toastTimer;
+/* ポップアップ：文字数に応じて長めに表示（4〜9秒）・最大4件まで重ねる・ホバー中は消えない・クリックで閉じる。
+   出したメッセージは履歴（最新100件、再読み込み後も残る）に記録 */
+const TOAST_LOG_KEY = 'cameraSN_toastlog_v1';
+let toastLog = (() => { try { const a = JSON.parse(localStorage.getItem(TOAST_LOG_KEY) || '[]');
+  return Array.isArray(a) ? a.filter(x => x && x.ts && typeof x.msg === 'string').slice(0, 100) : []; } catch (e) { return []; } })();
+let toastUnread = 0;
 function toast(msg) {
-  const t = $('toast'); t.textContent = msg; t.style.opacity = '1'; t.style.transform = 'translate(-50%, -6px)';
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translate(-50%, 0)'; }, 2400);
+  msg = String(msg);
+  toastLog.unshift({ts: Date.now(), msg}); if (toastLog.length > 100) toastLog.length = 100;
+  try { localStorage.setItem(TOAST_LOG_KEY, JSON.stringify(toastLog)); } catch (e) {}
+  const box = $('toastBox');
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; t.title = 'クリックで閉じる（💬 で履歴を見られます）';
+  box.appendChild(t);
+  while (box.children.length > 4) box.firstElementChild.remove();
+  requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add('in')));
+  let timer;
+  const close = () => { clearTimeout(timer); t.classList.remove('in'); setTimeout(() => t.remove(), 300); };
+  const arm = ms => { clearTimeout(timer); timer = setTimeout(close, ms); };
+  t.addEventListener('mouseenter', () => clearTimeout(timer));
+  t.addEventListener('mouseleave', () => arm(1500));
+  t.addEventListener('click', close);
+  arm(Math.min(9000, Math.max(4000, 2500 + msg.length * 120)));
+  if ($('toastLogPanel').classList.contains('open')) renderToastLog(); else { toastUnread++; renderToastBadge(); }
 }
+function renderToastBadge() { const b = $('toastLogBadge'); b.textContent = toastUnread > 99 ? '99+' : String(toastUnread); b.style.display = toastUnread ? '' : 'none'; }
+function renderToastLog() {
+  const p2 = n => String(n).padStart(2, '0');
+  $('toastLogList').innerHTML = toastLog.length ? toastLog.map(x => { const d = new Date(x.ts);
+    return `<div class="tlog-row"><span class="tlog-time">${p2(d.getMonth() + 1)}/${p2(d.getDate())} ${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}</span><span>${esc(x.msg)}</span></div>`; }).join('')
+    : '<div class="text-[color:var(--mute)] text-xs py-3 text-center">まだメッセージはありません</div>';
+}
+function setToastLog(open) {
+  $('toastLogPanel').classList.toggle('open', open);
+  $('toastLogBtn').setAttribute('aria-label', open ? 'メッセージ履歴を閉じる' : 'メッセージ履歴を開く');
+  if (open) { toastUnread = 0; renderToastBadge(); renderToastLog(); $('toastLogList').scrollTop = 0; }
+}
+$('toastLogBtn').addEventListener('click', () => setToastLog(!$('toastLogPanel').classList.contains('open')));
+$('toastLogClose').addEventListener('click', () => setToastLog(false));
+$('toastLogClear').addEventListener('click', () => { toastLog = []; try { localStorage.removeItem(TOAST_LOG_KEY); } catch (e) {} renderToastLog(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('toastLogPanel').classList.contains('open')) setToastLog(false); });
+document.addEventListener('pointerdown', e => { if ($('toastLogPanel').classList.contains('open') && !e.target.closest('#toastLogPanel,#toastLogBtn')) setToastLog(false); });
 const T = (h, g) => state.mode === 'gentle' ? g : h;
 const sum = (arr, fn) => arr.reduce((a, x) => a + fn(x), 0);
 
@@ -1400,15 +1461,15 @@ const focalCount = (m, f) => m.cur.filter(l => l.focal === f).length;
 const mftKyudo = m => m.working.some(l => l.type === 'macro') && m.working.some(l => l.type === 'std_zoom' && isPro(l));
 const mftYama = m => !mftKyudo(m) && m.aces.some(l => l.type === 'super_zoom');
 const bakaYaku = (mm, em, harsh, gentle) => ({
-  id: `baka${mm}`, name: `${mm}mm馬鹿`, yomi: `${mm}みりばか`, em, emSm: true, kind: 'hikari', kl: '特別表彰', frame: 'gold', ribbon: '特別表彰', pri: 60,
-  desc: `現役の ${mm}mm レンズが3本以上`, honor: true,
+  id: `baka${mm}`, name: `${mm}mm馬鹿`, yomi: `${mm}みりばか`, em, kind: 'hikari', kl: '特別表彰', frame: 'gold', ribbon: '特別表彰', pri: 60,
+  desc: `現役の ${mm}mm レンズが3本以上`,
   test: m => focalCount(m, `f${mm}`) >= 3, h: harsh, g: gentle,
 });
 
 /* frame: gold=特別表彰/褒め, red=強烈な煽り。pri が大きいほど先頭に表示 */
 const YAKU = [
   /* ===== A. 強烈な煽り・特別表彰 ===== */
-  {id:'dobu', name:'解像度ドブ捨て', yomi:'かいぞうどどぶすて', em:'捨', kind:'tan', kl:'最優先', frame:'red', ribbon:'最優先警報', featured:true, pri:100, alert:true,
+  {id:'dobu', name:'解像度ドブ捨て', yomi:'かいぞうどどぶすて', em:'捨', kind:'tan', kl:'最優先', frame:'red', ribbon:'最優先警報', featured:true, pri:100,
    desc:'高画素ボディなのに、エースが便利ズーム／撒き餌のみ',
    test: m => bodyHas(m, isHighPx) && m.aces.length > 0 && m.aces.every(l => l.type === 'super_zoom' || l.grade === 'kit'),
    h:'ﾌﾟｷﾞｬ━━━m9(^Д^)━━━━!!!! 高画素機に便利ズーム！？ センサーの解像性能をドブに捨てて、ただファイルサイズがデカいだけの写真を量産する究極の矛盾です。',
@@ -1427,8 +1488,8 @@ const YAKU = [
    h:'これだけ揃えておけば満足とか思ってる？ レンズ沼はこれからが本番だぞ。F2.8の優等生ゾーンはただのチュートリアルです。',
    g:'ズームで完璧な土台ができました。次に単焦点を1本加えると、また違う景色が見えてきます。'},
   {id:'kotto', name:'骨董商', yomi:'めーかーひきょうりょく', em:'骨', kind:'kasu', kl:'カス札', frame:'red', ribbon:'メーカー非協力', pri:45,
-   desc:'オールド・MFが3本以上 or 現役の50%以上',
-   test: m => { const o = m.cur.filter(l => l.type === 'old').length; return o >= 3 || (m.N > 0 && o / m.N >= 0.5); },
+   desc:'オールド・MFが現役の50%以上',
+   test: m => m.N > 0 && oldOf(m) / m.N >= 0.5,
    h:'少しはメーカーの売り上げに協力してください。中古市場やジャンク籠でいくら散財しても現行メーカーには1円も落ちません。',
    g:'時代を超えた名玉を受け継ぐ文化の担い手。オールドレンズの味を楽しむ粋な趣味です。'},
   /* ===== MF／オールド偏重 ===== */
@@ -1437,7 +1498,7 @@ const YAKU = [
    test: m => { const o = oldOf(m); return (o >= 2 || o * 2 > m.N) && modernWorkingOf(m) < Math.max(1, oldWorkingOf(m)); },
    h:'MFのピントの山や「味」に酔いしれるのも一興ですが、君に足りないのはαショックだ！ 時代が動いた瞬間の衝撃を直視して、現代のAFと合焦速度の洗礼を受けましょう。',
    g:'じっくりピントを合わせる時間は写真と向き合う贅沢なひとときですよね。ただ、AFの進化を体感する「αショック」も一度味わうと世界が広がりますよ。'},
-  {id:'mf_kyudo', name:'MFの求道者（ピントの山職人）', yomi:'ぴんとのやましょくにん', em:'峰', kind:'tane', kl:'種札', frame:'gold', ribbon:'職人', pri:52, honor:true,
+  {id:'mf_kyudo', name:'MFの求道者（ピントの山職人）', yomi:'ぴんとのやましょくにん', em:'峰', kind:'tane', kl:'種札', frame:'gold', ribbon:'職人', pri:52,
    desc:'オールド・MFが稼働中 × αショック併発 or 稼働中のMFが2本以上',
    test: m => oldWorkingOf(m) >= 1 && (oldWorkingOf(m) >= 2 || YAKU_BY_ID.alpha_shock.test(m)),
    h:'電子接点もAFモーターも信用しない孤高のピント職人。撮り逃がしのリスクすら「一期一会」で片付ける鋼のメンタルです。',
@@ -1450,16 +1511,16 @@ const YAKU = [
 
   /* ===== 純正／サードパーティ判定（区分未設定は純正扱い） ===== */
   {id:'sigma_dt', name:'シグマ童貞', yomi:'いじりわく', em:'純', kind:'tan', kl:'短冊', frame:'red', ribbon:'イジり', pri:47,
-   desc:'現役レンズ2本以上がすべて純正（サードパーティ0本）',
-   test: m => m.N >= 2 && thirdOf(m) === 0,
+   desc:'現役レンズ2本以上がすべて純正（サードパーティ0本）。「タムロンは怖くない」成立時は出ない',
+   test: m => m.N >= 2 && thirdOf(m) === 0 && !YAKU_BY_ID.tamron.test(m),   // 「タムロンは怖くない」成立時は褒めが優先
    h:'純正の安心感という安全地帯から一歩も出ない「シグマ童貞」。Artの解像もIシリーズの質感も知らずに終わる気ですか？ そろそろサードパーティの扉を叩きましょう。',
    g:'純正ならではのAFや色味の統一感を大切にする王道スタイルですね。サードパーティの個性もいつか覗くと新しい楽しさが見つかりますよ。'},
-  {id:'tamron', name:'タムロンは怖くない', yomi:'つよきしょうごう', em:'強', kind:'hikari', kl:'光札', frame:'gold', ribbon:'強気称号', pri:53, honor:true,
+  {id:'tamron', name:'タムロンは怖くない', yomi:'つよきしょうごう', em:'強', kind:'hikari', kl:'光札', frame:'gold', ribbon:'強気称号', pri:53,
    desc:'現役レンズ3本以上がすべて純正 × 総額60万以上 or 平均単価15万以上',
    test: m => m.N >= 3 && thirdOf(m) === 0 && (m.Ltotal >= 60 || m.avg >= 15),
    h:'「コスパや軽さならタムロン」という囁きを純正の牙城と予算で押し切る強気姿勢。タムロンは怖くない！ その純正信仰と財布の耐久力に敬意を表します。',
    g:'豊富な選択肢がある中で純正ラインで一貫して揃えられたこだわりが光ります。システム全体の安心感とまとまりは抜群です。'},
-  {id:'maker_hate', name:'カメラメーカーは君のことが嫌いだ', yomi:'じゅんせいぜろ', em:'嫌', kind:'tan', kl:'短冊', frame:'red', ribbon:'強烈煽り', pri:58, alert:true,
+  {id:'maker_hate', name:'カメラメーカーは君のことが嫌いだ', yomi:'じゅんせいぜろ', em:'嫌', kind:'tan', kl:'短冊', frame:'red', ribbon:'強烈煽り', pri:58,
    desc:'現役レンズがすべてサードパーティ（純正0本）',
    test: m => m.N >= 1 && pureOf(m) === 0,
    h:'ボディだけ買って純正レンズを1本も買わないスタイル。カメラメーカーは君のことが嫌いだ！ ボディの開発費を支える純正ガラスにも少しは恩返ししてあげてください。',
@@ -1469,7 +1530,7 @@ const YAKU = [
    test: m => m.working.filter(isThird).length >= 2,
    h:'純正より安いはずなのに、なぜか次々とサードパーティを買い足して総額が膨らむ現象。「安物買い」ならぬ「社外買いの銭失い」にならないようご注意を。',
    g:'サードパーティならではの焦点距離や明るさをうまく取り入れていますね。純正とは違う写りのキャラクターを楽しめています。'},
-  {id:'hybrid', name:'純正×社外ハイブリッド運用', yomi:'いいとこどり', em:'混', kind:'tane', kl:'種札', frame:'gold', ribbon:'現実主義', pri:50, honor:true,
+  {id:'hybrid', name:'純正×社外ハイブリッド運用', yomi:'いいとこどり', em:'混', kind:'tane', kl:'種札', frame:'gold', ribbon:'現実主義', pri:50,
    desc:'純正とサードパーティの両方が稼働中',
    test: m => m.working.some(l => !isThird(l)) && m.working.some(isThird),
    h:'純正の信頼性とサードパーティの機動力・個性をいいとこ取りする現実主義。理屈と財布のバランス感覚が光ります。',
@@ -1508,19 +1569,19 @@ const YAKU = [
    h:'「金利0%なら実質タダ」理論で機材を増やし続ける王。60回払いということは5年後の自分が払ってくれる。その5年後の自分は、きっと新しい60回払いを組んでいる。返済が終わる日より、次の新製品発表の方が確実に早く来ます。',
    g:'無金利の分割を上手に使っていますね。毎月の支払いと稼働のバランスを見ながら、計画的に楽しんでください。'},
   /* ===== 135mmばかり買っている ===== */
-  {id:'f135_ureshii', name:'むちゃ嬉しいデース！', yomi:'ひゃくさんじゅうごみり', em:'135', emSm:true, kind:'tane', kl:'種札', frame:'gold', ribbon:'135沼', pri:48,
+  {id:'f135_ureshii', name:'むちゃ嬉しいデース！', yomi:'ひゃくさんじゅうごみり', em:'135', kind:'tane', kl:'種札', frame:'gold', ribbon:'135沼', pri:48,
    desc:'135mmのレンズが2本以上、かつ手持ちの半分以上が135mm',
    test: m => { const n = m.cur.filter(l => l.focal === 'f135').length; return n >= 2 && n * 2 >= m.N; },
    h:'135mmばかり買っている。むちゃ嬉しいデース！ …と言いながら、また別の135mmをポチる。被写体との距離感が一生変わらない人生、それもまた良し。ただし室内では壁に背中が付きます。',
    g:'135mmがお気に入りなんですね。むちゃ嬉しいデース！ 圧縮効果ととろけるボケを極める、筋の通った選び方です。'},
   /* ===== 「1マウント一筋」なのに両立しないセンサー構成 ===== */
-  {id:'mount_contra', name:'なぁ！そんなマウントあるんか！？なぁ！！', yomi:'いちまうんとのむじゅん', em:'怒', kind:'tan', kl:'短冊', frame:'red', ribbon:'矛盾', pri:95, alert:true,
+  {id:'mount_contra', name:'なぁ！そんなマウントあるんか！？なぁ！！', yomi:'いちまうんとのむじゅん', em:'怒', kind:'tan', kl:'短冊', frame:'red', ribbon:'矛盾', pri:95,
    desc:'「1マウント一筋」なのに、同じマウントでは両立しないセンサーの組み合わせ（MFT×他／中判×他）',
    test: isMountContra,
    h:'「1マウント一筋」を名乗りながら、そのセンサーの組み合わせ。なぁ！そんなマウントあるんか！？なぁ！！ 申告を二刀流に直すか、アダプター沼に沈んでいることを正直に告白してください。',
    g:'マウント数が「1マウント一筋」になっていますが、センサーの組み合わせ的に複数マウントのようです。マウント数を見直すと診断がより正確になりますよ。'},
   /* ===== 高いボディ × 変なレンズ（チグハグ） ===== */
-  {id:'ferrari', name:'フェラーリに軽トラのタイヤ', yomi:'ちぐはぐこうせい', em:'轍', kind:'tan', kl:'短冊', frame:'red', ribbon:'チグハグ', pri:90, alert:true,
+  {id:'ferrari', name:'フェラーリに軽トラのタイヤ', yomi:'ちぐはぐこうせい', em:'轍', kind:'tan', kl:'短冊', frame:'red', ribbon:'チグハグ', pri:90,
    desc:'ハイエンド or 35万以上のボディ × 大口径0本で撒き餌・オールド・高倍率のみ',
    test: isChiguhagu,
    h:'ボディのスペックが泣いています。最新AF・高速連写・高画素、その全部を撒き餌と便利ズームで台無しにする贅沢な自傷行為。まずはレンズに見合うボディではなく、ボディに見合うレンズを。',
@@ -1532,7 +1593,7 @@ const YAKU = [
    test: m => { const f = m.bodies.filter(b => b.grade === 'film').length; return f >= 2 || (m.nb > 0 && f / m.nb >= 0.5); },
    h:'デジタル恐怖症ですか？ フィルムの味や粒状感に頼るのは甘えです。ごまかしの効かない最新デジタルで真っ向勝負しましょう。',
    g:'フィルムならではの一枚一枚と向き合う撮影体験。デジタルとはまた違う豊かな時間ですね。'},
-  {id:'tsukaiwake', name:'使い分け名人', yomi:'かんきゅうのたつじん', em:'緩', kind:'hikari', kl:'光札', frame:'gold', ribbon:'特別表彰', pri:55, honor:true,
+  {id:'tsukaiwake', name:'使い分け名人', yomi:'かんきゅうのたつじん', em:'緩', kind:'hikari', kl:'光札', frame:'gold', ribbon:'特別表彰', pri:55,
    desc:'ハイエンド機とエントリー機を両方稼働',
    test: m => m.bodies.some(b => b.grade === 'flagship' && b.rank !== 'cabinet') && m.bodies.some(b => b.grade === 'entry' && b.rank !== 'cabinet'),
    h:'本気撮影のハイエンドと、日常スナップの軽量機。TPOに合わせて機材を使い分ける、理にかなった大人の運用です。',
@@ -1549,17 +1610,17 @@ const YAKU = [
    g:'ボディのコレクションも立派な楽しみ。それぞれに出番を作ってあげましょう。'},
 
   /* ===== C. センサーサイズ・方式・画素数 ===== */
-  {id:'mft_kyudo', name:'MFTの求道者', yomi:'わかってるやつ', em:'道', kind:'hikari', kl:'光札', frame:'gold', ribbon:'全面肯定', pri:58, honor:true,
+  {id:'mft_kyudo', name:'MFTの求道者', yomi:'わかってるやつ', em:'道', kind:'hikari', kl:'光札', frame:'gold', ribbon:'全面肯定', pri:58,
    desc:'MFT × 稼働中のマクロ ＋ F2.8標準ズーム',
    test: m => bodyHas(m, b => b.sensor === 'mft') && mftKyudo(m),
    h:'こいつは分かってる。MFTの被写界深度と軽さを120%活かす玄人の最適解です。',
    g:'こいつは分かってる。MFTの被写界深度と軽さを120%活かす玄人の最適解です。'},
-  {id:'mft_yama', name:'山男', yomi:'しょうごうじゅよ', em:'山', kind:'tane', kl:'称号', frame:'gold', ribbon:'称号授与', pri:56, honor:true,
+  {id:'mft_yama', name:'山男', yomi:'しょうごうじゅよ', em:'山', kind:'tane', kl:'称号', frame:'gold', ribbon:'称号授与', pri:56,
    desc:'MFT × エースに高倍率ズーム',
    test: m => bodyHas(m, b => b.sensor === 'mft') && mftYama(m),
    h:'称号『山男』を授与。ボケよりザックの軽さと防塵防滴を選んだ完全な登山仕様です。',
    g:'称号『山男』を授与。軽さと耐候性を最優先した、山で頼れる最強の装備です。'},
-  {id:'mft_dakyo', name:'センサー面積の妥協', yomi:'だきょう', em:'妥', kind:'tan', kl:'短冊', frame:'red', ribbon:'全面辛口', pri:52, alert:true,
+  {id:'mft_dakyo', name:'センサー面積の妥協', yomi:'だきょう', em:'妥', kind:'tan', kl:'短冊', frame:'red', ribbon:'全面辛口', pri:52,
    desc:'MFTが主力なのに求道者にも山男にもなれていない',
    test: m => m.mainBody && m.mainBody.sensor === 'mft' && !mftKyudo(m) && !mftYama(m),
    h:'「フルサイズは重くて無理」と強がりながら、暗所ノイズとボケの少なさから目を背けています。MFTならマクロかF2.8標準を極めるか、山に登ってください。',
@@ -1599,7 +1660,7 @@ const YAKU = [
    test: m => bodyHas(m, b => b.pixel === 'ultra' && isWorking(b)),
    h:'1枚100MB超えのRAWでPCを圧迫するストレージ破壊神。次はレンズではなく大容量SSDを買いましょう。',
    g:'超高画素の圧倒的な情報量。データ管理用のストレージも一緒に整えると快適です。'},
-  {id:'anjo', name:'暗所の覇者', yomi:'ていがそのびがく', em:'闇', kind:'hikari', kl:'光札', frame:'gold', ribbon:'特別表彰', pri:42, honor:true,
+  {id:'anjo', name:'暗所の覇者', yomi:'ていがそのびがく', em:'闇', kind:'hikari', kl:'光札', frame:'gold', ribbon:'特別表彰', pri:42,
    desc:'低画素・高感度ボディを保有',
    test: m => bodyHas(m, b => b.pixel === 'low'),
    h:'画素数競争から降りた玄人。高感度耐性とデータの軽さを愛する実戦派です。',
@@ -1607,7 +1668,7 @@ const YAKU = [
 
   /* ===== D. v0.3 追加：既存パラメータの組み合わせ役 ===== */
   {id:'resale', name:'実質無料信者', yomi:'りせーるのう', em:'無', kind:'kasu', kl:'カス札', frame:'red', ribbon:'煽り', pri:47,
-   desc:'ローン or 中古巡回 × 手放した機材（レンズ本数＋売却ボディ）2つ以上',
+   desc:'ローン or 中古で買った機材あり × 手放した機材（レンズ本数＋売却ボディ）2つ以上',
    test: m => (m.buyN.loan > 0 || m.buyN.used > 0) && m.soldAll >= 2,
    h:'「買値と売値の差額で考えれば実質無料」という謎の算数を駆使するリセール脳。通帳の残高が減っている現実からは目を背けています。',
    g:'リセールまで計算に入れて機材を回す、資金繰り上手なタイプです。'},
@@ -1622,8 +1683,8 @@ const YAKU = [
    h:'35mm・50mm・85mmを揃えた王道ポートレート布陣。あとは撮らせてくれる被写体さえ見つかれば完璧です（一番の難関）。',
    g:'35・50・85の王道ポートレート布陣。どんな人物撮影にも対応できます。'},
   {id:'maigo', name:'標準域の迷子', yomi:'ひょうじゅんいきのまいご', em:'迷', kind:'tan', kl:'短冊', pri:26,
-   desc:'35mm と 50mm を両方保有',
-   test: m => m.cur.some(l => l.focal === 'f35') && m.cur.some(l => l.focal === 'f50'),
+   desc:'35mm と 50mm を両方保有（三種の神器が揃っていれば出ない）',
+   test: m => m.cur.some(l => l.focal === 'f35') && m.cur.some(l => l.focal === 'f50') && !YAKU_BY_ID.jingi.test(m),   // 三種の神器が揃えば迷子ではない
    h:'「一歩引けば50mm、一歩寄れば35mm」と言いながら両方買ってしまう標準域の迷子。自分のパーソナルスペースが定まっていません。',
    g:'35mmと50mm、似て非なる2つの画角を使い分ける繊細な感性の持ち主です。'},
   {id:'bokeh', name:'開放F値ジャンキー', yomi:'ぼけいぞんしょう', em:'溶', kind:'tan', kl:'短冊', pri:26,
@@ -1631,13 +1692,13 @@ const YAKU = [
    test: m => m.cur.filter(l => l.type === 'prime' && isPro(l)).length >= 2 && !m.cur.some(l => l.type === 'super_zoom'),
    h:'背景が溶けていないと不安になる重度のボケ依存症。F8まで絞って撮る風景写真の存在を忘れています。',
    g:'とろけるボケを愛する表現派。たまに絞って撮ると新鮮な発見があるかも。'},
-  {id:'shosangen', name:'小三元・堅実派', yomi:'おとなのひきざん', em:'引', kind:'hikari', kl:'光札', frame:'gold', ribbon:'褒め', pri:54, honor:true,
+  {id:'shosangen', name:'小三元・堅実派', yomi:'おとなのひきざん', em:'引', kind:'hikari', kl:'光札', frame:'gold', ribbon:'褒め', pri:54,
    desc:'小三元クラス2本以上 × 大口径・高級0本',
    test: m => m.cur.filter(l => l.grade === 'std').length >= 2 && !m.cur.some(isPro),
    hx: m => shosangenTrio(m) ? T('しかも広角・標準・中望遠のF4ズーム三兄弟が完全に揃った正統派小三元。F2.8大三元との差額で海外撮影旅行に行ける、大人の引き算の完成形です。', '広角・標準・中望遠のF4ズームが3本揃った、正統派の小三元です。軽さと画質の両立が見事。') : '',
    h:'見栄と重さのF2.8を捨て、携帯性と画質のバランスを取った賢者の選択。……と自分を納得させつつ、夜になるとF2.8の作例を検索しています。',
    g:'見栄と重さのF2.8を捨て、携帯性と画質のバランスを取った賢者の選択です。'},
-  {id:'makie_master', name:'撒き餌の達人', yomi:'しんのかちぐみ', em:'勝', kind:'hikari', kl:'光札', frame:'gold', ribbon:'逆転褒め', pri:57, honor:true,
+  {id:'makie_master', name:'撒き餌の達人', yomi:'しんのかちぐみ', em:'勝', kind:'hikari', kl:'光札', frame:'gold', ribbon:'逆転褒め', pri:57,
    desc:'中級機以下 × 撒き餌1〜2本のみ × 稼働率0.8以上',
    test: m => m.mainBody && (m.mainBody.grade === 'entry' || m.mainBody.grade === 'middle') && m.N >= 1 && m.N <= 2 && m.cur.every(l => l.grade === 'kit') && m.U >= 0.8,
    h:'機材の値段と写真の楽しさは比例しないことを証明する真の勝ち組。高級機を抱えて防湿庫を眺めている連中を尻目に、一番シャッターを切っています。',
@@ -1663,21 +1724,22 @@ const YAKU = [
    h:'日常の風景をドラマチックに歪ませる広角使い。余計なものが写り込む画面整理の難しさと日々戦っています。',
    g:'日常をドラマチックに切り取る広角使い。画面整理の腕が光ります。'},
   {id:'bunkatsu', name:'分割払いの勇者', yomi:'みらいのじぶんへのしゃっきん', em:'借', kind:'tan', kl:'短冊', frame:'red', ribbon:'煽り', pri:47,
-   desc:'ローン・分割 × 現役機材総額50万円以上',
-   test: m => m.buyN.loan > 0 && (m.B + m.Ltotal) >= 50,
+   desc:'ローン・分割 × 現役機材総額50万円以上（60回無金利ローンの王が成立していれば出ない）',
+   test: m => m.buyN.loan > 0 && (m.B + m.Ltotal) >= 50 && !YAKU_BY_ID.loan60_king.test(m),
    h:'金利0%キャンペーンに魂を売った勇者。「月々数千円ならタダみたいなもの」と未来の自分にツケを回し続けています。',
    g:'計画的な分割で良い機材を早く手に入れる、時間を買う選択です。'},
-  {id:'mapstock', name:'マップカメラの株主', yomi:'かぶぬし', em:'株', kind:'kasu', kl:'カス札', pri:26,
-   desc:'中古巡回 × 現役レンズ3本以上',
+  /* id は役図鑑の記録互換のため mapstock のまま（マップカメラ＝シュッピンなので、株主ネタはキタムラ側へ） */
+  {id:'mapstock', name:'キタムラの株主', yomi:'きたむらのかぶぬし', em:'村', kind:'kasu', kl:'カス札', pri:26,
+   desc:'中古で買った現役レンズが3本以上',
    test: m => m.cur.filter(l => l.buy === 'used').length >= 3,
-   h:'「美品」と「良品」のわずかな差額に一喜一憂する中古市場の住人。あなたの散財によって中古カメラ店の物流が支えられています。',
-   g:'中古市場を上手に使いこなすベテラン。目利きの力が育っています。'},
+   h:'ネットで見つけた中古を、近所のキタムラに取り寄せて受け取るのが週末の儀式。全国の店舗在庫を毎晩パトロールし、「店頭受け取り」を押すたびに株を買い増している気分です。ついでにプリントも頼んで、帰り道には財布だけが軽くなっています。',
+   g:'全国の中古在庫から掘り出し物を見つけて、近くのお店で受け取る上手な買い方ですね。実物を確かめてから買える安心感もあります。'},
   {id:'fudosan', name:'防湿庫の不動産王', yomi:'ふどうさんおう', em:'館', kind:'kasu', kl:'カス札', frame:'red', ribbon:'煽り', pri:47,
    desc:'現役レンズ8本以上',
    test: m => m.N >= 8,
    h:'もはや個人所有の域を超えた防湿庫の不動産王。防湿庫が1台では足りず、2台目の購入を検討し始める末期症状です。',
    g:'豊富なレンズ資産の持ち主。防湿庫の管理もお見事です。'},
-  {id:'junai', name:'一途な純愛', yomi:'わんまうんと・わんれんず', em:'愛', kind:'hikari', kl:'光札', frame:'gold', ribbon:'純愛', pri:55, honor:true,
+  {id:'junai', name:'一途な純愛', yomi:'わんまうんと・わんれんず', em:'愛', kind:'hikari', kl:'光札', frame:'gold', ribbon:'純愛', pri:55,
    desc:'1マウント × ボディ1台 × レンズ1本（稼働あり）',
    test: m => m.settings.mounts === 1 && m.nb === 1 && m.N === 1 && m.cur[0].rank !== 'cabinet',
    h:'浮気一切なしの純愛構成。機材選びの迷いから完全に解放された、ある意味で最も到達困難な境地です。',
@@ -1763,9 +1825,9 @@ const YAKU = [
    desc:'「防湿庫の住人」が5本以上',
    test: m => m.nCab >= 5,
    h:'防湿庫の中で小さな中古カメラ店が開業しています。毎日働いているのは湿度計だけ。', g:'大切に保管されたレンズたち。季節ごとに1本ずつ連れ出してあげましょう。'},
-  {id:'tsukimi', name:'月見で一杯', yomi:'つきみでいっぱい', em:'月', kind:'tane', kl:'種札', frame:'red', ribbon:'ちぐはぐ', pri:49, alert:true,
+  {id:'tsukimi', name:'月見で一杯', yomi:'つきみでいっぱい', em:'月', kind:'tane', kl:'種札', frame:'red', ribbon:'ちぐはぐ', pri:49,
    desc:'ハイエンドボディ × 稼働レンズが撒き餌・オールドのみ',
-   test: m => bodyHas(m, b => b.grade === 'flagship') && m.working.length > 0 && m.working.every(l => l.grade === 'kit' || l.type === 'old'),
+   test: m => bodyHas(m, b => b.grade === 'flagship') && m.working.length > 0 && m.working.every(l => l.grade === 'kit' || l.type === 'old') && !isChiguhagu(m),   // フェラーリ成立時はそちらに集約
    h:'フラッグシップに撒き餌・オールドだけ。数十万のボディを「レンズキャップの台座」にする究極のちぐはぐ構成です。月を見ながら飲む酒は美味いでしょうが、そのボディは泣いています。', g:'高級ボディで気軽なレンズを楽しむ余裕。次は1本、ボディに見合う主力レンズを迎えると化けます。'},
   {id:'akatan', name:'赤短・撒き餌地獄', yomi:'あかたん', em:'餌', kind:'tan', kl:'短冊', pri:22,
    desc:'撒き餌・エントリー格の現役レンズが4本以上',
@@ -1775,7 +1837,7 @@ const YAKU = [
    desc:'2マウント以上を運用',
    test: m => m.settings.mounts >= 2,
    h:'マウント二刀流。各社の新製品発表のたびに心が揺れる、沼の中でも特に深い支流にいます。', g:'複数マウントを使い分ける知見の広さは貴重です。'},
-  {id:'school1', name:'スクールフォト一点張り', yomi:'おつかれさまです', em:'労', kind:'hikari', kl:'光札', frame:'gold', ribbon:'労い', pri:55, honor:true,
+  {id:'school1', name:'スクールフォト一点張り', yomi:'おつかれさまです', em:'労', kind:'hikari', kl:'光札', frame:'gold', ribbon:'労い', pri:55,
    desc:'ボディ30万以上 × 稼働レンズが高倍率ズーム1本のみ',
    test: m => m.B >= 30 && m.working.length === 1 && m.working[0].type === 'super_zoom',
    h:'レンズ交換の数秒が命取りになる現場で、1本に全てを託す職人の判断。お疲れ様ですオッスオッス！ その便利ズームは手抜きではなく「撮り逃しゼロ」という納品責任の証です。',
@@ -1808,7 +1870,7 @@ const YAKU = [
    desc:'機材総額100万円以上 × 稼働率3割以下',
    test: m => (m.B + m.Ltotal) >= 100 && m.U <= 0.3,
    h:'100万円超えの機材で稼働率3割以下。あなたの写真より、あなたの消費がカメラ業界を支えています。', g:'業界を支える大切なお客様。その機材、外に連れ出せば必ず応えてくれます。'},
-  {id:'cosina', name:'コシナで全て解決', yomi:'ながのけんなかのし', em:'解', kind:'hikari', kl:'光札', frame:'gold', ribbon:'全解決', pri:97, honor:true,
+  {id:'cosina', name:'コシナで全て解決', yomi:'ながのけんなかのし', em:'解', kind:'hikari', kl:'光札', frame:'gold', ribbon:'全解決', pri:97,
    desc:'コシナ（フォクトレンダー等）のレンズを持っている',
    test: m => m.cur.some(isCosina),
    dyn: m => ({desc: `コシナのレンズ${m.cur.filter(isCosina).length}本。赤枠の役はすべて解決済み`}),
@@ -1892,14 +1954,6 @@ function gradeOf(total) {
   if (total >= 40) return ['C', '伸びしろ多め'];
   return ['D', '機材より先に撮影を'];
 }
-function depthLevel(d) {
-  if (d < 5) return '水たまり';
-  if (d < 12) return 'くるぶし';
-  if (d < 25) return '腰まで';
-  if (d < 40) return '肩まで';
-  if (d < 60) return '頭まで沈没';
-  return 'マリアナ海溝';
-}
 function buildKarte(m) {
   const out = [];
   const t = m.type;
@@ -1931,11 +1985,6 @@ function buildKarte(m) {
   if (m.N > 0 && gap >= 15 && m.ratio - m.eff >= 0.5) {
     out.push(`<p>💤 ${esc(T(`名目L/B比 ${f2(m.ratio)} に対して実質 ${f2(m.eff)}。差額 約${f1(gap)}万円分の光学ガラスが、今この瞬間も防湿庫で湿度40%の夢を見ています。`,
       `名目 ${f2(m.ratio)} と実質 ${f2(m.eff)} の差、約${f1(gap)}万円分のレンズが「次こそ連れてって」と出番を待っています。`))}</p>`);
-  }
-  // 高いボディ × 変なレンズ（チグハグ）
-  if (isChiguhagu(m)) {
-    out.push(`<p class="alert">🏎️ ${esc(T(`ハイエンド／高額ボディなのに、大口径・高級レンズが0本で撒き餌・オールド・高倍率だけ。フェラーリに軽トラのタイヤを履かせるようなチグハグさです。ボディのスペックが泣いています。`,
-      `ボディの性能がとても高いので、大口径の主力レンズを1本迎えると、今まで見えなかった描写の世界が一気に開けますよ。`))}</p>`);
   }
 
   // 主力ボディの格
@@ -2044,7 +2093,7 @@ function buildShareText(m) {
 総合スコア：${Math.round(m.total)}点（${g}ランク）
 実質L/B比：${f2(m.eff)}（名目 ${f2(m.ratio)}）
 機材：ボディ${m.nb}台 / レンズ${m.N}本
-沼深度：${f1(m.depth)}m（${depthLevel(m.depth)}）
+沼深度：${f1(m.depth)}m（${LEVELS[levelOf(m.depth)].name}）
 成立した役：${yk}
 #カメラ機材SN比診断 #LB比 #レンズ沼${/^https?:$/.test(location.protocol) ? '\n' + location.href.split(/[?#]/)[0] : ''}`;
 }
@@ -2071,7 +2120,6 @@ function fieldHTML(kind, f, fd) {
 function renderForm(kind) {
   const L = LEDGER[kind], f = forms[kind];
   const editing = !!f.editingId;
-  $(`${kind}Steps`).innerHTML = '';
   $(`${kind}Step1Extra`).innerHTML = kind === 'lens' ? `
     <details class="tplbox" ${editing ? '' : 'open'}>
       <summary class="text-xs text-[color:var(--brass2)] cursor-pointer select-none">📋 近いレンズを選ぶと種別・焦点距離が一発で入ります（任意）</summary>
@@ -2087,7 +2135,6 @@ function renderForm(kind) {
   if (kind === 'body') fields.sort((x, y) => (ORD[x.k] ?? 9) - (ORD[y.k] ?? 9));
   $(`${kind}Fields`).innerHTML = fields.map(fd => fieldHTML(kind, f, fd)).join('') + lei;
   $(`${kind}Buy`).innerHTML = fieldHTML(kind, f, buyField);
-  $(`${kind}Step3`).classList.remove('hidden');
   const pv = $(`${kind}Price`).value;
   $(`${kind}QPrice`).innerHTML = QUICK_PRICES[kind].map(v =>
     `<button type="button" class="chip !py-0.5 !px-2 !text-[11px] ${pv !== '' && Number(pv) === v ? 'on' : ''}" data-qprice="${kind}:${v}">${v}万</button>`).join('');
@@ -2165,27 +2212,81 @@ function renderLedger(kind, m) {
 
 let chart = null;
 const AXES = [['invest','光学投資力'],['util','実稼働率'],['elite','レンズ精鋭度'],['balance','システム均衡度'],['eff','実質L/B効率']];
+/* ---------- レーダーのギャグ：形占い・軸ごとのひと言・家計から見た図・UFO ---------- */
+const AXIS_QUIP = {
+  invest:  {hi: ['財布は泣いている', '光学への投資は惜しみなく'], lo: ['財布は安らかに眠っている', '堅実な予算配分']},
+  util:    {hi: ['シャッター耐久が減っていく音がする', 'よく持ち出していて素晴らしい'], lo: ['防湿庫の湿度計だけが働いている', 'お出かけの機会を増やしてあげて']},
+  elite:   {hi: ['ガラスの塊に囲まれて暮らしている', '描写にこだわる精鋭ぞろい'], lo: ['撒き餌でお腹いっぱい', '気軽に使えるレンズが中心']},
+  balance: {hi: ['整いすぎて逆に不安', 'システム全体がきれいに整っている'], lo: ['システムが傾いて沈みかけている', '伸びしろのある構成']},
+  eff:     {hi: ['レンズ様が主役、ボディは台座', 'レンズに重きを置いた良い配分'], lo: ['ボディが主役、レンズはエキストラ', 'ボディを活かすレンズを足すとさらに良く']},
+};
+const axisQuip = (k, v) => { const q = AXIS_QUIP[k]; if (!q) return ''; const side = v >= 60 ? q.hi : v < 35 ? q.lo : null;
+  return side ? T(side[0], side[1]) : T('可もなく不可もなく。一番ネタにしにくい', 'ちょうど良いバランス'); };
+function radarShape(m) {
+  const v = Object.fromEntries(AXES.map(([k]) => [k, Math.round(m.s[k])]));
+  const arr = Object.values(v), max = Math.max(...arr), min = Math.min(...arr), avg = arr.reduce((a, b) => a + b, 0) / arr.length;
+  const lab = k => AXES.find(a => a[0] === k)[1];
+  const top = AXES.reduce((a, b) => v[b[0]] > v[a[0]] ? b : a)[0], low = AXES.reduce((a, b) => v[b[0]] < v[a[0]] ? b : a)[0];
+  if (m.N === 0 && m.nb === 0) return {n: '白紙', t: T('まだ何も描かれていない。沼の地図はこれからだ。', '機材を登録すると形が浮かび上がります。')};
+  if (min >= 95) return {n: '🛸 未確認飛行物体（正五角形）', ufo: true, t: T('完全な正五角形は自然界に存在しない。回り始めたので、実在を疑っています。', '非の打ち所がない正五角形。見事です。')};
+  if (max <= 20) return {n: '・ 点', t: T('図形として成立していません。レーダーが「何かあった？」と聞いています。', 'まだ小さな点。ここから大きく広がっていきます。')};
+  if (max - min <= 15) return {n: '優等生の五角形', t: T('まとまりすぎて、話のネタになりません。', 'どの軸もそろった、安定感のある形です。')};
+  if (v.invest >= 70 && v.util <= 35) return {n: '🛡️ 防湿庫の盾型', t: T('投資は鋭く尖り、稼働だけがへこんでいる。家族の視線から機材を守る盾の形です。', '投資は十分。あとは持ち出す機会が増えれば完璧な形に。')};
+  if (v[top] >= 80 && (avg * 5 - v[top]) / 4 < 40) return {n: '🚀 一点突破ミサイル型', t: T(`「${lab(top)}」だけが突き抜けている。残りの4軸は発射台です。`, `「${lab(top)}」がとても優秀です。ほかの軸も伸びるとさらに良くなります。`)};
+  if (v.eff >= 70 && v.elite >= 70 && v.balance < 45) return {n: '🐟 出目金型', t: T('レンズ側だけがぎょろっと飛び出しています。泳ぎにくそうです。', 'レンズへのこだわりが形に表れています。')};
+  if (v.util >= 75 && v.invest < 40) return {n: '🏃 走るスニーカー型', t: T('安い機材で走り回っている。靴底（シャッター）がすり減る形です。', 'よく使い込まれた、現場主義の健全な形です。')};
+  return {n: `🌙 「${lab(low)}」が欠けた月`, t: T(`「${lab(low)}」がへこんでいます。そこが沼の入口です。`, `「${lab(low)}」を伸ばすと、より満ちた形になります。`)};
+}
+/* 家計から見た図：投資・精鋭・L/B効率は家計にとって逆、稼働率だけは「使ってるなら許す」 */
+const famView = m => AXES.map(([k]) => Math.round(k === 'util' ? m.s.util : k === 'balance' ? 50 : 100 - m.s[k]));
+let famOn = false, lastRadarM = null;
 function renderChart(m) {
+  lastRadarM = m;
   const data = AXES.map(([k]) => Math.round(m.s[k]));
+  const shape = radarShape(m);
+  $('radarShape').innerHTML = `<div class="rs-name">形占い：${esc(shape.n)}</div><div class="rs-text">${esc(shape.t)}</div>`;
+  $('radar').classList.toggle('ufo', !!shape.ufo && !reducedMotion);
+  $('famToggle').classList.toggle('on', famOn); $('famToggle').setAttribute('aria-pressed', String(famOn));
   if (typeof Chart === 'undefined') { $('chartFallback').classList.remove('hidden'); return; }
+  const fam = {label: '家計から見た図', data: famView(m), backgroundColor: 'rgba(140,160,190,0.10)', borderColor: '#9fb3d1', borderWidth: 1.5,
+    borderDash: [5, 4], pointBackgroundColor: '#9fb3d1', pointRadius: 3, pointHoverRadius: 5};
   if (!chart) {
     chart = new Chart($('radar').getContext('2d'), {
       type: 'radar',
-      data: {labels: AXES.map(a => a[1]), datasets: [{data, backgroundColor: 'rgba(215,38,47,0.22)', borderColor: '#ff4a52', borderWidth: 2,
+      data: {labels: AXES.map(a => a[1]), datasets: [{label: 'あなた', data, backgroundColor: 'rgba(215,38,47,0.22)', borderColor: '#ff4a52', borderWidth: 2,
         pointBackgroundColor: '#e8c877', pointBorderColor: '#1a1408', pointRadius: 4, pointHoverRadius: 6}]},
       options: {responsive: true, maintainAspectRatio: false, animation: {duration: 450},
-        plugins: {legend: {display: false}, tooltip: {callbacks: {label: c => ` ${c.raw} 点`}}},
+        plugins: {legend: {display: false}, tooltip: {callbacks: {
+          label: c => c.datasetIndex === 0 ? ` ${c.raw} 点 — ${axisQuip(AXES[c.dataIndex][0], c.raw)}`
+            : ` 家計から見ると ${c.raw} 点 — ${FAM_QUIP[AXES[c.dataIndex][0]]()}`}}},
         scales: {r: {min: 0, max: 100, ticks: {stepSize: 25, display: false},
           grid: {color: 'rgba(255,255,255,0.08)'}, angleLines: {color: 'rgba(255,255,255,0.10)'},
           pointLabels: {color: '#d8cdb5', font: {size: 11, family: "'Noto Sans JP', sans-serif"}}}}}
     });
-  } else { chart.data.datasets[0].data = data; chart.update(); }
+  }
+  chart.data.datasets[0].data = data;
+  if (famOn) chart.data.datasets[1] = Object.assign(chart.data.datasets[1] || {}, fam, {data: fam.data});
+  else chart.data.datasets.length = 1;
+  chart.update();
 }
+const FAM_QUIP = {
+  invest:  () => T('「また何か届いてたよ」', '家計にやさしいほど高得点'),
+  util:    () => T('使ってるなら、まあ許す', '使っていれば家族も納得'),
+  elite:   () => T('違いが分からない高いガラス', '高価なレンズほど家計の目は厳しめ'),
+  balance: () => T('どうでもいい（一律50点）', '家計はここに関心なし（一律50点）'),
+  eff:     () => T('レンズの方が高いって、どういうこと？', 'レンズ比率が高いほど家計の点は低め'),
+};
+$('famToggle').addEventListener('click', () => {
+  famOn = !famOn; sePlay.pashi();
+  if (lastRadarM) renderChart(lastRadarM);
+  if (famOn) toast(T('👪 点線が家計から見たあなたの機材です。重なっていない部分が、夫婦（家族）会議の議題です。', '👪 点線は家計の目線から見た図です。お互いの見え方の違いを楽しんでください。'));
+});
+
 function fudaHTML(y, i, solved) {
   const cls = [y.kind, y.frame ? `frame-${y.frame}` : '', y.featured ? 'featured col-span-2 sm:col-span-3' : y.wide ? 'col-span-2' : ''].join(' ');
   return `<div class="fuda ${cls}" style="animation-delay:${i * 60}ms">
     ${y.ribbon ? `<div class="ribbon">${esc(y.ribbon)}</div>` : ''}
-    <div class="flex items-center gap-2 pr-8"><div class="emblem ${y.emSm || String(y.em).length > 1 ? 'sm' : ''}">${esc(y.em)}</div>
+    <div class="flex items-center gap-2 pr-8"><div class="emblem ${String(y.em).length > 1 ? 'sm' : ''}">${esc(y.em)}</div>
       <div class="min-w-0"><div class="yomi truncate">${esc(y.yomi)}</div><div class="fname leading-tight">${esc(y.name)}</div></div></div>
     <div class="fdesc mt-2 pr-3">${esc(y.desc)}</div>
     ${y.featured ? `<div class="fdesc mt-2 pr-3 font-bold !opacity-100">${esc(T(y.h, y.g))}</div>` : ''}
@@ -2238,7 +2339,7 @@ function renderResults(m) {
 
   // カルテ
   $('karteTitle').textContent = state.mode === 'gentle' ? 'やさしいカルテ' : '辛口カルテ';
-  $('depthBadge').innerHTML = `<span class="text-[color:var(--mute)]">沼深度</span> <b class="text-[color:var(--brass2)] tabular-nums">${f1(m.depth)}m</b> <span class="stamp !text-xs ml-1">${depthLevel(m.depth)}</span>`;
+  $('depthBadge').innerHTML = `<span class="text-[color:var(--mute)]">沼深度</span> <b class="text-[color:var(--brass2)] tabular-nums">${f1(m.depth)}m</b> <span class="stamp !text-xs ml-1">${LEVELS[levelOf(m.depth)].name}</span>`;
   $('karte').innerHTML = buildKarte(m);
   $('rx').innerHTML = buildRx(m).map(r => `<div class="rx rounded-r-lg px-3 py-2">
     <div class="text-xs font-bold text-[color:var(--brass2)]">${r.icon} ${r.k}</div><div class="text-sm mt-0.5">${esc(r.v)}</div></div>`).join('');
@@ -2333,7 +2434,7 @@ function autoName(kind, f, excludeId) {
   return `${base} #${n}`;
 }
 function resetForm(kind) {
-  forms[kind] = Object.assign({editingId: null, step: 1, tpl: null}, LEDGER[kind].defaults);
+  forms[kind] = Object.assign({editingId: null, tpl: null}, LEDGER[kind].defaults);
   $(`${kind}Name`).value = ''; $(`${kind}Price`).value = '';
   renderForm(kind);
 }
@@ -3137,9 +3238,55 @@ function spawnBread() {
 }
 
 /* 4. 赤ハチマキ軍団 → 白いレンズが横切る */
+/* 白い超望遠レンズ（側面図）：ボディ → マウント → フォーカスリング → 太くなる白鏡筒（三脚座つき）→ 赤リング → フード */
+const WHITE_LENS_SVG = `<svg viewBox="-150 0 520 153" aria-hidden="true">
+  <defs>
+    <linearGradient id="wlBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#f1efe9"/><stop offset=".8" stop-color="#d6d2c8"/><stop offset="1" stop-color="#b9b4a8"/></linearGradient>
+    <linearGradient id="wlDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a5a5e"/><stop offset=".5" stop-color="#2a2a2e"/><stop offset="1" stop-color="#121214"/></linearGradient>
+    <radialGradient id="wlGlass" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#9fd0ff"/><stop offset=".35" stop-color="#3a5f9a"/><stop offset=".75" stop-color="#121c33"/><stop offset="1" stop-color="#05070c"/></radialGradient>
+    <linearGradient id="wlSpeed" gradientUnits="userSpaceOnUse" x1="-60" y1="0" x2="-150" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <pattern id="wlGrip" width="5" height="10" patternUnits="userSpaceOnUse"><rect width="5" height="10" fill="#2b2b2f"/><rect width="2" height="10" fill="#1a1a1d"/></pattern>
+  </defs>
+  <!-- 風切りの線 -->
+  <g stroke="url(#wlSpeed)" stroke-linecap="round">
+    <line x1="-150" y1="40" x2="-70" y2="40" stroke-width="3"/><line x1="-140" y1="62" x2="-62" y2="62" stroke-width="4"/>
+    <line x1="-148" y1="84" x2="-80" y2="84" stroke-width="3"/><line x1="-120" y1="104" x2="-66" y2="104" stroke-width="2"/>
+  </g>
+  <!-- カメラボディ（黒） -->
+  <path d="M-62 44 h12 l6 -14 h22 l6 14 h18 v58 h-64 z" fill="url(#wlDark)"/>
+  <rect x="-66" y="52" width="14" height="50" rx="6" fill="#1b1b1e"/>
+  <rect x="-38" y="34" width="10" height="6" rx="1" fill="#d7262f"/>
+  <!-- マウント -->
+  <rect x="2" y="44" width="10" height="38" fill="#9a9a9e"/><rect x="10" y="42" width="8" height="42" fill="#2a2a2e"/>
+  <!-- 後ろ側の白鏡筒 -->
+  <path d="M18 42 h70 v42 h-70 z" fill="url(#wlBody)"/>
+  <!-- フォーカスリング（ゴム） -->
+  <rect x="88" y="36" width="54" height="54" rx="3" fill="url(#wlGrip)"/>
+  <rect x="88" y="36" width="54" height="54" rx="3" fill="url(#wlDark)" opacity=".35"/>
+  <!-- 太くなっていく白鏡筒 -->
+  <path d="M142 36 L262 14 L262 112 L142 90 z" fill="url(#wlBody)"/>
+  <!-- 三脚座（リング＋脚＋台座） -->
+  <path d="M176 24 L198 20 L198 106 L176 102 z" fill="#e9e6df" stroke="#a9a498" stroke-width="1.2"/>
+  <path d="M180 101 L194 104 L196 128 L182 128 z" fill="url(#wlBody)" stroke="#a9a498" stroke-width="1"/>
+  <rect x="164" y="127" width="50" height="10" rx="3" fill="#2a2a2e"/>
+  <rect x="166" y="136" width="46" height="3" rx="1.5" fill="#111"/>
+  <circle cx="189" cy="36" r="3.4" fill="#c9c5bb" stroke="#8d887c"/>
+  <!-- 赤リング -->
+  <path d="M256 15 L266 13 L266 113 L256 111 z" fill="#d7262f"/>
+  <!-- 先端の太い鏡筒 -->
+  <rect x="266" y="13" width="30" height="100" fill="url(#wlBody)"/>
+  <!-- フード（少し太く、先端は黒い内側） -->
+  <path d="M296 9 L360 5 L360 121 L296 117 z" fill="url(#wlBody)" stroke="#bdb8ac" stroke-width="1"/>
+  <rect x="296" y="9" width="5" height="108" fill="#cfcabd"/>
+  <ellipse cx="360" cy="63" rx="10" ry="58" fill="#0d0d10"/>
+  <ellipse cx="358" cy="63" rx="6" ry="44" fill="url(#wlGlass)"/>
+  <!-- ハイライト -->
+  <path d="M146 40 L258 22 L258 28 L146 46 z" fill="#fff" opacity=".7"/>
+  <rect x="22" y="46" width="62" height="5" fill="#fff" opacity=".7"/>
+</svg>`;
 function whiteLensFx() {
   if (reducedMotion) return;
-  const l = document.createElement('div'); l.className = 'white-lens'; document.body.appendChild(l); setTimeout(() => l.remove(), 2800);
+  const l = document.createElement('div'); l.className = 'white-lens'; l.innerHTML = WHITE_LENS_SVG; document.body.appendChild(l); setTimeout(() => l.remove(), 2800);
   sePlay.warp();
 }
 
