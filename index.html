@@ -465,6 +465,13 @@
   body.theme-cabinet{--bg:#06120e;--line:#1b3a30;--brass:#7fc4a6;--brass2:#a8f0d0;--mute:#7f9a90;
     background:linear-gradient(180deg,rgba(150,220,200,.06),transparent 40%),repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 2px,transparent 2px 90px),#06120e;}
   body.theme-cabinet .panel{background:linear-gradient(180deg,#0c1d18 0%,#081511 100%);}
+  /* コシナ：全てが解決する */
+  .solved-stamp{position:absolute;right:8px;bottom:22px;z-index:2;pointer-events:none;transform:rotate(-14deg);text-align:center;
+    font:900 .7rem/1.15 'Shippori Mincho',serif;color:#5fe39a;border:2px solid #2fa36b;border-radius:6px;padding:.15rem .35rem;
+    background:rgba(8,30,18,.75);letter-spacing:.05em;}
+  .solved-stamp.pop{animation:stampPop .45s cubic-bezier(.2,1.8,.4,1) both;}
+  @keyframes stampPop{from{transform:rotate(-14deg) scale(2.4);opacity:0}to{transform:rotate(-14deg) scale(1);opacity:1}}
+  .award.cosina{color:#b8ffd6;text-shadow:0 0 22px rgba(60,220,140,.8),0 3px 0 #0b3a22;}
 </style>
 </head>
 <body class="antialiased">
@@ -967,7 +974,10 @@ const GRADES = [
 const MAKERS = [
   {v:'pure',  l:'純正'},
   {v:'third', l:'サードパーティ', s:'社外（サード）'},
+  {v:'cosina', l:'🛐 コシナ（フォクトレンダー等）', s:'コシナ'},
 ];
+const isThird = l => l.maker === 'third' || l.maker === 'cosina';   // コシナもサードパーティ扱い（ただし全てを解決する）
+const isCosina = l => l.maker === 'cosina';
 /* 高級ライン（メーカーの上位ブランド）。maker は自動で合わせる */
 const LINES = [
   {v:'none', l:'なし',                   s:''},
@@ -1033,12 +1043,13 @@ const LEDGER = {
        labelFn: f => `明るさ・格（${isZoomType(f.type) ? 'ズーム' : '単焦点・その他'}）`, optsFn: apertureOpts, valFn: apertureVal,
        tagFn: it => short(isZoomType(it.type) ? APERTURE_ZOOM : APERTURE_PRIME, apertureVal(it))},
       {k:'line',  label:'高級ライン（L・GM・S-Line など）', opts:LINES, cls:'brass', tagFn: it => short(LINES, it.line || 'none')},
-      {k:'maker', label:'メーカー区分', opts:MAKERS, cls:'brass', step:2},
+      {k:'maker', label:'メーカー区分', opts:MAKERS, cls:'brass', step:2,
+       noteFn: f => f.maker === 'cosina' ? 'コシナを選んだ。これで全てが解決する。' : ''},
       buyField,
     ],
     defaults: {type:'std_zoom', focal:'other', grade:'std', line:'none', maker:'pure', buy:'new', rank:'ace', leica:false},
     autoBase: f => label(TYPES, f.type),
-    tagCls: (k, v) => k === 'line' ? (v === 'L' ? 'red' : 'gold') : k === 'grade' ? (v === 'pro' ? 'gold' : v === 'kit' ? 'red' : '') : ((k === 'maker' && v === 'third') || (k === 'buy' && v === 'loan')) ? 'red' : '',
+    tagCls: (k, v) => k === 'line' ? (v === 'L' ? 'red' : 'gold') : k === 'grade' ? (v === 'pro' ? 'gold' : v === 'kit' ? 'red' : '') : (k === 'maker' && v === 'cosina') ? 'gold' : ((k === 'maker' && v === 'third') || (k === 'buy' && v === 'loan')) ? 'red' : '',
   },
 };
 
@@ -1379,8 +1390,8 @@ const filmFlavors = m => {
 const oldOf = m => m.cur.filter(l => l.type === 'old').length;
 const oldWorkingOf = m => m.working.filter(l => l.type === 'old').length;
 const modernWorkingOf = m => m.working.filter(l => l.type !== 'old' && (isPro(l) || l.type === 'super_zoom')).length;   // 現行AFの大口径・高倍率
-const thirdOf = m => m.cur.filter(l => l.maker === 'third').length;
-const pureOf = m => m.cur.filter(l => l.maker !== 'third').length;   // 区分未設定は純正扱い
+const thirdOf = m => m.cur.filter(isThird).length;
+const pureOf = m => m.cur.filter(l => !isThird(l)).length;   // 区分未設定は純正扱い
 /* 高いボディ × 変なレンズ：ハイエンド or 35万以上のボディなのに大口径0本で撒き餌・オールド・高倍率のみ（スクールフォト構成は除外） */
 const isChiguhagu = m => m.N >= 1 && m.bodies.some(b => b.grade === 'flagship' || b.price >= 35) && !m.cur.some(isPro)
   && m.cur.every(l => l.grade === 'kit' || l.type === 'old' || l.type === 'super_zoom')
@@ -1455,12 +1466,12 @@ const YAKU = [
    g:'サードパーティ製レンズの魅力やコスパを存分に活かす賢い構成ですね。一度純正の基準レンズも触ってみると比較がさらに面白くなりますよ。'},
   {id:'third_numa', name:'社外レンズの沼の住人', yomi:'しゃがいがいのぜにうしない', em:'社', kind:'tane', kl:'種札', frame:'red', ribbon:'煽り', pri:45,
    desc:'稼働中のサードパーティレンズが2本以上',
-   test: m => m.working.filter(l => l.maker === 'third').length >= 2,
+   test: m => m.working.filter(isThird).length >= 2,
    h:'純正より安いはずなのに、なぜか次々とサードパーティを買い足して総額が膨らむ現象。「安物買い」ならぬ「社外買いの銭失い」にならないようご注意を。',
    g:'サードパーティならではの焦点距離や明るさをうまく取り入れていますね。純正とは違う写りのキャラクターを楽しめています。'},
   {id:'hybrid', name:'純正×社外ハイブリッド運用', yomi:'いいとこどり', em:'混', kind:'tane', kl:'種札', frame:'gold', ribbon:'現実主義', pri:50, honor:true,
    desc:'純正とサードパーティの両方が稼働中',
-   test: m => m.working.some(l => l.maker !== 'third') && m.working.some(l => l.maker === 'third'),
+   test: m => m.working.some(l => !isThird(l)) && m.working.some(isThird),
    h:'純正の信頼性とサードパーティの機動力・個性をいいとこ取りする現実主義。理屈と財布のバランス感覚が光ります。',
    g:'純正とサードパーティそれぞれの良さを理解して使い分ける柔軟な構成ですね。撮影シーンに合わせた賢い選び方です。'},
 
@@ -1797,6 +1808,12 @@ const YAKU = [
    desc:'機材総額100万円以上 × 稼働率3割以下',
    test: m => (m.B + m.Ltotal) >= 100 && m.U <= 0.3,
    h:'100万円超えの機材で稼働率3割以下。あなたの写真より、あなたの消費がカメラ業界を支えています。', g:'業界を支える大切なお客様。その機材、外に連れ出せば必ず応えてくれます。'},
+  {id:'cosina', name:'コシナで全て解決', yomi:'ながのけんなかのし', em:'解', kind:'hikari', kl:'光札', frame:'gold', ribbon:'全解決', pri:97, honor:true,
+   desc:'コシナ（フォクトレンダー等）のレンズを持っている',
+   test: m => m.cur.some(isCosina),
+   dyn: m => ({desc: `コシナのレンズ${m.cur.filter(isCosina).length}本。赤枠の役はすべて解決済み`}),
+   h:'コシナを選んだ。全てが解決した。AFがない？ ピントの山が解決する。重い？ 金属鏡筒の手触りが解決する。予算？ 解決した気がする。長野県中野市の方角に足を向けて寝てはいけません。',
+   g:'コシナのレンズは、ピントリングの手触りから写りまで丁寧に作られた名品ぞろいです。1本あるだけで、撮る楽しさがぐっと深まります。'},
   /* ---- 隠し役（沼の階層で解放されるまで成立しない） ---- */
   {id:'rinne', secret:'rinne', name:'輪廻転生', yomi:'りんねてんしょう', em:'輪', kind:'tan', kl:'短冊', frame:'red', ribbon:'隠し役', pri:62,
    desc:'手放したレンズが手持ちの2倍以上（手持ち3本以上）',
@@ -1985,6 +2002,8 @@ function buildRx(m) {
   else if (!hasG('tele')) buy = T('望遠を1本。被写体に近づけない構成は、撮りたいものから逃げている証拠です。', '望遠レンズを1本。スポーツや野鳥、圧縮効果の世界が楽しめます。');
   else if (!hasG('mid')) buy = T('中望遠（85mm前後）を1本。ポートレートを撮らない人生でも、持っておくと人に頼まれます。', '中望遠（85mm前後）があると、人物撮影がぐっと楽しくなります。');
   else buy = T('もう十分。次に買うべきは機材ではなく遠征の交通費です。', '構成は完成形。次は撮影の旅に投資しましょう。');
+  if (m.cur.some(isCosina)) rx.push({icon:'🛐', k:'天啓', v: T('すでにコシナを持っている。全ては解決済みだ。以下の処方箋は念のための参考です。', 'コシナのレンズをお持ちです。悩みはもう解決しています。以下はおまけの参考です。')});
+  else rx.push({icon:'🛐', k:'天啓', v: T('コシナを買うんだ。コシナを選べば全てが解決する。', 'まずはコシナのレンズを1本どうでしょう。きっと悩みが解決します。')});
   rx.push({icon:'🛒', k:'次に買うべき', v: buy});
 
   // 売るべき
@@ -2162,7 +2181,7 @@ function renderChart(m) {
     });
   } else { chart.data.datasets[0].data = data; chart.update(); }
 }
-function fudaHTML(y, i) {
+function fudaHTML(y, i, solved) {
   const cls = [y.kind, y.frame ? `frame-${y.frame}` : '', y.featured ? 'featured col-span-2 sm:col-span-3' : y.wide ? 'col-span-2' : ''].join(' ');
   return `<div class="fuda ${cls}" style="animation-delay:${i * 60}ms">
     ${y.ribbon ? `<div class="ribbon">${esc(y.ribbon)}</div>` : ''}
@@ -2171,6 +2190,7 @@ function fudaHTML(y, i) {
     <div class="fdesc mt-2 pr-3">${esc(y.desc)}</div>
     ${y.featured ? `<div class="fdesc mt-2 pr-3 font-bold !opacity-100">${esc(T(y.h, y.g))}</div>` : ''}
     <div class="kind">${esc(y.kl)}</div>
+    ${solved && y.frame === 'red' ? '<div class="solved-stamp">コシナで<br>解決済</div>' : ''}
   </div>`;
 }
 function renderResults(m) {
@@ -2213,7 +2233,7 @@ function renderResults(m) {
         <div class="red-dot-cap text-xs text-[color:var(--mute)] mt-3 text-center">${esc(`${capText} ${tap}`)}</div>
       </div>`;
   } else
-  $('yakuGrid').innerHTML = m.yaku.length ? m.yaku.map(fudaHTML).join('')
+  $('yakuGrid').innerHTML = m.yaku.length ? m.yaku.map((y, i) => fudaHTML(y, i, m.cur.some(isCosina))).join('')
     : `<div class="col-span-full text-sm text-[color:var(--mute)] text-center py-6 border border-dashed border-[#33333a] rounded-xl">役なし。${esc(T('盛り上がりに欠ける、堅実すぎる手札です。', 'まだ役はありません。構成を変えると出現するかも。'))}</div>`;
 
   // カルテ
@@ -2335,6 +2355,7 @@ function submitForm(kind) {
   const list = state[L.key];
   let newLeica = !!data.leica, newEbi = kind === 'lens' && isEbiCombo(data);
   const newFish = kind === 'lens' && data.type === 'fisheye' && !(prev && prev.type === 'fisheye');
+  const newCosina = kind === 'lens' && data.maker === 'cosina' && !(prev && prev.maker === 'cosina');
   if (f.editingId) {
     const it = list.find(x => x.id === f.editingId);
     if (it) {
@@ -2357,6 +2378,7 @@ function submitForm(kind) {
   if (newLeica) triggerLeica(`${L.noun}「${name}」`);
   else if (newEbi && !EBI.active && !N88.active && !MELT.active) setTimeout(startEbi, 450);
   else if (newFish) setTimeout(() => fisheyeFx(name), 250);
+  else if (newCosina) setTimeout(cosinaFx, 300);
   else if (kind === 'lens') maybeMftQuiver();
 }
 function startEdit(kind, id) {
@@ -3271,6 +3293,18 @@ function specialFx(m) {
   if (enter('ace')) setTimeout(awardFx, 350);
   SFX.prev = now; SFX.init = true;
   updateYoichi();
+}
+
+/* コシナを登録した瞬間：全てが解決する */
+function cosinaFx() {
+  sePlay.fanfare();
+  logEvent('コシナを選んだ → 全てが解決', '🛐');
+  const a = document.createElement('div'); a.className = 'award cosina';
+  a.innerHTML = `🛐 全て解決<small>${esc(T('MF？ 解決。重さ？ 解決。予算？ 解決（した気がする）。', 'コシナのレンズで、悩みがひとつ解決しました。'))}</small>`;
+  document.body.appendChild(a); setTimeout(() => a.remove(), 3700);
+  const red = document.querySelectorAll('#yakuGrid .solved-stamp');
+  red.forEach((st, i) => { st.classList.add('pop'); st.style.animationDelay = (600 + i * 180) + 'ms'; });
+  if (red.length) setTimeout(() => toast(`🛐 赤枠の役${red.length}つが、コシナにより解決済みになりました`), 900);
 }
 
 /* ================= メタ進行：沼の階層・役図鑑 ================= */
