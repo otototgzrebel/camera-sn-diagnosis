@@ -458,6 +458,13 @@
   #gedatsu p.vis{opacity:1;}
   #gedatsu button{margin-top:1.6rem;padding:.55rem 1.4rem;border-radius:999px;border:1px solid #7a5a20;background:#3a2a10;color:#fff3dc;font-weight:700;}
   /* 解放テーマ（夜市・ジャンク箱の方が優先） */
+  /* 段階解放：最初は真面目な診断ツールのふり */
+  body.st-plain #gouChip, body.st-plain #metaPanel{display:none !important;}
+  body.st-nogag #headCtl, body.st-nogag #radarShape, body.st-nogag #famToggle, body.st-nogag #proverbPanel{display:none !important;}
+  body.st-nofx #bonusBadge, body.st-nofx #poorBadge, body.st-nofx #richBadge{display:none !important;}
+  .plain-list{list-style:none;margin:0;padding:0;font-size:.88rem;}
+  .plain-list li{padding:.45rem .2rem;border-bottom:1px solid #26262c;}
+  .plain-list li::before{content:'・';color:var(--mute);}
   html:has(body.theme-darkroom){background:#140303;}
   body.theme-darkroom{--bg:#140303;--line:#3a1515;--brass:#d8553a;--brass2:#ff8a65;--mute:#9a7a74;
     background:radial-gradient(1000px 520px at 50% -12%,rgba(255,40,20,.2),transparent 62%),repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px),#140303;}
@@ -500,7 +507,7 @@
       </h1>
       <p class="text-sm text-[color:var(--mute)] mt-1">— 実質L/B比 ＆ 機材役カルテ ／ その沼、深さを測ります。</p>
     </div>
-    <div class="flex items-center gap-3 panel px-4 py-3">
+    <div class="flex items-center gap-3 panel px-4 py-3" id="headCtl">
       <div class="text-right">
         <div class="text-xs text-[color:var(--mute)]">カルテの口調</div>
         <div id="modeLabel" class="font-bold text-sm">辛口モード</div>
@@ -516,7 +523,7 @@
 <main class="max-w-7xl mx-auto px-4 pb-10 space-y-5">
 
   <!-- ===== Presets ===== -->
-  <section class="panel p-4">
+  <section class="panel p-4" id="presetPanel">
     <div class="panel-title mb-3">お試しプリセット（ワンタップで仮データ投入）</div>
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
       <button class="preset" data-preset="ace">
@@ -692,7 +699,7 @@
       <!-- Yaku -->
       <section class="panel p-4 md:p-5">
         <div class="flex items-center justify-between mb-3">
-          <div class="panel-title">機材役（成立した役）</div>
+          <div class="panel-title" id="yakuTitle">機材役（成立した役）</div>
           <div id="yakuCount" class="text-xs text-[color:var(--mute)]"></div>
         </div>
         <div id="yakuGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
@@ -712,7 +719,7 @@
       </section>
 
       <!-- Proverbs -->
-      <section class="panel p-4 md:p-5">
+      <section class="panel p-4 md:p-5" id="proverbPanel">
         <div class="flex items-start justify-between gap-3 mb-1">
           <div class="panel-title">カメラ界隈の真理＆嘘八百カルテ</div>
           <button id="btnProverb" class="btn btn-ghost !py-1.5 !px-3 !text-xs shrink-0">🔄 別の格言を見る</button>
@@ -1222,10 +1229,10 @@ function saveMeta() { try { localStorage.setItem(META_KEY, JSON.stringify(META))
 /* 沼の階層：過去最深の沼深度（m）で解放。浅くなっても解放済みは残る */
 const LEVELS = [
   {at: 0,   name: '水たまり',     em: '💧'},
-  {at: 5,   name: 'くるぶし',     em: '🦶', key: 'hint',     reward: '役図鑑のヒント（未発見の役の「読み」が見える）'},
-  {at: 12,  name: '腰まで',       em: '🩳', key: 'darkroom', reward: 'テーマ「暗室」（セーフライトの赤）'},
-  {at: 25,  name: '肩まで',       em: '👕', key: 'rinne',    reward: '隠し役「輪廻転生」'},
-  {at: 40,  name: '頭まで沈没',   em: '🫧', key: 'night',    reward: '夜市モードをいつでも開催できる'},
+  {at: 5,   name: 'くるぶし',     em: '🦶', key: 'hint',     reward: '役が花札になる／沼の階層と役図鑑（ヒントつき）が見える'},
+  {at: 12,  name: '腰まで',       em: '🩳', key: 'darkroom', reward: '辛口モード・効果音・レーダーの形占い・格言カルテ／テーマ「暗室」'},
+  {at: 25,  name: '肩まで',       em: '👕', key: 'rinne',    reward: '役札が暴れ出す（パン・白レンズ・表彰式・こいこい・寄生生物・赤い丸 など）／隠し役「輪廻転生」'},
+  {at: 40,  name: '頭まで沈没',   em: '🫧', key: 'night',    reward: '乱入イベント解禁（生首・請求書・ボディ増殖・エビフライ・MFT溶解・NUMA-BASIC・湿気・夜市）／夜市をいつでも開催'},
   {at: 60,  name: 'マリアナ海溝', em: '🐟', key: 'gold',     reward: 'テーマ「金箔」'},
   {at: 80,  name: '深海魚の住処', em: '🦑', key: 'cabinet',  reward: 'テーマ「防湿庫」（湿度40%の緑）'},
   {at: 110, name: '沼の底',       em: '🪨', key: 'nushi',    reward: '隠し役「沼の主」'},
@@ -1233,6 +1240,10 @@ const LEVELS = [
 ];
 const levelOf = d => LEVELS.reduce((i, l, k) => d >= l.at ? k : i, 0);
 function metaHas(key) { const l = LEVELS.find(x => x.key === key); return !!l && META.maxDepth >= l.at; }
+/* 派手さの段階解放：最初は真面目な診断ツールのふり。沼の階層が深くなるほど本性を現す（ローグライク）
+   meta/fuda=5m（花札・沼の階層） harsh/sound/gag=12m（辛口・効果音・ギャグ） fx=25m（演出） chaos=40m（乱入イベント） */
+const FEATS = {meta: 'hint', fuda: 'hint', harsh: 'darkroom', sound: 'darkroom', gag: 'darkroom', fx: 'rinne', chaos: 'night'};
+const feat = k => metaHas(FEATS[k]);
 
 function logEvent(text, icon = '・') {
   state.events.unshift({ts: Date.now(), text, icon});
@@ -1288,7 +1299,7 @@ $('toastLogClose').addEventListener('click', () => setToastLog(false));
 $('toastLogClear').addEventListener('click', () => { toastLog = []; try { localStorage.removeItem(TOAST_LOG_KEY); } catch (e) {} renderToastLog(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('toastLogPanel').classList.contains('open')) setToastLog(false); });
 document.addEventListener('pointerdown', e => { if ($('toastLogPanel').classList.contains('open') && !e.target.closest('#toastLogPanel,#toastLogBtn')) setToastLog(false); });
-const T = (h, g) => state.mode === 'gentle' ? g : h;
+const T = (h, g) => state.mode === 'gentle' || !feat('harsh') ? g : h;   // 辛口は「腰まで」で解放
 const sum = (arr, fn) => arr.reduce((a, x) => a + fn(x), 0);
 
 /* ================= 計算エンジン ================= */
@@ -1339,7 +1350,7 @@ function compute() {
                .sort((a, b) => (b.pri || 0) - (a.pri || 0));
   // ライカが1つでも存在すると、役はすべて没収（赤い丸だけが残る）
   m.leicaItems = [...m.bodies, ...m.cur].filter(x => x.leica);
-  if (m.leicaItems.length) { m.confiscated = m.yaku; m.yaku = []; }
+  if (m.leicaItems.length && feat('fx')) { m.confiscated = m.yaku; m.yaku = []; }
   m.yakuIds = new Set(m.yaku.map(y => y.id));
   m.fit = Math.round(clamp(m.type.fit(m)));
   return m;
@@ -1511,7 +1522,7 @@ const YAKU = [
 
   /* ===== 純正／サードパーティ判定（区分未設定は純正扱い） ===== */
   {id:'sigma_dt', name:'シグマ童貞', yomi:'いじりわく', em:'純', kind:'tan', kl:'短冊', frame:'red', ribbon:'イジり', pri:47,
-   desc:'現役レンズ2本以上がすべて純正（サードパーティ0本）。「タムロンは怖くない」成立時は出ない',
+   desc:'現役レンズ2本以上がすべて純正（サードパーティ0本）',
    test: m => m.N >= 2 && thirdOf(m) === 0 && !YAKU_BY_ID.tamron.test(m),   // 「タムロンは怖くない」成立時は褒めが優先
    h:'純正の安心感という安全地帯から一歩も出ない「シグマ童貞」。Artの解像もIシリーズの質感も知らずに終わる気ですか？ そろそろサードパーティの扉を叩きましょう。',
    g:'純正ならではのAFや色味の統一感を大切にする王道スタイルですね。サードパーティの個性もいつか覗くと新しい楽しさが見つかりますよ。'},
@@ -1683,7 +1694,7 @@ const YAKU = [
    h:'35mm・50mm・85mmを揃えた王道ポートレート布陣。あとは撮らせてくれる被写体さえ見つかれば完璧です（一番の難関）。',
    g:'35・50・85の王道ポートレート布陣。どんな人物撮影にも対応できます。'},
   {id:'maigo', name:'標準域の迷子', yomi:'ひょうじゅんいきのまいご', em:'迷', kind:'tan', kl:'短冊', pri:26,
-   desc:'35mm と 50mm を両方保有（三種の神器が揃っていれば出ない）',
+   desc:'35mm と 50mm を両方保有',
    test: m => m.cur.some(l => l.focal === 'f35') && m.cur.some(l => l.focal === 'f50') && !YAKU_BY_ID.jingi.test(m),   // 三種の神器が揃えば迷子ではない
    h:'「一歩引けば50mm、一歩寄れば35mm」と言いながら両方買ってしまう標準域の迷子。自分のパーソナルスペースが定まっていません。',
    g:'35mmと50mm、似て非なる2つの画角を使い分ける繊細な感性の持ち主です。'},
@@ -1724,7 +1735,7 @@ const YAKU = [
    h:'日常の風景をドラマチックに歪ませる広角使い。余計なものが写り込む画面整理の難しさと日々戦っています。',
    g:'日常をドラマチックに切り取る広角使い。画面整理の腕が光ります。'},
   {id:'bunkatsu', name:'分割払いの勇者', yomi:'みらいのじぶんへのしゃっきん', em:'借', kind:'tan', kl:'短冊', frame:'red', ribbon:'煽り', pri:47,
-   desc:'ローン・分割 × 現役機材総額50万円以上（60回無金利ローンの王が成立していれば出ない）',
+   desc:'ローン・分割 × 現役機材総額50万円以上',
    test: m => m.buyN.loan > 0 && (m.B + m.Ltotal) >= 50 && !YAKU_BY_ID.loan60_king.test(m),
    h:'金利0%キャンペーンに魂を売った勇者。「月々数千円ならタダみたいなもの」と未来の自分にツケを回し続けています。',
    g:'計画的な分割で良い機材を早く手に入れる、時間を買う選択です。'},
@@ -1958,7 +1969,7 @@ function buildKarte(m) {
   const out = [];
   const t = m.type;
   // 最優先警報は冒頭に
-  m.yaku.filter(y => y.featured).forEach(y => out.push(`<p class="alert">🚨 <b class="serif text-[color:var(--red2)]">${esc(y.name)}</b>：${esc(T(y.h, y.g))}</p>`));
+  if (feat('fuda')) m.yaku.filter(y => y.featured).forEach(y => out.push(`<p class="alert">🚨 <b class="serif text-[color:var(--red2)]">${esc(y.name)}</b>：${esc(T(y.h, y.g))}</p>`));
 
   out.push(`<p><span class="text-lg mr-1">${t.icon}</span><b class="text-[color:var(--brass2)]">【${esc(t.name)}】</b> ${esc(T(t.harsh, t.gentle))}</p>`);
   const wt = wealthTier(m);
@@ -2018,8 +2029,8 @@ function buildKarte(m) {
   // 二刀流
   if (m.settings.mounts >= 2 && m.nAce < m.settings.mounts) out.push(`<p>⚔️ ${esc(T(`${m.settings.mounts >= 3 ? '3マウント以上' : '二刀流'}なのにエースは${m.nAce}本。各マウントにエースがいない二刀流は、ただの分散投資の失敗です。新製品発表会のたびに心だけ浮気していませんか。`, '複数マウントそれぞれにエースが育つと、二刀流の真価が発揮されますよ。'))}</p>`);
 
-  // 役コメント
-  m.yaku.filter(y => !y.featured).forEach(y => {
+  // 役コメント（花札解放後）
+  if (feat('fuda')) m.yaku.filter(y => !y.featured).forEach(y => {
     const cls = y.frame === 'red' ? 'alert' : y.frame === 'gold' ? 'honor' : '';
     const ic = y.frame === 'gold' ? '🏅' : y.frame === 'red' ? '🔥' : '🎴';
     out.push(`<p class="${cls}">${ic} <b class="serif ${y.frame === 'gold' ? 'text-[color:var(--brass2)]' : 'text-[color:var(--red2)]'}">${esc(y.name)}</b>：${esc(T(y.h, y.g))}${y.hx && y.hx(m) ? ' ' + esc(y.hx(m)) : ''}</p>`);
@@ -2051,8 +2062,8 @@ function buildRx(m) {
   else if (!hasG('tele')) buy = T('望遠を1本。被写体に近づけない構成は、撮りたいものから逃げている証拠です。', '望遠レンズを1本。スポーツや野鳥、圧縮効果の世界が楽しめます。');
   else if (!hasG('mid')) buy = T('中望遠（85mm前後）を1本。ポートレートを撮らない人生でも、持っておくと人に頼まれます。', '中望遠（85mm前後）があると、人物撮影がぐっと楽しくなります。');
   else buy = T('もう十分。次に買うべきは機材ではなく遠征の交通費です。', '構成は完成形。次は撮影の旅に投資しましょう。');
-  if (m.cur.some(isCosina)) rx.push({icon:'🛐', k:'天啓', v: T('すでにコシナを持っている。全ては解決済みだ。以下の処方箋は念のための参考です。', 'コシナのレンズをお持ちです。悩みはもう解決しています。以下はおまけの参考です。')});
-  else rx.push({icon:'🛐', k:'天啓', v: T('コシナを買うんだ。コシナを選べば全てが解決する。', 'まずはコシナのレンズを1本どうでしょう。きっと悩みが解決します。')});
+  if (feat('gag') && m.cur.some(isCosina)) rx.push({icon:'🛐', k:'天啓', v: T('すでにコシナを持っている。全ては解決済みだ。以下の処方箋は念のための参考です。', 'コシナのレンズをお持ちです。悩みはもう解決しています。以下はおまけの参考です。')});
+  else if (feat('gag')) rx.push({icon:'🛐', k:'天啓', v: T('コシナを買うんだ。コシナを選べば全てが解決する。', 'まずはコシナのレンズを1本どうでしょう。きっと悩みが解決します。')});
   rx.push({icon:'🛒', k:'次に買うべき', v: buy});
 
   // 売るべき
@@ -2114,7 +2125,7 @@ function rankChipsHTML(current, attrs, list = RANKS) {
 }
 function fieldHTML(kind, f, fd) {
   return `<div><div class="text-xs text-[color:var(--mute)] mb-1.5">${fd.labelFn ? fd.labelFn(f) : fd.label}</div>
-    <div class="flex flex-wrap gap-1.5">${chipsHTML(fd.optsFn ? fd.optsFn(f) : fd.opts, fd.valFn ? fd.valFn(f) : f[fd.k], `f:${kind}:${fd.k}`, fd.cls || '')}</div>${fd.noteFn && fd.noteFn(f) ? `<div class="gorua">${esc(fd.noteFn(f))}</div>` : ''}</div>`;
+    <div class="flex flex-wrap gap-1.5">${chipsHTML(fd.optsFn ? fd.optsFn(f) : fd.opts, fd.valFn ? fd.valFn(f) : f[fd.k], `f:${kind}:${fd.k}`, fd.cls || '')}</div>${fd.noteFn && feat('gag') && fd.noteFn(f) ? `<div class="gorua">${esc(fd.noteFn(f))}</div>` : ''}</div>`;
 }
 /* 入力フォーム：ステップ分割をやめ、1画面に「1 どんな機材？ → 2 価格・購入・稼働 → 追加」の順で全部並べる */
 function renderForm(kind) {
@@ -2244,8 +2255,9 @@ function renderChart(m) {
   lastRadarM = m;
   const data = AXES.map(([k]) => Math.round(m.s[k]));
   const shape = radarShape(m);
+  if (!feat('gag')) famOn = false;
   $('radarShape').innerHTML = `<div class="rs-name">形占い：${esc(shape.n)}</div><div class="rs-text">${esc(shape.t)}</div>`;
-  $('radar').classList.toggle('ufo', !!shape.ufo && !reducedMotion);
+  $('radar').classList.toggle('ufo', !!shape.ufo && !reducedMotion && feat('gag'));
   $('famToggle').classList.toggle('on', famOn); $('famToggle').setAttribute('aria-pressed', String(famOn));
   if (typeof Chart === 'undefined') { $('chartFallback').classList.remove('hidden'); return; }
   const fam = {label: '家計から見た図', data: famView(m), backgroundColor: 'rgba(140,160,190,0.10)', borderColor: '#9fb3d1', borderWidth: 1.5,
@@ -2257,7 +2269,7 @@ function renderChart(m) {
         pointBackgroundColor: '#e8c877', pointBorderColor: '#1a1408', pointRadius: 4, pointHoverRadius: 6}]},
       options: {responsive: true, maintainAspectRatio: false, animation: {duration: 450},
         plugins: {legend: {display: false}, tooltip: {callbacks: {
-          label: c => c.datasetIndex === 0 ? ` ${c.raw} 点 — ${axisQuip(AXES[c.dataIndex][0], c.raw)}`
+          label: c => c.datasetIndex === 0 ? (feat('gag') ? ` ${c.raw} 点 — ${axisQuip(AXES[c.dataIndex][0], c.raw)}` : ` ${c.raw} 点`)
             : ` 家計から見ると ${c.raw} 点 — ${FAM_QUIP[AXES[c.dataIndex][0]]()}`}}},
         scales: {r: {min: 0, max: 100, ticks: {stepSize: 25, display: false},
           grid: {color: 'rgba(255,255,255,0.08)'}, angleLines: {color: 'rgba(255,255,255,0.10)'},
@@ -2318,7 +2330,14 @@ function renderResults(m) {
       <div class="meter flex-1"><i style="width:${m.s[k]}%"></i></div><span class="w-8 text-right tabular-nums">${Math.round(m.s[k])}</span></div>`).join('');
   renderChart(m);
 
-  // 役
+  // 役（花札解放前は「構成の特徴」として地味な一覧で出す）
+  $('yakuTitle').textContent = feat('fuda') ? '機材役（成立した役）' : '構成の特徴';
+  if (!feat('fuda')) {
+    $('yakuCount').textContent = m.yaku.length ? `${m.yaku.length}件` : '';
+    $('yakuGrid').innerHTML = m.yaku.length
+      ? `<ul class="col-span-full plain-list">${m.yaku.map(y => `<li>${esc(YAKU_BY_ID[y.id].desc)}</li>`).join('')}</ul>`
+      : '<div class="col-span-full text-sm text-[color:var(--mute)] py-3">特記事項はありません。</div>';
+  } else {
   const nGold = m.yaku.filter(y => y.frame === 'gold').length, nRed = m.yaku.filter(y => y.frame === 'red').length;
   $('yakuCount').innerHTML = `${m.yaku.length}役 成立 <span class="ml-2 text-[color:var(--brass2)]">金枠${nGold}</span> <span class="text-[color:var(--red2)]">赤枠${nRed}</span>`;
   if (m.confiscated) {
@@ -2336,9 +2355,10 @@ function renderResults(m) {
   } else
   $('yakuGrid').innerHTML = m.yaku.length ? m.yaku.map((y, i) => fudaHTML(y, i, m.cur.some(isCosina))).join('')
     : `<div class="col-span-full text-sm text-[color:var(--mute)] text-center py-6 border border-dashed border-[#33333a] rounded-xl">役なし。${esc(T('盛り上がりに欠ける、堅実すぎる手札です。', 'まだ役はありません。構成を変えると出現するかも。'))}</div>`;
+  }
 
   // カルテ
-  $('karteTitle').textContent = state.mode === 'gentle' ? 'やさしいカルテ' : '辛口カルテ';
+  $('karteTitle').textContent = !feat('harsh') ? '診断カルテ' : state.mode === 'gentle' ? 'やさしいカルテ' : '辛口カルテ';
   $('depthBadge').innerHTML = `<span class="text-[color:var(--mute)]">沼深度</span> <b class="text-[color:var(--brass2)] tabular-nums">${f1(m.depth)}m</b> <span class="stamp !text-xs ml-1">${LEVELS[levelOf(m.depth)].name}</span>`;
   $('karte').innerHTML = buildKarte(m);
   $('rx').innerHTML = buildRx(m).map(r => `<div class="rx rounded-r-lg px-3 py-2">
@@ -2402,7 +2422,7 @@ function renderAll(full = false) {
   renderHistory();
   renderMode();
   renderSoundBtn();
-  updateNamakubiMode(m);
+  updateNamakubiMode(feat('chaos') ? m : Object.assign({}, m, {orphans: []}));
   updateWealthFx(m, !full);
   updateJunkTheme(m);
   specialFx(m);
@@ -2476,10 +2496,10 @@ function submitForm(kind) {
   }
   resetForm(kind);
   renderAll();
-  if (newLeica) triggerLeica(`${L.noun}「${name}」`);
-  else if (newEbi && !EBI.active && !N88.active && !MELT.active) setTimeout(startEbi, 450);
-  else if (newFish) setTimeout(() => fisheyeFx(name), 250);
-  else if (newCosina) setTimeout(cosinaFx, 300);
+  if (newLeica && feat('chaos')) triggerLeica(`${L.noun}「${name}」`);
+  else if (newEbi && feat('chaos') && !EBI.active && !N88.active && !MELT.active) setTimeout(startEbi, 450);
+  else if (newFish && feat('fx')) setTimeout(() => fisheyeFx(name), 250);
+  else if (newCosina && feat('fx')) setTimeout(cosinaFx, 300);
   else if (kind === 'lens') maybeMftQuiver();
 }
 function startEdit(kind, id) {
@@ -2805,7 +2825,7 @@ async function mftQuiver() {
 /* renderAll のたびに呼ばれる：初回MFTオンリー確定で第1段階 */
 function scheduleMftCheck() {
   renderMeltDebug();
-  if (MELT.active || state.flags.mftMelted || !isMftOnly()) return;
+  if (!feat('chaos') || MELT.active || state.flags.mftMelted || !isMftOnly()) return;
   clearTimeout(MELT.timer);
   MELT.timer = setTimeout(() => {               // ライカ判定（同期で N88.active が立つ）を先に通す
     if (!MELT.active && !N88.active && !state.flags.mftMelted && isMftOnly()) mftFullMelt();
@@ -2813,7 +2833,7 @@ function scheduleMftCheck() {
 }
 /* レンズの追加・編集・稼働変更のたびに呼ぶ：第2段階 */
 function maybeMftQuiver() {
-  if (state.flags.mftMelted && isMftOnly()) setTimeout(() => { if (!N88.active) mftQuiver(); }, 60);
+  if (feat('chaos') && state.flags.mftMelted && isMftOnly()) setTimeout(() => { if (!N88.active) mftQuiver(); }, 60);
 }
 function renderMeltDebug() {
   const el = $('dbgMeltState'); if (!el) return;
@@ -2842,7 +2862,7 @@ const SE = {ctx: null, master: null, noise: null, last: {}};
 const SE_VOLS = [{v:'low', l:'小', g:0.08}, {v:'mid', l:'中', g:0.22}, {v:'high', l:'大', g:0.5}];
 const seMasterGain = () => (SE_VOLS.find(x => x.v === state.seVol) || SE_VOLS[1]).g;
 function seCtx() {
-  if (state.sound === false) return null;
+  if (state.sound === false || !feat('sound')) return null;   // 効果音は「腰まで」で解放
   try {
     if (!SE.ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -2967,7 +2987,7 @@ function shakeScreen() {
 /* ジャンク箱漁り：称号が成立している間は背景が暗い青になる */
 let junkInit = false;
 function updateJunkTheme(m) {
-  const on = m.yaku.some(y => y.id === 'junk_box');
+  const on = feat('fx') && m.yaku.some(y => y.id === 'junk_box');
   const first = !junkInit; junkInit = true;
   if (on === document.body.classList.contains('junk')) return;
   document.body.classList.toggle('junk', on);
@@ -2979,9 +2999,9 @@ function yakuFx(m) {
   const ids = new Set(m.yaku.map(y => y.id));
   if (prevYakuIds) {
     const fresh = m.yaku.filter(y => !prevYakuIds.has(y.id));
-    if (fresh.some(y => y.id === 'mount_contra')) { shakeScreen(); sePlay.buzzer(); }
+    if (fresh.some(y => y.id === 'mount_contra') && feat('fx')) { shakeScreen(); sePlay.buzzer(); }
     else if (fresh.some(y => y.frame)) sePlay.pashi();
-    if (fresh.length && Math.random() < PARASITE_RATE) setTimeout(spawnParasite, 0);   // 描画直後、役札と一緒に紛れ込む
+    if (fresh.length && feat('fx') && Math.random() < PARASITE_RATE) setTimeout(spawnParasite, 0);   // 描画直後、役札と一緒に紛れ込む
   }
   prevYakuIds = ids;
 }
@@ -3121,7 +3141,7 @@ function spawnParticle(kind) {
   setTimeout(() => p.remove(), 13000);
 }
 function updateWealthFx(m, changed) {
-  const tier = wealthTier(m), tot = m.B + m.Ltotal;
+  const tier = feat('fx') ? wealthTier(m) : 'std', tot = m.B + m.Ltotal;   // 金額帯演出は「肩まで」で解放
   const lvl = tier === 'poor' ? (tot <= 5 ? 2 : 1) : tier === 'rich' ? Math.min(5, Math.floor((tot - RICH_LINE) / 100) + 1) : 0;   // 300万超〜:★1、400万〜:★2 …最大★5
   $('poorBadge').classList.toggle('hidden', tier !== 'poor');
   $('richBadge').classList.toggle('hidden', tier !== 'rich');
@@ -3398,7 +3418,7 @@ function yoichiCall() {
   document.body.appendChild(c); setTimeout(() => c.remove(), 3300);
 }
 function updateYoichi() {
-  const h = new Date().getHours(), on = SFX.forceNight || (h >= 0 && h < 5);
+  const h = new Date().getHours(), on = feat('chaos') && (SFX.forceNight || (h >= 0 && h < 5));   // 夜市は「頭まで沈没」で解放
   if (on === SFX.yoichi && document.body.classList.contains('yoichi') === on) return;
   SFX.yoichi = on;
   document.body.classList.toggle('yoichi', on);
@@ -3416,9 +3436,10 @@ setInterval(updateYoichi, 60000);
 /* 毎回の描画で呼ぶ：状態の変化を見て演出を出し分ける */
 function specialFx(m) {
   const Y = id => m.yaku.some(y => y.id === id);
+  const fx = feat('fx'), chaos = feat('chaos');
   const now = {
-    goko: Y('goko_prime'), pan: Y('pan_no_kazu'), hachi: Y('hachimaki'),
-    loan: (m.buyAmt.loan || 0) > 100, fog: m.nCab >= 5, multiply: m.nb >= 3 && m.N === 1, ace: isAllAce(m),
+    goko: fx && Y('goko_prime'), pan: fx && Y('pan_no_kazu'), hachi: fx && Y('hachimaki'), ace: fx && isAllAce(m),
+    loan: chaos && (m.buyAmt.loan || 0) > 100, fog: chaos && m.nCab >= 5, multiply: chaos && m.nb >= 3 && m.N === 1,
   };
   const enter = k => SFX.init && now[k] && !SFX.prev[k];
   if (enter('goko')) setTimeout(() => koikoiFx(m), 500);
@@ -3466,9 +3487,9 @@ function metaUpdate(m) {
   META.init = true;
   saveMeta();
   if (first) {
-    if (fresh.length || after) setTimeout(() => toast(`📖 役図鑑を作成：${fresh.length}役を記録／${LEVELS[after].em} 第${after}階層「${LEVELS[after].name}」から開始`), 900);
+    if (feat('meta') && (fresh.length || after)) setTimeout(() => toast(`📖 役図鑑を作成：${fresh.length}役を記録／${LEVELS[after].em} 第${after}階層「${LEVELS[after].name}」から開始`), 900);
   } else {
-    if (fresh.length) setTimeout(() => { toast(`📖 図鑑に新記録：「${fresh.map(y => y.name).join('」「')}」`); bumpChip(); }, 600);
+    if (fresh.length && feat('meta')) setTimeout(() => { toast(`📖 図鑑に新記録：「${fresh.map(y => y.name).join('」「')}」`); bumpChip(); }, 600);
     if (after > before) {
       for (let k = before + 1; k <= after; k++) logEvent(`沼の階層 第${k}階層「${LEVELS[k].name}」到達（${LEVELS[k].reward}）`, '🔓');
       queueLevelUp(before, after);
@@ -3505,6 +3526,9 @@ function gedatsuFx() {
   $('gedatsuClose').onclick = () => { g.classList.remove('in'); setTimeout(() => { g.classList.remove('show'); g.innerHTML = ''; }, 1600); };
 }
 function applyMetaPrefs() {
+  document.body.classList.toggle('st-plain', !feat('fuda'));   // 沼の階層・役図鑑を隠す
+  document.body.classList.toggle('st-nogag', !feat('gag'));    // 口調切替・効果音・形占い・格言を隠す
+  document.body.classList.toggle('st-nofx', !feat('fx'));      // スコア補正・金額帯バッジを隠す
   const th = META.theme !== 'none' && metaHas(META.theme) ? META.theme : 'none';
   META_THEMES.forEach(t => document.body.classList.toggle('theme-' + t, t !== 'none' && t === th));
   const night = metaHas('night') && META.nightAlways;
@@ -3690,7 +3714,7 @@ $('yakuGrid').addEventListener('click', e => {
   const p = e.target.closest('.parasite-card');
   if (p) { if (!p.classList.contains('caught')) catchParasite(p); return; }
   const card = e.target.closest('.fuda');
-  if (card) fudaNope(card);
+  if (card && feat('fx')) fudaNope(card);
 });
 $('bonusReset').addEventListener('click', () => {
   $('stainLayer').innerHTML = '';
