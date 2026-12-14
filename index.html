@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>カメラ機材SN比診断 v1.1.0 — 実質L/B比＆機材役カルテ</title>
+<title>カメラ機材SN比診断 v1.1.1 — 実質L/B比＆機材役カルテ</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -511,7 +511,7 @@
 <header class="max-w-7xl mx-auto px-4 pt-6 pb-4">
   <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
     <div>
-      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <span class="text-[color:var(--red2)]">v1.1.0</span></div>
+      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <span class="text-[color:var(--red2)]">v1.1.1</span></div>
       <h1 class="serif text-2xl md:text-4xl font-black leading-tight">
         カメラ機材<span class="text-[color:var(--red2)]">SN比</span>診断
       </h1>
@@ -837,7 +837,7 @@
   <div class="redline max-w-xs mx-auto mb-4 opacity-60"></div>
   <div>※入力データはお使いのブラウザ内（localStorage）にのみ保存され、外部サーバーには送信されません。</div>
   <div>※アクセス数の集計に <a href="https://www.goatcounter.com/" target="_blank" rel="noopener" class="underline">GoatCounter</a> を使用しています（Cookieなし・個人を特定する情報は収集しません）。</div>
-  <div>カメラ機材SN比診断 v1.1.0 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
+  <div>カメラ機材SN比診断 v1.1.1 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
 </footer>
 </div><!-- /#appRoot -->
 
@@ -930,7 +930,22 @@ const MEDIA = [
   {v:'digital', l:'📷 デジタル'},
   {v:'film',    l:'🎞️ フィルム（銀塩）'},
 ];
-const FILM_FORMATS = [{v:'ff', l:'35mm判（ライカ判）', s:'35mmフィルム'}];
+const FILM_FORMATS = [
+  {v:'35',   l:'35mm判（ライカ判）',               s:'35mmフィルム'},
+  {v:'aps',  l:'APSフィルム（IX240）',             s:'APSフィルム'},
+  {v:'110',  l:'110フィルム（ポケット）',          s:'110フィルム'},
+  {v:'mf',   l:'中判（ブローニー：645・6×6・6×7）', s:'中判フィルム'},
+  {v:'lf',   l:'大判（4×5・シートフィルム）',       s:'大判フィルム'},
+  {v:'inst', l:'📸 インスタント（チェキ・ゾフォート）', s:'インスタント'},
+];
+/* フィルムの判を、役の判定に使う「センサー区分」に読み替える */
+const FILM_SENSOR = {'35':'ff', aps:'small', '110':'small', mf:'mf', lf:'mf', inst:'small'};
+const FILM_NOTE = {
+  lf:   'スピードグラフィックか？ ライカは玩具か？',
+  inst: 'チェキこそがフィルムの覇者！',
+  '110':'ポケットに入るフィルム。現像してくれる店を探す旅が、もう撮影だ。',
+  aps:  'APSフィルム。……今どこで現像してるんだ？',
+};
 const isFilmF = f => f.grade === 'film';
 const SYSTEMS = [
   {v:'ml',      l:'ミラーレス'},
@@ -994,6 +1009,40 @@ const FOCALS = [
   {v:'tele',  l:'望遠・超望遠'},
   {v:'super', l:'高倍率'},
 ];
+/* レンズのフォーマット：焦点距離タグは「そのフォーマットで何mmか」で選び、中身は35mm判換算の役割として扱う */
+const LENS_FMTS = [
+  {v:'ff',    l:'フルサイズ / 35mm判',            s:''},
+  {v:'apsc',  l:'APS-C',                          s:'APS-C用'},
+  {v:'mft',   l:'マイクロフォーサーズ',           s:'MFT用'},
+  {v:'small', l:'1型以下（Qマウント・コンデジ等）', s:'1型以下用'},
+  {v:'mf',    l:'中判',                           s:'中判用'},
+  {v:'lf',    l:'大判（4×5）',                    s:'大判用'},
+  {v:'inst',  l:'インスタント（チェキ・ゾフォート）', s:'インスタント用'},
+  {v:'aps',   l:'APSフィルム',                    s:'APSフィルム用'},
+  {v:'110',   l:'110フィルム',                    s:'110用'},
+];
+/* フォーマットごとの実焦点距離の目安（広角上限・35・50・85・135相当） */
+const FMT_MM = {
+  ff:   ['〜28mm', '35mm', '50mm', '85mm', '135mm'],
+  apsc: ['〜18mm', '23〜24mm', '33〜35mm', '56mm', '85〜90mm'],
+  mft:  ['〜14mm', '17mm', '20〜25mm', '42.5〜45mm', '75mm'],
+  small:null,
+  mf:   ['〜50mm', '55〜65mm', '75〜90mm', '110〜150mm', '180〜210mm'],
+  lf:   ['〜90mm', '120mm', '150〜180mm', '240〜300mm', '360mm〜'],
+  inst: ['〜50mm', '60mm', '90mm', '150mm', '240mm'],
+  aps:  ['〜22mm', '28mm', '40mm', '68mm', '110mm'],
+  '110':['〜14mm', '18mm', '24〜25mm', '43mm', '70mm'],
+};
+const FOCAL_EQ = {wide:['〜28mm', '広角'], f35:['35mm', ''], f50:['50mm', '標準'], f85:['85mm', '中望遠'], f135:['135mm', '']};
+const FOCAL_IDX = {wide:0, f35:1, f50:2, f85:3, f135:4};
+function focalLabel(fmt, v, isShort) {
+  const base = opt(FOCALS, v);
+  if (!(v in FOCAL_IDX) || !fmt || fmt === 'ff') return isShort ? (base.s || base.l) : base.l;
+  const [eq, role] = FOCAL_EQ[v], tbl = FMT_MM[fmt];
+  const real = tbl ? tbl[FOCAL_IDX[v]] : null;
+  if (isShort) return real ? `${real}（換算${eq}）` : `換算${eq}`;
+  return real ? `${role ? role + '：' : ''}${real}（換算${eq}）` : `${role ? role + '：' : ''}換算${eq}`;
+}
 /* 焦点距離の大分類（大三元・猪鹿蝶・処方箋用） */
 const FOCAL_GROUP = {wide:'wide', f35:'std', f50:'std', other:'std', f85:'mid', f135:'mid', tele:'tele', super:'super'};
 /* 明るさ・格：表示はズーム／単焦点で切り替え。'ultra' は内部的に grade='pro' + ultra=true */
@@ -1076,17 +1125,16 @@ const LEDGER = {
       {k:'system', label:'カメラ方式',     opts:SYSTEMS,
        optsFn: f => isFilmF(f) ? SYSTEMS.filter(x => x.v !== 'ml') : SYSTEMS},
       {k:'sensor', label:'センサーサイズ', opts:SENSORS,
-       labelFn: f => isFilmF(f) ? 'フィルムフォーマット' : 'センサーサイズ',
-       optsFn: f => isFilmF(f) ? FILM_FORMATS : SENSORS,
-       valFn: f => isFilmF(f) ? 'ff' : f.sensor,
-       noteFn: f => isFilmF(f) ? 'ブローニー？ 4×5？ ハーフ？ そこまでやってらんねぇから、ここは35mmだけだ！ 文句あんのか！ゴルァ！' : '',
-       tagFn: it => isFilmF(it) ? '35mmフィルム' : short(SENSORS, it.sensor)},
+       showIf: f => !f || !isFilmF(f)},
+      {k:'film',   label:'フィルムの種類', opts:FILM_FORMATS,
+       showIf: f => !!f && isFilmF(f),
+       noteFn: f => FILM_NOTE[f.film] || ''},
       {k:'pixel',  label:'画素数クラス',   opts:PIXELS,
        showIf: f => !f || !isFilmF(f)},
       buyField,
     ],
-    defaults: {grade:'middle', system:'ml', sensor:'ff', pixel:'std', buy:'new', rank:'ace', leica:false, qty:1},
-    autoBase: f => isFilmF(f) ? `35mmフィルム・${short(SYSTEMS, f.system)}` : `${short(SENSORS, f.sensor)}・${short(SYSTEMS, f.system)}`,
+    defaults: {grade:'middle', system:'ml', sensor:'ff', film:'35', pixel:'std', buy:'new', rank:'ace', leica:false, qty:1},
+    autoBase: f => isFilmF(f) ? `${short(FILM_FORMATS, f.film || '35')}・${short(SYSTEMS, f.system)}` : `${short(SENSORS, f.sensor)}・${short(SYSTEMS, f.system)}`,
     tagCls: (k, v) => (k === 'grade' && v === 'flagship') || (k === 'pixel' && (v === 'high' || v === 'ultra')) ? 'gold' : (k === 'grade' && v === 'film') || (k === 'buy' && v === 'loan') ? 'red' : '',
   },
   lens: {
@@ -1094,7 +1142,12 @@ const LEDGER = {
     ranks: RANKS.filter(r => r.v !== 'sold'),        // レンズは現役のみ管理（売却は本数カウンターで代替）
     fields: [
       {k:'type',  label:'レンズ種別',   opts:TYPES},
-      {k:'focal', label:'焦点距離タグ', opts:FOCALS},
+      {k:'fmt',   label:'どのフォーマット用のレンズ？', opts:LENS_FMTS, tagFn: it => short(LENS_FMTS, it.fmt || 'ff')},
+      {k:'focal', label:'焦点距離タグ', opts:FOCALS,
+       labelFn: f => !f.fmt || f.fmt === 'ff' ? '焦点距離タグ' : `焦点距離タグ（${label(LENS_FMTS, f.fmt)}の実焦点距離で選んでOK）`,
+       optsFn: f => FOCALS.map(o => Object.assign({}, o, {l: focalLabel(f.fmt, o.v)})),
+       noteFn: f => f.fmt === 'small' ? 'Qマウントの8.5mmなら換算約47mm→「換算50mm」。1型の9mmなら換算約24mm→「換算〜28mm」。換算は自分の感覚で決めてよし！' : '',
+       tagFn: it => focalLabel(it.fmt, it.focal, true)},
       {k:'grade', label:'明るさ・格',   opts:GRADES,
        labelFn: f => `明るさ・格（${isZoomType(f.type) ? 'ズーム' : '単焦点・その他'}）`, optsFn: apertureOpts, valFn: apertureVal,
        tagFn: it => short(isZoomType(it.type) ? APERTURE_ZOOM : APERTURE_PRIME, apertureVal(it))},
@@ -1103,7 +1156,7 @@ const LEDGER = {
        noteFn: f => f.maker === 'cosina' ? 'コシナを選んだ。これで全てが解決する。' : ''},
       buyField,
     ],
-    defaults: {type:'std_zoom', focal:'other', grade:'std', line:'none', maker:'pure', buy:'new', rank:'ace', leica:false},
+    defaults: {type:'std_zoom', fmt:'ff', focal:'other', grade:'std', line:'none', maker:'pure', buy:'new', rank:'ace', leica:false},
     autoBase: f => label(TYPES, f.type),
     tagCls: (k, v) => k === 'line' ? (v === 'L' ? 'red' : 'gold') : k === 'grade' ? (v === 'pro' ? 'gold' : v === 'kit' ? 'red' : '') : (k === 'maker' && v === 'cosina') ? 'gold' : ((k === 'maker' && v === 'third') || (k === 'buy' && v === 'loan')) ? 'red' : '',
   },
@@ -1163,6 +1216,7 @@ function normalizeItem(kind, raw) {
   L.fields.filter(f => !f.virtual).forEach(f => { it[f.k] = has(f.opts, raw[f.k]) ? raw[f.k] : L.defaults[f.k]; });
   it.rank = has(RANKS, raw.rank) ? raw.rank : 'reg';
   if (raw.leica) it.leica = true;
+  if (kind === 'body' && it.grade === 'film') it.sensor = FILM_SENSOR[it.film] || 'ff';
   if (kind === 'body' && it.system === 'compact') { const q = Math.round(clampNum(raw.qty, 1, QTY_MAX, 1)); if (q > 1) it.qty = q; }
   if (raw.autoName) it.autoName = true;
   if (raw.ultra && it.grade === 'pro') it.ultra = true;
@@ -1673,6 +1727,16 @@ const YAKU = [
    test: m => bodyHas(m, b => b.sensor === 'mf'),
    h:'圧倒的な階調への投資は本物。ただしスマホ画面ではフルサイズと区別がつかない現実からは目を背けましょう。',
    g:'圧倒的な階調への投資は本物。大きくプリントしてこそ真価がわかる、贅沢な世界です。'},
+  {id:'speed_graphic', name:'スピードグラフィックか？ ライカは玩具か？', yomi:'たいばんのごう', em:'判', kind:'hikari', kl:'光札', frame:'gold', ribbon:'大判の業', pri:58,
+   desc:'大判フィルム機（4×5など）を保有',
+   test: m => bodyHas(m, b => b.grade === 'film' && b.film === 'lf'),
+   h:'報道カメラマンがスピードグラフィックを担いでいた時代から来た人。このフィルム面積の前では、ライカなど玩具です。1枚撮るのに三脚・冠布・ルーペ・露出計、そしてシートフィルムの装填。シャッターを切るまでに日が暮れます。',
+   g:'1枚の重みが違う、大判の世界の住人ですね。ライカが玩具に見えるほどの情報量を、じっくり味わってください。'},
+  {id:'cheki_hasha', name:'チェキこそがフィルムの覇者', yomi:'しょうごうじゅよ', em:'📸', kind:'tane', kl:'称号', frame:'gold', ribbon:'称号授与', pri:57,
+   desc:'インスタントフィルム機（チェキ・ゾフォートなど）を保有',
+   test: m => bodyHas(m, b => b.grade === 'film' && b.film === 'inst'),
+   h:'称号『チェキこそがフィルムの覇者』を授与。現像所も暗室もスキャナーもいらない、撮って数分で手に渡る、最強のフィルム。いま一番売れているフィルムが何かを、35mm派の皆さんは直視してください。',
+   g:'称号『チェキこそがフィルムの覇者』を授与。撮ったその場で手渡せる、最も人を笑顔にするフィルムです。'},
   {id:'akabaji', name:'赤バッチの信者', yomi:'ふべんのきぞく', em:'赤', kind:'tan', kl:'短冊', pri:35,
    desc:'レンジファインダーを保有',
    test: m => bodyHas(m, b => b.system === 'rf'),
@@ -2133,7 +2197,7 @@ function buildShareText(m) {
   const [g] = gradeOf(m.total);
   const yk = !feat('fuda') ? null   // 花札解放前は役名（煽りを含む）を出さない
     : m.confiscated ? `🔴 全役没収（ライカにより本来${m.confiscated.length}役）` : m.yaku.length ? m.yaku.map(y => y.name).join('／') : 'なし（ノーゲーム）';
-  return `【カメラ機材SN比診断 v1.1.0】
+  return `【カメラ機材SN比診断 v1.1.1】
 タイプ：${m.type.name}
 総合スコア：${Math.round(m.total)}点（${g}ランク）
 実質L/B比：${f2(m.eff)}（名目 ${f2(m.ratio)}）
@@ -2176,7 +2240,7 @@ function renderForm(kind) {
   const lei = `<div><div class="text-xs text-[color:var(--mute)] mb-1.5">メーカー特殊タグ</div>
     <div class="flex flex-wrap gap-1.5"><button type="button" class="chip leica ${f.leica ? 'on' : ''}" data-group="f:${kind}:leica" data-val="1">🔴 ライカ（Leica）</button></div></div>`;
   const fields = L.fields.filter(fd => fd.k !== 'buy' && (!fd.showIf || fd.showIf(f)));
-  const ORD = {medium: 0, sensor: 1, system: 2};
+  const ORD = {medium: 0, sensor: 1, film: 1, system: 2};
   if (kind === 'body') fields.sort((x, y) => (ORD[x.k] ?? 9) - (ORD[y.k] ?? 9));
   const isConde = kind === 'body' && f.system === 'compact';
   const q = isConde ? (f.qty || 1) : 1;
@@ -2481,7 +2545,7 @@ const reEsc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 function autoBases(kind) {
   return kind === 'body'
     ? SENSORS.flatMap(se => SYSTEMS.map(sy => LEDGER.body.autoBase({sensor: se.v, system: sy.v})))
-        .concat(SYSTEMS.map(sy => LEDGER.body.autoBase({grade: 'film', system: sy.v})))
+        .concat(FILM_FORMATS.flatMap(fm => SYSTEMS.map(sy => LEDGER.body.autoBase({grade: 'film', film: fm.v, system: sy.v}))))
     : TYPES.map(t => LEDGER.lens.autoBase({type: t.v}));
 }
 function isAutoNamed(kind, it) {
@@ -3990,10 +4054,11 @@ document.addEventListener('click', e => {
         if (v === 'super_zoom' && f.grade === 'pro') { f.grade = 'std'; f.ultra = false; }
       }
       if (kind === 'body' && k === 'medium') {
-        if (v === 'film') { f.grade = 'film'; f.sensor = 'ff'; f.pixel = 'std'; if (f.system === 'ml') f.system = 'slr'; }
+        if (v === 'film') { f.grade = 'film'; f.film = f.film || '35'; f.sensor = FILM_SENSOR[f.film]; f.pixel = 'std'; if (f.system === 'ml') f.system = 'slr'; }
         else if (f.grade === 'film') f.grade = 'middle';
         delete f.medium;
       }
+      if (kind === 'body' && k === 'film') { f.sensor = FILM_SENSOR[v] || 'ff'; if (v === 'inst' || v === '110' || v === 'aps') f.system = 'compact'; }
       if (kind === 'body' && k === 'grade' && v === 'film') { if (f.system === 'ml') f.system = 'slr'; if (f.pixel !== 'std') f.pixel = 'std'; }
       renderForm(kind);
     }
