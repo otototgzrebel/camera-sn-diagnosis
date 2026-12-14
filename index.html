@@ -248,7 +248,9 @@
   @keyframes gorua{from{transform:scale(1.25) rotate(-3deg);opacity:0}to{transform:rotate(-.6deg);opacity:1}}
   /* ===== ライカ：全役没収の赤い丸 ===== */
   .red-dot-wrap{display:flex;flex-direction:column;align-items:center;padding:1.6rem 0 1rem;position:relative;}
-  .red-dot{cursor:pointer;border:0;}
+  .red-dot{cursor:pointer;border:0;position:relative;}
+  .red-dot::after{content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;opacity:var(--crack,0);transition:opacity .3s;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23300' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M50 50 L38 30 L42 14 M38 30 L24 26 M50 50 L72 40 L86 44 M72 40 L78 22 M50 50 L56 70 L48 88 M56 70 L74 76 M50 50 L30 58 L14 54 M30 58 L26 76'/%3E%3C/svg%3E") center/100% no-repeat;}
   .dot-pop{left:50%;top:8%;transform:translateX(-50%);z-index:5;color:#fff !important;font-size:1.8rem;text-shadow:0 0 6px #000,0 2px 0 #b30014 !important;}
   .red-dot{width:min(42vw,180px);aspect-ratio:1;border-radius:50%;
     background:radial-gradient(circle at 36% 32%,#ff5a5f 0%,#e2001a 38%,#b30014 100%);
@@ -1175,6 +1177,8 @@ const defaultState = () => ({
   bonus: 0,
   ebiBonus: 0,
   leicaPenalty: 0,
+  leicaGone: false,
+  leicaHits: 0,
   seVol: 'mid',
   flags: {mftMelted: false},
   events: [],
@@ -1269,6 +1273,8 @@ function normalize(raw) {
   d.bonus = clampNum(raw.bonus, 0, 500, 0);
   d.ebiBonus = clampNum(raw.ebiBonus, 0, 300, 0);
   d.leicaPenalty = clampNum(raw.leicaPenalty, 0, 9999, 0);
+  d.leicaGone = !!raw.leicaGone;
+  d.leicaHits = Math.round(clampNum(raw.leicaHits, 0, 99, 0));
   d.seVol = ['low', 'mid', 'high'].includes(raw.seVol) ? raw.seVol : 'mid';
   if (isV1) d.events.unshift({ts: Date.now(), icon: '⇪', text: 'v0.1 のデータを現行形式（ボディ台帳）へ自動移行'});
   if (soldNote) d.events.unshift({ts: Date.now(), icon: '⇪', text: soldNote});
@@ -1431,7 +1437,7 @@ function compute() {
                .sort((a, b) => (b.pri || 0) - (a.pri || 0));
   // ライカが1つでも存在すると、役はすべて没収（赤い丸だけが残る）
   m.leicaItems = [...m.bodies, ...m.cur].filter(x => x.leica);
-  if (m.leicaItems.length && feat('fx')) { m.confiscated = m.yaku; m.yaku = []; }
+  if (m.leicaItems.length && feat('fx') && !state.leicaGone) { m.confiscated = m.yaku; m.yaku = []; }   // 割れたら消える。新しいライカを登録すると、また出る
   m.yakuIds = new Set(m.yaku.map(y => y.id));
   m.fit = Math.round(clamp(m.type.fit(m)));
   return m;
@@ -2521,11 +2527,12 @@ function renderResults(m) {
     const capText = T(
           `ライカ（${m.leicaItems.map(x => x.name).join('、')}）の存在により、${m.confiscated.length}役すべて没収されました。赤い丸の前では、どんな役も無意味です。`,
           `ライカをお持ちのため、役の表示はお休みです。赤い丸がすべてを語っています。`);
-    const tap = state.leicaPenalty ? `（赤い丸を${state.leicaPenalty}回ぼよんぼよんした結果、総合スコア −${state.leicaPenalty}）` : '（触ると楽しいが…）';
+    const left = LEICA_HP - (state.leicaHits || 0);
+    const tap = state.leicaHits ? `（ヒビが入ってきた。あと${left}回で割れそうだ……。なお、ぼよんぼよんするたびに総合スコア −1）` : '（触ると楽しいが…）';
     const cap = $('yakuGrid').querySelector('.red-dot-cap');
-    if (cap) cap.textContent = `${capText} ${tap}`;
+    if (cap) { cap.textContent = `${capText} ${tap}`; const d = $('yakuGrid').querySelector('.red-dot'); if (d) d.style.setProperty('--crack', (state.leicaHits || 0) / LEICA_HP); }
     else $('yakuGrid').innerHTML = `<div class="col-span-full red-dot-wrap">
-        <button type="button" class="red-dot" aria-label="赤い丸（押すと総合スコアが1点減る）"></button>
+        <button type="button" class="red-dot" style="--crack:${(state.leicaHits || 0) / LEICA_HP}" aria-label="赤い丸（押すと総合スコアが1点減る。何度も押すと割れる）"></button>
         <div class="red-dot-cap text-xs text-[color:var(--mute)] mt-3 text-center">${esc(`${capText} ${tap}`)}</div>
       </div>`;
   } else
@@ -2675,6 +2682,7 @@ function submitForm(kind) {
     sePlay.shutter();
     toast(`「${name}」を追加しました`);
   }
+  if (newLeica) { state.leicaGone = false; state.leicaHits = 0; }   // ライカを登録するたびに、赤い丸が復活する
   resetForm(kind);
   renderAll();
   const condeAfter = compactUnits(state.bodies);
@@ -3786,7 +3794,11 @@ function levelUpFx(from, to) {
   a.innerHTML = `${L.em} 沼深度${L.at}m 到達<br>第${to}階層「${esc(L.name)}」<small>${rewards}</small>`;
   document.body.appendChild(a); setTimeout(() => a.remove(), 3700);
   renderAll();   // 隠し役の解放を即反映
-  if (L.key === 'gedatsu') setTimeout(gedatsuFx, 3900);
+  // 乱入イベントが解放された瞬間、沼が浅いうちに登録されていたライカを検出する
+  const hiddenLeica = [...state.bodies, ...state.lenses].find(x => x.leica && x.rank !== 'sold');
+  const leicaNow = hiddenLeica && LEVELS.slice(from + 1, to + 1).some(l => l.key === FEATS.chaos);
+  if (leicaNow) setTimeout(() => triggerLeica(`沼の底に潜んでいた${state.bodies.includes(hiddenLeica) ? 'ボディ' : 'レンズ'}「${hiddenLeica.name}」`), 3900);
+  if (L.key === 'gedatsu') { const go = () => N88.active ? setTimeout(go, 800) : gedatsuFx(); setTimeout(go, leicaNow ? 5000 : 3900); }
 }
 function gedatsuFx() {
   const g = $('gedatsu');
@@ -3871,7 +3883,35 @@ const PARASITE_CARDS = [
 ];
 const PARASITE_GAIN = [1];   // 寄生札1枚につき +1点
 const PARASITE_RATE = 0.12;   // 入力後に新しい役が出たとき、稀に一緒に紛れ込む確率
-/* 赤い丸：ぼよんぼよんして楽しいが、押すたびに総合スコアが1点減る */
+/* 赤い丸：ぼよんぼよんして楽しいが、押すたびに総合スコアが1点減る。LEICA_HP回でヒビが広がって割れ、役が戻る */
+const LEICA_HP = 10;
+function breakRedDot(dot) {
+  const r = dot.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  dot.style.visibility = 'hidden';
+  for (let i = 0; i < 14; i++) {
+    const sh = document.createElement('div'), a = Math.PI * 2 * i / 14 + Math.random() * .4, dist = 120 + Math.random() * 160, sz = 14 + Math.random() * 30;
+    sh.style.cssText = `position:fixed;left:${cx - sz / 2}px;top:${cy - sz / 2}px;width:${sz}px;height:${sz}px;z-index:9999;pointer-events:none;
+      background:radial-gradient(circle at 35% 30%,#ff5a5f,#e2001a 55%,#b30014);clip-path:polygon(50% 0,100% 38%,78% 100%,12% 86%,0 30%);`;
+    document.body.appendChild(sh);
+    sh.animate([{transform: 'translate(0,0) rotate(0)', opacity: 1},
+      {transform: `translate(${Math.cos(a) * dist}px,${Math.sin(a) * dist + 140}px) rotate(${(Math.random() - .5) * 900}deg)`, opacity: 0}],
+      {duration: 900 + Math.random() * 500, easing: 'cubic-bezier(.2,.7,.4,1)', fill: 'forwards'});
+    setTimeout(() => sh.remove(), 1500);
+  }
+  const c = seCtx();
+  if (c) {   // パリーン：ノイズの破裂＋高い破片の音
+    const t = c.currentTime + 0.01, len = Math.floor(c.sampleRate * 0.5), b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (c.sampleRate * 0.08));
+    const n = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    n.buffer = b; f.type = 'highpass'; f.frequency.value = 1800; g.gain.value = 0.7;
+    n.connect(f); f.connect(g); g.connect(SE.master); n.start(t);
+    [2600, 3400, 4100, 5200].forEach((fr, i) => { const o = c.createOscillator(), og = c.createGain(); o.type = 'sine'; o.frequency.value = fr; seEnv(og, t + 0.04 + i * 0.05, 0.12, 0.003, 0.25); o.connect(og); og.connect(SE.master); o.start(t + 0.04 + i * 0.05); o.stop(t + 0.4 + i * 0.05); });
+  }
+  state.leicaGone = true; state.leicaHits = 0;
+  logEvent('赤い丸を叩き割った → 没収されていた役が戻ってきた（総合スコア −' + state.leicaPenalty + 'は残る）', '💥');
+  toast('💥 赤い丸が割れた！ 没収されていた役が戻ってきました。……ライカを買い足すと、また出ます');
+  setTimeout(renderAll, 700);
+}
 function boingRedDot(dot) {
   dot.animate([
     {transform: 'scale(1,1)'}, {transform: 'scale(1.28,.72)'}, {transform: 'scale(.82,1.22)'},
@@ -3888,6 +3928,8 @@ function boingRedDot(dot) {
     o.connect(g); g.connect(SE.master); o.start(t); lfo.start(t); o.stop(t + 0.6); lfo.stop(t + 0.6);
   }
   state.leicaPenalty = (state.leicaPenalty || 0) + 1;
+  state.leicaHits = (state.leicaHits || 0) + 1;
+  if (state.leicaHits >= LEICA_HP) { breakRedDot(dot); return; }
   const pop = document.createElement('div');
   pop.className = 'parasite-pop dot-pop';
   pop.textContent = '−1';
