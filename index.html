@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>カメラ機材SN比診断 v1.0.1 — 実質L/B比＆機材役カルテ</title>
+<title>カメラ機材SN比診断 v1.1.0 — 実質L/B比＆機材役カルテ</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -400,6 +400,15 @@
   .award{position:fixed;left:50%;top:30%;z-index:7500;pointer-events:none;transform:translate(-50%,-50%);text-align:center;
     font:900 clamp(1.8rem,6vw,3.6rem)/1.2 'Shippori Mincho',serif;color:#ffe08a;text-shadow:0 0 20px rgba(255,190,60,.8),0 3px 0 #5a3a08;
     animation:awardIn 3.6s ease-out forwards;}
+  .fw-canvas{position:fixed;inset:0;z-index:7400;pointer-events:none;}
+  .batt{position:fixed;top:-40px;z-index:7450;pointer-events:none;font:700 11px/1 ui-monospace,monospace;color:#d9f7d0;background:#1d2a1d;
+    border:1px solid #6fbf6f;border-radius:4px;padding:3px 6px;white-space:nowrap;animation:battFall linear forwards;}
+  @keyframes battFall{to{transform:translate(var(--dx,0),110vh) rotate(var(--spin,200deg))}}
+  .satei{position:fixed;left:50%;top:50%;z-index:7600;transform:translate(-50%,-50%) rotate(-2deg);width:min(88vw,340px);background:#fffdf4;color:#222;
+    border:1px solid #bbb;box-shadow:0 12px 40px rgba(0,0,0,.6);padding:14px 16px;font:13px/1.6 'Shippori Mincho',serif;cursor:pointer;animation:sateiIn .45s cubic-bezier(.2,1.8,.4,1) both;}
+  @keyframes sateiIn{from{transform:translate(-50%,-50%) rotate(-2deg) scale(2.2);opacity:0}to{transform:translate(-50%,-50%) rotate(-2deg) scale(1);opacity:1}}
+  .satei h4{font-weight:900;font-size:16px;text-align:center;border-bottom:2px double #333;margin-bottom:6px;}
+  .satei .amt{font-size:26px;font-weight:900;color:#c0161f;text-align:right;}
   .award small{display:block;font-size:.4em;color:#fff3dc;letter-spacing:.1em;margin-top:.4rem;}
   @keyframes awardIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}20%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0}}
   /* 夜市モード（深夜0〜5時） */
@@ -502,7 +511,7 @@
 <header class="max-w-7xl mx-auto px-4 pt-6 pb-4">
   <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
     <div>
-      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <span class="text-[color:var(--red2)]">v1.0.1</span></div>
+      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <span class="text-[color:var(--red2)]">v1.1.0</span></div>
       <h1 class="serif text-2xl md:text-4xl font-black leading-tight">
         カメラ機材<span class="text-[color:var(--red2)]">SN比</span>診断
       </h1>
@@ -588,7 +597,7 @@
         <div id="bodyStep3" class="space-y-3">
           <div class="fsec"><span>2</span>いくらで、どう買って、どれくらい使ってる？</div>
           <div>
-            <label class="text-xs text-[color:var(--mute)]">購入価格（万円）<b class="text-[color:var(--red2)] ml-1">必須</b></label>
+            <label class="text-xs text-[color:var(--mute)]"><span id="bodyPriceLbl">購入価格（万円）</span><b class="text-[color:var(--red2)] ml-1">必須</b></label>
             <input id="bodyPrice" type="number" min="0" step="0.1" inputmode="decimal" placeholder="例: 40">
             <div id="bodyQPrice" class="flex flex-wrap gap-1.5 mt-1.5"></div>
           </div>
@@ -828,7 +837,7 @@
   <div class="redline max-w-xs mx-auto mb-4 opacity-60"></div>
   <div>※入力データはお使いのブラウザ内（localStorage）にのみ保存され、外部サーバーには送信されません。</div>
   <div>※アクセス数の集計に <a href="https://www.goatcounter.com/" target="_blank" rel="noopener" class="underline">GoatCounter</a> を使用しています（Cookieなし・個人を特定する情報は収集しません）。</div>
-  <div>カメラ機材SN比診断 v1.0.1 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
+  <div>カメラ機材SN比診断 v1.1.0 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
 </footer>
 </div><!-- /#appRoot -->
 
@@ -897,7 +906,7 @@
 /* ================= 定数 ================= */
 const STORAGE_KEY = 'cameraSN_diagnosis_v1';          // v1と同じキーを使い、中身のversionで判定・移行
 const BACKUP_KEY  = 'cameraSN_diagnosis_v1_backup';   // 移行前の生データを退避
-const SCHEMA_VERSION = 3;   // データ構造の版（アプリ表記の v1.0.x とは別管理）
+const SCHEMA_VERSION = 3;   // データ構造の版（アプリ表記の v1.x とは別管理）
 
 const MOUNTS = [
   {v:1, l:'1マウント一筋'},
@@ -1049,6 +1058,10 @@ const label = (arr, v) => opt(arr, v).l || '';
 const short = (arr, v) => opt(arr, v).s || opt(arr, v).l || '';
 const rankW = v => (RANKS.find(r => r.v === v) || {w:0}).w;
 const has = (arr, v) => arr.some(o => o.v === v);
+/* コンデジ（カメラ方式＝コンパクト）は1行で台数をまとめて登録できる。価格はその台数の合計 */
+const QTY_MAX = 999;
+const qtyOf = b => b.system === 'compact' ? (b.qty || 1) : 1;
+const compactUnits = list => list.filter(b => b.rank !== 'sold' && b.system === 'compact').reduce((a, b) => a + qtyOf(b), 0);
 
 /* 台帳定義（ボディ／レンズ共通処理） */
 const LEDGER = {
@@ -1072,7 +1085,7 @@ const LEDGER = {
        showIf: f => !f || !isFilmF(f)},
       buyField,
     ],
-    defaults: {grade:'middle', system:'ml', sensor:'ff', pixel:'std', buy:'new', rank:'ace', leica:false},
+    defaults: {grade:'middle', system:'ml', sensor:'ff', pixel:'std', buy:'new', rank:'ace', leica:false, qty:1},
     autoBase: f => isFilmF(f) ? `35mmフィルム・${short(SYSTEMS, f.system)}` : `${short(SENSORS, f.sensor)}・${short(SYSTEMS, f.system)}`,
     tagCls: (k, v) => (k === 'grade' && v === 'flagship') || (k === 'pixel' && (v === 'high' || v === 'ultra')) ? 'gold' : (k === 'grade' && v === 'film') || (k === 'buy' && v === 'loan') ? 'red' : '',
   },
@@ -1150,6 +1163,7 @@ function normalizeItem(kind, raw) {
   L.fields.filter(f => !f.virtual).forEach(f => { it[f.k] = has(f.opts, raw[f.k]) ? raw[f.k] : L.defaults[f.k]; });
   it.rank = has(RANKS, raw.rank) ? raw.rank : 'reg';
   if (raw.leica) it.leica = true;
+  if (kind === 'body' && it.system === 'compact') { const q = Math.round(clampNum(raw.qty, 1, QTY_MAX, 1)); if (q > 1) it.qty = q; }
   if (raw.autoName) it.autoName = true;
   if (raw.ultra && it.grade === 'pro') it.ultra = true;
   it.name = String(raw.name || '').slice(0, 60) || `名無し${L.noun}`;
@@ -1343,13 +1357,15 @@ function compute() {
   const cnt = r => cur.filter(l => l.rank === r).length;
   const mainBody = [...bodies].sort((a, b) => RANK_ORDER[a.rank] - RANK_ORDER[b.rank] || b.price - a.price)[0] || null;
   const nb = bodies.length;
+  const nbUnits = sum(bodies, qtyOf);                  // コンデジの台数ぶんも数えた実台数
+  const nCompact = compactUnits(bodies);
   const orphans = nb === 0 ? cur.slice() : [];   // 生首：現役ボディ0台なのにレンズがある
   const soldAll = soldLenses + bodiesSold.length;
   const depth = (B + Ltotal) * 0.1 + soldAll * 1.5 + (state.settings.mounts - 1) * 3 + Math.max(0, nb - 1) * 2
-              + sum(bodiesSold, b => b.price) * 0.03;
+              + (nbUnits - nb) * 1 + sum(bodiesSold, b => b.price) * 0.03;   // まとめ登録したコンデジも1台1mずつ沈む
   const m = {B, Beff, cur, soldLenses, N, Ltotal, baseTotal, bonus, Lactive, U, ratio, eff, avg, s, total, baseTotal, bonus, aces, working,
     nAce: cnt('ace'), nReg: cnt('reg'), nBench: cnt('bench'), nCab: cnt('cabinet'),
-    bodies, bodiesSold, nb, mainBody, soldAll, orphans, settings: state.settings, depth};
+    bodies, bodiesSold, nb, nbUnits, nCompact, mainBody, soldAll, orphans, settings: state.settings, depth};
   // 購入スタイル（機材ごと）の集計
   const owned = [...m.bodies, ...m.cur];
   m.buyN = {new: 0, used: 0, loan: 0}; m.buyAmt = {new: 0, used: 0, loan: 0};
@@ -1687,6 +1703,12 @@ const YAKU = [
    test: m => bodyHas(m, b => b.pixel === 'low'),
    h:'画素数競争から降りた玄人。高感度耐性とデータの軽さを愛する実戦派です。',
    g:'画素数競争から降りた玄人。高感度耐性とデータの軽さを愛する実戦派です。'},
+
+  {id:'conde_mania', name:'カメラごと交換派', yomi:'こんでじまにあ', em:'函', kind:'tane', kl:'種札', frame:'gold', ribbon:'コンデジ認定', pri:45,
+   desc:'コンパクト（コンデジ）を合計10台以上保有',
+   test: m => m.nCompact >= 10,
+   h:'レンズ交換に興味がないのではない。レンズごとカメラを買い替えているだけ。L/B比の計算式があなたの前では無力です。',
+   g:'ポケットに入る名機たちを集める筋金入りのコンデジ好き。1台ごとの写りの違いを楽しめるのは収集家ならではです。'},
 
   /* ===== D. v0.3 追加：既存パラメータの組み合わせ役 ===== */
   {id:'resale', name:'実質無料信者', yomi:'りせーるのう', em:'無', kind:'kasu', kl:'カス札', frame:'red', ribbon:'煽り', pri:47,
@@ -2111,7 +2133,7 @@ function buildShareText(m) {
   const [g] = gradeOf(m.total);
   const yk = !feat('fuda') ? null   // 花札解放前は役名（煽りを含む）を出さない
     : m.confiscated ? `🔴 全役没収（ライカにより本来${m.confiscated.length}役）` : m.yaku.length ? m.yaku.map(y => y.name).join('／') : 'なし（ノーゲーム）';
-  return `【カメラ機材SN比診断 v1.0.1】
+  return `【カメラ機材SN比診断 v1.1.0】
 タイプ：${m.type.name}
 総合スコア：${Math.round(m.total)}点（${g}ランク）
 実質L/B比：${f2(m.eff)}（名目 ${f2(m.ratio)}）
@@ -2156,7 +2178,13 @@ function renderForm(kind) {
   const fields = L.fields.filter(fd => fd.k !== 'buy' && (!fd.showIf || fd.showIf(f)));
   const ORD = {medium: 0, sensor: 1, system: 2};
   if (kind === 'body') fields.sort((x, y) => (ORD[x.k] ?? 9) - (ORD[y.k] ?? 9));
-  $(`${kind}Fields`).innerHTML = fields.map(fd => fieldHTML(kind, f, fd)).join('') + lei;
+  const isConde = kind === 'body' && f.system === 'compact';
+  const q = isConde ? (f.qty || 1) : 1;
+  const qtyBlk = !isConde ? '' : `<div><div class="text-xs text-[color:var(--mute)] mb-1.5">台数（同じようなコンデジをまとめて登録できます）</div>
+    <div class="flex items-center gap-2"><input id="bodyQty" type="number" min="1" max="${QTY_MAX}" step="1" inputmode="numeric" value="${q}" style="max-width:7rem"><span class="text-sm">台</span></div>
+    <div class="flex flex-wrap gap-1.5 mt-1.5">${[1, 3, 5, 10, 20, 50].map(v => `<button type="button" class="chip !py-0.5 !px-2 !text-[11px] ${q === v ? 'on' : ''}" data-qty="${v}">${v}台</button>`).join('')}</div></div>`;
+  $(`${kind}Fields`).innerHTML = fields.map(fd => fieldHTML(kind, f, fd)).join('') + qtyBlk + lei;
+  if (kind === 'body') $('bodyPriceLbl').textContent = q > 1 ? `購入価格（万円・${q}台の合計）` : '購入価格（万円）';
   $(`${kind}Buy`).innerHTML = fieldHTML(kind, f, buyField);
   const pv = $(`${kind}Price`).value;
   $(`${kind}QPrice`).innerHTML = QUICK_PRICES[kind].map(v =>
@@ -2172,7 +2200,7 @@ function renderForm(kind) {
   $(`${kind}Nav`).innerHTML = `<div class="w-full space-y-1.5">
     <button type="button" data-submit="${kind}" id="${kind}Submit" class="btn btn-brass w-full ${ok ? '' : 'opacity-60'}">${editing ? '✓ 変更を保存' : `＋ ${L.noun}を台帳に追加`}</button>
     <div class="text-[11px] text-center ${ok ? 'text-[color:var(--mute)]' : 'text-[color:var(--red2)]'}">${ok
-      ? `「${esc(nm)}」${f1(Number(pv))}万円・${esc(label(RANKS, f.rank))}・${esc(short(STYLES, f.buy || 'new'))}`
+      ? `「${esc(nm)}」${q > 1 ? `×${q}台 ` : ''}${f1(Number(pv))}万円・${esc(label(RANKS, f.rank))}・${esc(short(STYLES, f.buy || 'new'))}`
       : '↑ 購入価格を入れると追加できます'}</div></div>`;
   $(`${kind}FormTitle`).textContent = editing ? `✎ ${L.noun}を編集中` : `新しい${L.noun}を追加`;
   $(`${kind}Cancel`).classList.toggle('hidden', !editing);
@@ -2199,6 +2227,7 @@ function rowHTML(kind, it) {
         <div class="font-bold truncate">${kind === 'body' ? '📷 ' : ''}${esc(it.name)}</div>
         <div class="flex flex-wrap gap-1 mt-1">
           ${it.leica ? '<span class="tag leica">Leica</span>' : ''}
+          ${kind === 'body' && qtyOf(it) > 1 ? `<span class="tag gold">×${qtyOf(it)}台</span>` : ''}
           ${orphanIds.has(it.id) ? `<span class="tag red">${feat('chaos') ? '🩸' : ''}ボディなし</span>` : ''}
           ${L.fields.filter(fd => !fd.virtual && (!fd.showIf || fd.showIf(it))).map(fd => { const tx = fd.tagFn ? fd.tagFn(it) : short(fd.opts, it[fd.k] || 'A'); return tx ? `<span class="tag ${L.tagCls(fd.k, it[fd.k])}">${esc(tx)}</span>` : ''; }).join('')}
         </div>
@@ -2230,7 +2259,7 @@ function renderLedger(kind, m) {
   }
   $(`${kind}Summary`).textContent = kind === 'lens'
     ? `現役 ${m.N}本 / 計 ${f1(m.Ltotal)}万円`
-    : `現役 ${m.nb}台 / B_total ${f1(m.B)}万円`;
+    : `現役 ${m.nbUnits}台 / B_total ${f1(m.B)}万円`;
 }
 
 let chart = null;
@@ -2486,7 +2515,9 @@ function submitForm(kind) {
   const data = {name, price, rank: f.rank, leica: !!f.leica, autoName: auto};
   if (kind === 'lens') data.ultra = f.grade === 'pro' && !!f.ultra;
   L.fields.filter(fd => !fd.virtual).forEach(fd => { data[fd.k] = f[fd.k]; });
+  if (kind === 'body') data.qty = f.system === 'compact' ? Math.round(clampNum(f.qty, 1, QTY_MAX, 1)) : 1;
   const list = state[L.key];
+  const condeBefore = compactUnits(state.bodies);
   let newLeica = !!data.leica, newEbi = kind === 'lens' && isEbiCombo(data);
   const newFish = kind === 'lens' && data.type === 'fisheye' && !(prev && prev.type === 'fisheye');
   const newCosina = kind === 'lens' && data.maker === 'cosina' && !(prev && prev.maker === 'cosina');
@@ -2497,18 +2528,22 @@ function submitForm(kind) {
       newEbi = newEbi && !isEbiCombo(it);                     // 編集で新たに望遠×F2.8級になったときだけ
       const wasSold = it.rank === 'sold';
       Object.assign(it, data);
+      if (!(it.qty > 1)) delete it.qty;
       logEvent(`${L.noun}「${name}」の情報を更新`, '✎');
       if (!wasSold && it.rank === 'sold') logEvent(`${L.noun}「${name}」を売却`, '💴');
       toast(`${L.noun}情報を更新しました`);
     }
   } else {
-    list.push(Object.assign({id: uid()}, data));
-    logEvent(`${L.noun}「${name}」（${f1(price)}万円）を買い足し → ${label(RANKS, f.rank)}`, kind === 'body' ? '📷' : '🛒');
+    const nw = Object.assign({id: uid()}, data); if (!(nw.qty > 1)) delete nw.qty;
+    list.push(nw);
+    logEvent(`${L.noun}「${name}」${qtyOf(nw) > 1 ? `×${qtyOf(nw)}台` : ''}（${f1(price)}万円）を買い足し → ${label(RANKS, f.rank)}`, kind === 'body' ? '📷' : '🛒');
     sePlay.shutter();
     toast(`「${name}」を追加しました`);
   }
   resetForm(kind);
   renderAll();
+  const condeAfter = compactUnits(state.bodies);
+  if (condeAfter > condeBefore && !(newLeica && feat('chaos')) && compactEventFx(condeBefore, condeAfter)) return;   // コンデジ台数の節目イベント（花火など）
   if (newLeica && feat('chaos')) triggerLeica(`${L.noun}「${name}」`);
   else if (newEbi && feat('chaos') && !EBI.active && !N88.active && !MELT.active) setTimeout(startEbi, 450);
   else if (newFish && feat('fx')) setTimeout(() => fisheyeFx(name), 250);
@@ -2521,6 +2556,7 @@ function startEdit(kind, id) {
   const f = {editingId: id, rank: it.rank, leica: !!it.leica};
   L.fields.filter(fd => !fd.virtual).forEach(fd => { f[fd.k] = it[fd.k]; });
   if (kind === 'lens') f.ultra = !!it.ultra;
+  if (kind === 'body') f.qty = qtyOf(it);
   forms[kind] = f;
   $(`${kind}Name`).value = isAutoNamed(kind, it) ? '' : it.name; $(`${kind}Price`).value = it.price;
   renderForm(kind);
@@ -3196,6 +3232,9 @@ Object.assign(sePlay, {
   paper() { seNoise({dur: 0.12, peak: 0.35, freq: 1800, q: 0.6}); seNoise({dur: 0.08, peak: 0.25, freq: 3500, q: 0.8, at: 0.1}); },
   ding() { seTone({f: 1320, dur: 0.5, type: 'sine', peak: 0.2}); seTone({f: 1760, dur: 0.6, type: 'sine', peak: 0.12, at: 0.12}); },
   pop() { seTone({f: 700, f2: 1300, dur: 0.06, type: 'triangle', peak: 0.18}); },
+  whistle(at = 0) { seTone({f: 500, f2: 1500, dur: 0.7, type: 'sine', peak: 0.04, at, a: 0.05}); },
+  boom(at = 0) { seNoise({dur: 0.5, peak: 0.55, freq: 160, type: 'lowpass', q: 0.8, at});
+    for (let i = 0; i < 6; i++) seNoise({dur: 0.02, peak: 0.12, freq: 5000, type: 'highpass', q: 0.7, at: at + 0.25 + Math.random() * 0.5}); },
   warp() { seTone({f: 260, f2: 90, dur: 1.2, type: 'sine', peak: 0.16, a: 0.05}); seTone({f: 390, f2: 140, dur: 1.2, type: 'triangle', peak: 0.06, a: 0.05}); },
 });
 
@@ -3474,6 +3513,93 @@ function specialFx(m) {
   if (enter('ace')) setTimeout(awardFx, 350);
   SFX.prev = now; SFX.init = true;
   updateYoichi();
+}
+
+/* ================= コンデジ台数の節目イベント ================= */
+/* 花火：ロケットが上がって弾ける。shells 発を wave 秒に散らして打ち上げる */
+function fireworks(shells = 8, wave = 3) {
+  if (reducedMotion) return;
+  const cv = document.createElement('canvas'); cv.className = 'fw-canvas';
+  cv.width = innerWidth; cv.height = innerHeight; document.body.appendChild(cv);
+  const cx = cv.getContext('2d'), P = [], R = [];
+  const HUES = [0, 30, 48, 120, 190, 280, 330];
+  for (let i = 0; i < shells; i++) setTimeout(() => {
+    R.push({x: cv.width * (0.15 + Math.random() * 0.7), y: cv.height, vy: -(cv.height * (0.011 + Math.random() * 0.004)), ty: cv.height * (0.12 + Math.random() * 0.3),
+      h: HUES[Math.floor(Math.random() * HUES.length)]});
+    sePlay.whistle && sePlay.whistle();
+  }, i < 2 ? i * 260 : Math.random() * wave * 1000);
+  const burst = r => {
+    const n = 70 + Math.floor(Math.random() * 40), sp = 2.2 + Math.random() * 2.2, ring = Math.random() < 0.3;
+    for (let k = 0; k < n; k++) {
+      const a = Math.PI * 2 * k / n + Math.random() * 0.1, v = ring ? sp : sp * (0.3 + Math.random() * 0.7);
+      P.push({x: r.x, y: r.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, h: Math.random() < 0.2 ? r.h + 40 : r.h, d: 0.008 + Math.random() * 0.008});
+    }
+    sePlay.boom && sePlay.boom();
+  };
+  const end = performance.now() + wave * 1000 + 3500;
+  (function tick(now) {
+    cx.globalCompositeOperation = 'destination-out'; cx.fillStyle = 'rgba(0,0,0,.22)'; cx.fillRect(0, 0, cv.width, cv.height);
+    cx.globalCompositeOperation = 'lighter';
+    for (let i = R.length - 1; i >= 0; i--) { const r = R[i]; r.y += r.vy; r.vy *= 0.985;
+      cx.fillStyle = `hsl(${r.h},100%,80%)`; cx.fillRect(r.x - 1.5, r.y, 3, 6);
+      if (r.y <= r.ty || r.vy > -1) { burst(r); R.splice(i, 1); } }
+    for (let i = P.length - 1; i >= 0; i--) { const p = P[i]; p.x += p.vx; p.y += p.vy; p.vx *= 0.985; p.vy = p.vy * 0.985 + 0.045; p.life -= p.d;
+      if (p.life <= 0) { P.splice(i, 1); continue; }
+      cx.fillStyle = `hsla(${p.h},100%,${55 + p.life * 25}%,${p.life})`; cx.beginPath(); cx.arc(p.x, p.y, 1.8, 0, Math.PI * 2); cx.fill(); }
+    if (now < end || P.length || R.length) requestAnimationFrame(tick); else cv.remove();
+  })(performance.now());
+}
+function bigAward(html, ms = 3700) {
+  const a = document.createElement('div'); a.className = 'award'; a.style.width = 'max-content'; a.style.maxWidth = '94vw'; a.innerHTML = html;
+  document.body.appendChild(a); setTimeout(() => a.remove(), ms);
+}
+/* 20台：充電器の大行列。電池の型番がひとつも揃わない */
+const BATTERY_CODES = ['NP-BX1', 'NB-13L', 'EN-EL12', 'DMW-BLG10', 'LI-90B', 'NP-95', 'DB-110', 'NB-11L', 'EN-EL19', 'NP-50', 'LI-50B', 'DMW-BCM13', 'NB-6LH', 'NP-BJ1', '単3×2', 'CR2'];
+function batteryRain(n = 36) {
+  if (reducedMotion) return;
+  for (let i = 0; i < n; i++) setTimeout(() => {
+    const b = document.createElement('div'); b.className = 'batt';
+    b.textContent = '🔋 ' + BATTERY_CODES[Math.floor(Math.random() * BATTERY_CODES.length)];
+    b.style.left = (Math.random() * 92) + 'vw'; b.style.animationDuration = (2.8 + Math.random() * 2) + 's';
+    b.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px'); b.style.setProperty('--spin', (Math.random() * 400 - 200) + 'deg');
+    document.body.appendChild(b); setTimeout(() => b.remove(), 5200);
+    if (i % 6 === 0) sePlay.pop();
+  }, i * 90);
+}
+/* 30台：中古屋の査定票（クリックで閉じる） */
+function sateiFx(n) {
+  const yen = T(`¥${(n * 100).toLocaleString('ja-JP')}`, 'プライスレス');
+  const d = document.createElement('div'); d.className = 'satei';
+  d.innerHTML = `<h4>買取査定票</h4><div>品名：コンパクトデジタルカメラ　${n}台（まとめて）</div>
+    <div>状態：${esc(T('電池なし・充電器なし・レンズバリアが半開き', '大切に使われてきた形跡あり'))}</div>
+    <div class="amt">${esc(yen)}</div>
+    <div style="font-size:11px;color:#666">${esc(T('※ 1台100円（ジャンク扱い）。付属のストラップにだけ値段がつきました。', '※ 思い出の詰まった機材に値段はつけられませんでした。'))}</div>
+    <div style="font-size:10px;color:#999;text-align:center;margin-top:6px">（クリックで閉じる）</div>`;
+  d.onclick = () => d.remove(); document.body.appendChild(d); setTimeout(() => d.remove(), 9000);
+  sePlay.paper && sePlay.paper();
+}
+const COMPACT_EVENTS = [
+  {n: 3, fx: () => toast(T('🎒 コンデジ3台：上着のポケットが全部埋まりました', '🎒 コンデジ3台：気分で持ち替えられる楽しい構成です'))},
+  {n: 5, fx: () => toast(T('🗄️ コンデジ5台：引き出しが一段、まるごとコンデジ専用になりました', '🗄️ コンデジ5台：ちょっとしたコレクションになってきました'))},
+  {n: 10, fx: () => { sePlay.fanfare(); fireworks(9, 3.2);
+    bigAward(`🎆 コンデジ・マニア認定<small>${esc(T('レンズ交換？ しない。カメラごと交換する。', 'ポケットに収まる名機たちを愛する、筋金入りのコンデジ好きです。'))}</small>`, 4200); }},
+  {n: 20, fx: () => { batteryRain(40);
+    toast(T('🔋 コンデジ20台：充電器も20個。電池の型番が一つとして揃いません。コンセントが足りないので、延長コードを買い足しましょう（物欲の誘導）', '🔋 コンデジ20台：充電器の管理が大変そう。ラベルを貼っておくと迷いません')); }},
+  {n: 30, fx: m => sateiFx(m)},
+  {n: 50, fx: () => { sePlay.fanfare(); fireworks(24, 6);
+    bigAward(`🏛️ コンデジ博物館 開館<small>${esc(T('入館料を取れば元が取れます（取れません）', '50台のコレクション。立派な展示ができそうです'))}</small>`, 5200); }},
+  {n: 100, fx: () => { sePlay.fanfare(); fireworks(40, 8);
+    bigAward(`📜 古物商許可証 申請推奨<small>${esc(T('コンデジ100台。もはや収集ではなく在庫です。公安委員会へどうぞ。', 'コンデジ100台！ いつか展示会を開きましょう'))}</small>`, 6000); }},
+];
+/* 台数が節目をまたいだら、またいだ中で一番大きいイベントだけ出す（出入り記録には全部残す）。出したら true */
+function compactEventFx(before, after) {
+  const hit = COMPACT_EVENTS.filter(e => before < e.n && after >= e.n);
+  if (!hit.length) return false;
+  hit.forEach(e => logEvent(`コンデジが${e.n}台に到達`, e.n >= 10 ? '🎆' : '📸'));
+  save();
+  const top = hit[hit.length - 1];
+  setTimeout(() => top.fx(after), 350);
+  return true;
 }
 
 /* コシナを登録した瞬間：全てが解決する */
@@ -3883,6 +4009,7 @@ document.addEventListener('click', e => {
     sePlay.pashi(); setRank(ds.rankKind, ds.rankId, ds.val); return; }
   if (ds.edit) { const [k, id] = ds.edit.split(':'); startEdit(k, id); return; }
   if (ds.del) { const [k, id] = ds.del.split(':'); deleteItem(k, id, t); return; }
+  if (ds.qty) { sePlay.pashi(); forms.body.qty = Number(ds.qty); renderForm('body'); return; }
   if (ds.qprice) { sePlay.pashi(); const [k, v] = ds.qprice.split(':'); $(`${k}Price`).value = v; renderForm(k); return; }
   if (ds.tpl !== undefined) {
     sePlay.pashi();
@@ -3905,6 +4032,9 @@ document.addEventListener('click', e => {
   if (ds.mending) { gedatsuFx(); return; }
   if (ds.hdel !== undefined) { state.history.splice(Number(ds.hdel), 1); renderAll(); return; }
 });
+/* 台数入力：打鍵中は再描画しない（フォーカスが外れるため）。確定時にフォームを描き直す */
+document.addEventListener('input', e => { if (e.target.id === 'bodyQty') forms.body.qty = Math.round(clampNum(e.target.value, 1, QTY_MAX, 1)); });
+document.addEventListener('change', e => { if (e.target.id === 'bodyQty') { e.target.value = forms.body.qty; renderForm('body'); } });
 ['body', 'lens'].forEach(kind => ['Price', 'Name'].forEach(s => $(kind + s).addEventListener('input', () => renderForm(kind))));
 ['body', 'lens'].forEach(kind => $(kind + 'Price').addEventListener('input', () => { $(`${kind}QPrice`).querySelectorAll('[data-qprice]').forEach(b => b.classList.toggle('on', Number($(kind + 'Price').value) === Number(b.dataset.qprice.split(':')[1]))); }));
 ['body', 'lens'].forEach(kind => ['Name', 'Price'].forEach(s =>
