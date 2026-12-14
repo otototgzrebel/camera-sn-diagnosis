@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>カメラ機材SN比診断 v1.0.0 — 実質L/B比＆機材役カルテ</title>
+<title>カメラ機材SN比診断 v1.0.1 — 実質L/B比＆機材役カルテ</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -502,7 +502,7 @@
 <header class="max-w-7xl mx-auto px-4 pt-6 pb-4">
   <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
     <div>
-      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <span class="text-[color:var(--red2)]">v1.0.0</span></div>
+      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <span class="text-[color:var(--red2)]">v1.0.1</span></div>
       <h1 class="serif text-2xl md:text-4xl font-black leading-tight">
         カメラ機材<span class="text-[color:var(--red2)]">SN比</span>診断
       </h1>
@@ -828,7 +828,7 @@
   <div class="redline max-w-xs mx-auto mb-4 opacity-60"></div>
   <div>※入力データはお使いのブラウザ内（localStorage）にのみ保存され、外部サーバーには送信されません。</div>
   <div>※アクセス数の集計に <a href="https://www.goatcounter.com/" target="_blank" rel="noopener" class="underline">GoatCounter</a> を使用しています（Cookieなし・個人を特定する情報は収集しません）。</div>
-  <div>カメラ機材SN比診断 v1.0.0 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
+  <div>カメラ機材SN比診断 v1.0.1 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
 </footer>
 </div><!-- /#appRoot -->
 
@@ -897,7 +897,7 @@
 /* ================= 定数 ================= */
 const STORAGE_KEY = 'cameraSN_diagnosis_v1';          // v1と同じキーを使い、中身のversionで判定・移行
 const BACKUP_KEY  = 'cameraSN_diagnosis_v1_backup';   // 移行前の生データを退避
-const SCHEMA_VERSION = 3;   // データ構造の版（アプリ表記の v1.0.0 とは別管理）
+const SCHEMA_VERSION = 3;   // データ構造の版（アプリ表記の v1.0.x とは別管理）
 
 const MOUNTS = [
   {v:1, l:'1マウント一筋'},
@@ -937,10 +937,10 @@ const SENSORS = [
   {v:'small', l:'1インチ以下 / フィルム判', s:'1型以下/フィルム'},
 ];
 const PIXELS = [
-  {v:'low',   l:'低画素・高感度（〜1600万）', s:'低画素'},
-  {v:'std',   l:'標準画素（2000〜3300万）',   s:'標準画素'},
-  {v:'high',  l:'高画素（4000〜6000万）',     s:'高画素'},
-  {v:'ultra', l:'超高画素（6100万〜）',       s:'超高画素'},
+  {v:'low',   l:'低画素・高感度（2000万未満）', s:'低画素'},
+  {v:'std',   l:'標準画素（2000万〜4000万未満）', s:'標準画素'},
+  {v:'high',  l:'高画素（4000万〜6000万）', s:'高画素'},
+  {v:'ultra', l:'超高画素（6000万超）', s:'超高画素'},
 ];
 /* --- レンズ --- */
 const TYPES = [
@@ -2111,7 +2111,7 @@ function buildShareText(m) {
   const [g] = gradeOf(m.total);
   const yk = !feat('fuda') ? null   // 花札解放前は役名（煽りを含む）を出さない
     : m.confiscated ? `🔴 全役没収（ライカにより本来${m.confiscated.length}役）` : m.yaku.length ? m.yaku.map(y => y.name).join('／') : 'なし（ノーゲーム）';
-  return `【カメラ機材SN比診断 v1.0.0】
+  return `【カメラ機材SN比診断 v1.0.1】
 タイプ：${m.type.name}
 総合スコア：${Math.round(m.total)}点（${g}ランク）
 実質L/B比：${f2(m.eff)}（名目 ${f2(m.ratio)}）
