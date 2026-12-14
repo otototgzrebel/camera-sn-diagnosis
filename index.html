@@ -1086,6 +1086,19 @@ function lensBand(l, fine) {
   if (ZOOM_BAND[l.type]) return 'z:' + ZOOM_BAND[l.type];
   return 'p:' + ((fine ? PRIME_FINE[l.focal] : PRIME_COARSE[FOCAL_GROUP[l.focal]]) || (fine ? '50' : 'std'));
 }
+/* レンズ精鋭度：持っている焦点域（広角・標準・中望遠・望遠・特殊）それぞれに高級レンズがいるか＋高級レンズの割合。
+   格は 大口径・大三元クラス（または20万円以上）＝1、小三元・標準クラス＝0.5、撒き餌・可変F＝0。撒き餌はわずかに減点するだけ */
+const focalBand = l => isSpecialLens(l) ? 'sp' : ZOOM_BAND[l.type] || PRIME_COARSE[FOCAL_GROUP[l.focal]] || 'std';
+const lensClass = l => (l.grade === 'pro' || l.price >= 20) ? 1 : l.grade === 'std' ? 0.5 : 0;
+function eliteScore(lenses) {
+  const N = lenses.length;
+  if (!N) return 0;
+  const best = {}; lenses.forEach(l => { const b = focalBand(l); best[b] = Math.max(best[b] || 0, lensClass(l)); });
+  const cover = Object.values(best).reduce((a, v) => a + v, 0) / Object.keys(best).length;   // 焦点域をくまなく高級レンズで押さえているか
+  const share = lenses.reduce((a, l) => a + lensClass(l), 0) / N;                             // 高級レンズの割合
+  const kit = lenses.filter(l => l.grade === 'kit').length / N;                               // 撒き餌の割合（軽い減点）
+  return (cover * 0.7 + share * 0.3) * (1 - kit * 0.25);
+}
 function bandEvenness(lenses) {
   const N = lenses.length;
   if (N < 2) return 0;
@@ -1459,7 +1472,7 @@ function compute() {
   const s = {
     invest:  clamp((ratio / 2.5) * 100),
     util:    clamp(Math.pow(U, 0.85) * 100),
-    elite:   clamp((avg / 18.0) * 100),
+    elite:   clamp(eliteScore(cur) * 100),   // 焦点域ごとに高級レンズがいるか（7割）＋高級の割合（3割）、撒き餌は軽く減点
     balance: clamp(bandEvenness(cur) * 100),   // 「ズーム／単焦点 × 焦点域」の区分に均等に散らばっているほど高い（本数が増えるほど細かく見る）
     eff:     clamp((eff / 1.5) * 100),
   };
