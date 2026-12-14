@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>カメラ機材SN比診断 v1.1.1 — 実質L/B比＆機材役カルテ</title>
+<title>カメラ機材SN比診断 v1.1.2 — 実質L/B比＆機材役カルテ</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -246,6 +246,23 @@
   .gorua{margin-top:.4rem;font-size:.75rem;font-weight:800;color:#ffcf4a;background:#2a0d0d;border:1px solid #c4141c;border-radius:8px;
     padding:.35rem .55rem;transform:rotate(-.6deg);animation:gorua .35s cubic-bezier(.2,1.8,.4,1);}
   @keyframes gorua{from{transform:scale(1.25) rotate(-3deg);opacity:0}to{transform:rotate(-.6deg);opacity:1}}
+  /* ===== ロシアンレンズ：コサックダンス ===== */
+  .cossack{position:fixed;inset:0;z-index:9998;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;cursor:pointer;
+    background:radial-gradient(circle at 50% 40%,rgba(120,10,25,.92),rgba(20,4,8,.96));animation:ckIn .35s ease-out both;}
+  .cossack.out{opacity:0;transition:opacity .4s;}
+  @keyframes ckIn{from{opacity:0}to{opacity:1}}
+  .ck-title{font-size:clamp(1.2rem,4vw,2rem);font-weight:900;color:#ffd75a;text-shadow:0 3px 0 #6b0010;letter-spacing:.08em;}
+  .ck-stage{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem;max-width:760px;}
+  .ck-man{animation:ckBob .36s ease-in-out infinite;}
+  .ck-legA,.ck-legB{transform-box:fill-box;transform-origin:50% 0;}
+  .ck-legA{animation:ckKickA .72s steps(1) infinite;}
+  .ck-legB{animation:ckKickB .72s steps(1) infinite;}
+  @keyframes ckBob{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+  @keyframes ckKickA{0%{transform:rotate(-80deg) translateY(-6px)}50%{transform:rotate(0) scaleY(.55)}}
+  @keyframes ckKickB{0%{transform:rotate(0) scaleY(.55)}50%{transform:rotate(80deg) translateY(-6px)}}
+  .ck-hey{font-size:clamp(1.6rem,6vw,3rem);font-weight:900;color:#fff;animation:ckHey 1.44s ease-out infinite;}
+  @keyframes ckHey{0%,60%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(1)}}
+  .ck-sub{color:#f3dede;font-size:.85rem;text-align:center;max-width:32rem;}
   /* ===== ライカ：全役没収の赤い丸 ===== */
   .red-dot-wrap{display:flex;flex-direction:column;align-items:center;padding:1.6rem 0 1rem;position:relative;}
   .red-dot{cursor:pointer;border:0;position:relative;}
@@ -513,7 +530,7 @@
 <header class="max-w-7xl mx-auto px-4 pt-6 pb-4">
   <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
     <div>
-      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <span class="text-[color:var(--red2)]">v1.1.1</span></div>
+      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <span class="text-[color:var(--red2)]">v1.1.2</span></div>
       <h1 class="serif text-2xl md:text-4xl font-black leading-tight">
         カメラ機材<span class="text-[color:var(--red2)]">SN比</span>診断
       </h1>
@@ -839,7 +856,7 @@
   <div class="redline max-w-xs mx-auto mb-4 opacity-60"></div>
   <div>※入力データはお使いのブラウザ内（localStorage）にのみ保存され、外部サーバーには送信されません。</div>
   <div>※アクセス数の集計に <a href="https://www.goatcounter.com/" target="_blank" rel="noopener" class="underline">GoatCounter</a> を使用しています（Cookieなし・個人を特定する情報は収集しません）。</div>
-  <div>カメラ機材SN比診断 v1.1.1 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
+  <div>カメラ機材SN比診断 v1.1.2 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
 </footer>
 </div><!-- /#appRoot -->
 
@@ -996,10 +1013,17 @@ const LENS_TEMPLATES = [
   {g:'prime', name:'50mm 標準単焦点',           type:'prime',      focal:'f50'},
   {g:'prime', name:'85mm ポートレート単焦点',   type:'prime',      focal:'f85'},
   {g:'prime', name:'135mm 中望遠単焦点',        type:'prime',      focal:'f135'},
+  {g:'prime', name:'600mm 超望遠単焦点',        type:'prime',      focal:'tele', tlen:'600'},
   {g:'prime', name:'90mm 等倍マクロ',           type:'macro',      focal:'other'},
   {g:'prime', name:'オールド50mm MF',           type:'old',        focal:'f50'},
   {g:'prime', name:'魚眼レンズ',                type:'fisheye',    focal:'wide'},
 ];
+/* 望遠単焦点の焦点距離（望遠三光・四光・五光の判定用） */
+const TELE_PRIMES = [
+  {v:'400', l:'400mm'}, {v:'500', l:'500mm'}, {v:'600', l:'600mm'}, {v:'800', l:'800mm'}, {v:'1200', l:'1200mm'},
+  {v:'other', l:'その他（300mmなど）', s:''},
+];
+const isTelePrime = l => l.type === 'prime' && l.focal === 'tele';
 const QUICK_PRICES = {lens: [5, 10, 15, 25, 30], body: [10, 20, 30, 40, 60]};
 const FOCALS = [
   {v:'wide',  l:'広角（〜28mm）', s:'広角'},
@@ -1150,6 +1174,10 @@ const LEDGER = {
        optsFn: f => FOCALS.map(o => Object.assign({}, o, {l: focalLabel(f.fmt, o.v)})),
        noteFn: f => f.fmt === 'small' ? 'Qマウントの8.5mmなら換算約47mm→「換算50mm」。1型の9mmなら換算約24mm→「換算〜28mm」。換算は自分の感覚で決めてよし！' : '',
        tagFn: it => focalLabel(it.fmt, it.focal, true)},
+      {k:'tlen',  label:'望遠単焦点の焦点距離', opts:TELE_PRIMES, cls:'brass',
+       showIf: f => !!f && isTelePrime(f),
+       noteFn: f => f.tlen && f.tlen !== 'other' ? '400・500・600・800・1200。3種類揃えば望遠三光だ！' : '',
+       tagFn: it => isTelePrime(it) ? short(TELE_PRIMES, it.tlen) : ''},
       {k:'grade', label:'明るさ・格',   opts:GRADES,
        labelFn: f => `明るさ・格（${isZoomType(f.type) ? 'ズーム' : '単焦点・その他'}）`, optsFn: apertureOpts, valFn: apertureVal,
        tagFn: it => short(isZoomType(it.type) ? APERTURE_ZOOM : APERTURE_PRIME, apertureVal(it))},
@@ -1158,7 +1186,7 @@ const LEDGER = {
        noteFn: f => f.maker === 'cosina' ? 'コシナを選んだ。これで全てが解決する。' : ''},
       buyField,
     ],
-    defaults: {type:'std_zoom', fmt:'ff', focal:'other', grade:'std', line:'none', maker:'pure', buy:'new', rank:'ace', leica:false},
+    defaults: {type:'std_zoom', fmt:'ff', focal:'other', tlen:'other', grade:'std', line:'none', maker:'pure', buy:'new', rank:'ace', leica:false},
     autoBase: f => label(TYPES, f.type),
     tagCls: (k, v) => k === 'line' ? (v === 'L' ? 'red' : 'gold') : k === 'grade' ? (v === 'pro' ? 'gold' : v === 'kit' ? 'red' : '') : (k === 'maker' && v === 'cosina') ? 'gold' : ((k === 'maker' && v === 'third') || (k === 'buy' && v === 'loan')) ? 'red' : '',
   },
@@ -1224,6 +1252,7 @@ function normalizeItem(kind, raw) {
   if (kind === 'body' && it.system === 'compact') { const q = Math.round(clampNum(raw.qty, 1, QTY_MAX, 1)); if (q > 1) it.qty = q; }
   if (raw.autoName) it.autoName = true;
   if (raw.ultra && it.grade === 'pro') it.ultra = true;
+  if (kind === 'lens' && raw.russian && it.type === 'old') it.russian = true;
   it.name = String(raw.name || '').slice(0, 60) || `名無し${L.noun}`;
   return it;
 }
@@ -1814,6 +1843,40 @@ const YAKU = [
    test: m => filmBodiesOf(m).some(b => b.buy === 'loan'),
    h:'フィルム機をローンで購入。月々の支払いに、月々のフィルム代と現像代が重なります。払い終わる頃には、フィルムがもう一段値上がりしているでしょう。',
    g:'どうしても欲しかった1台を、計画的に手に入れたんですね。長く使える道具ですから、きっと元は取れます。'},
+  /* ===== ロシアンレンズ ===== */
+  {id:'russian_doushi', name:'ぐるぐるボケの同志', yomi:'ろしあんれんず', em:'渦', kind:'tane', kl:'種札', frame:'gold', ribbon:'同志', pri:44,
+   desc:'ロシアンレンズ（ヘリオス・ジュピター等）を1本保有',
+   test: m => m.cur.filter(l => l.russian).length === 1,
+   h:'ヘリオスの渦巻きボケに魅せられた同志。当たり個体を引くまでが撮影です。ハズレ個体だったら、それもまた「味」と呼びましょう。',
+   g:'ぐるぐる渦巻くボケは、ロシアンレンズならではの楽しみ。1本あるだけで写真遊びの幅が広がりますね。'},
+  {id:'cossack', name:'コサックダンス', yomi:'ろしあんれんずのうたげ', em:'踊', kind:'hikari', kl:'光札', frame:'gold', ribbon:'ハラショー', pri:58,
+   desc:'ロシアンレンズを2本以上保有（登録するとコサックダンスが始まる）',
+   test: m => m.cur.filter(l => l.russian).length >= 2,
+   dyn: m => { const n = m.cur.filter(l => l.russian).length; return {
+     h: `ロシアンレンズが${n}本。防湿庫の中で、ヘリオスとジュピターが夜な夜なコサックダンスを踊っています。ピントリングが固いのは、踊り疲れてグリスが切れたからです。`,
+     g: `ロシアンレンズが${n}本。個体差まで楽しめる、懐の深いオールドレンズ使いですね。ハラショー！`}; },
+   h:'', g:''},
+  /* ===== 望遠単焦点軍団（花札の三光・四光・五光にちなむ） ===== */
+  {id:'tele_god', name:'望遠単GOD', yomi:'しょうごうじゅよ', em:'神', kind:'tane', kl:'称号', frame:'gold', ribbon:'称号授与', pri:61,
+   desc:'望遠単焦点（「単焦点」×「望遠・超望遠」）を3本以上保有',
+   test: m => m.cur.filter(isTelePrime).length >= 3,
+   h:'称号『望遠単GOD』を授与。大砲を3門以上所有する、野鳥と航空機とスポーツの神。機材車はもはや移動要塞、カメラバッグではなく棺桶サイズのケースで運んでいます。腰と預金残高にはお大事に。',
+   g:'称号『望遠単GOD』を授与。最高峰の望遠単焦点を何本も使いこなす、望遠の神です。その1枚のために積み重ねた時間と覚悟に敬礼。'},
+  {id:'tele_sanko', name:'望遠三光', yomi:'ぼうえんさんこう', em:'三', kind:'hikari', kl:'光札', frame:'gold', ribbon:'三光', pri:62,
+   desc:'400・500・600・800・1200mmの望遠単焦点のうち3種類',
+   test: m => new Set(m.cur.filter(l => isTelePrime(l) && l.tlen !== 'other').map(l => l.tlen)).size === 3,
+   h:'望遠三光、成立。大砲が3種類並んだ防湿庫は、もはや武器庫。どれを持っていくか迷っているうちに、鳥は飛んでいきました。',
+   g:'望遠三光、成立。焦点距離の違う望遠単焦点を3本揃えた、本格派の布陣です。'},
+  {id:'tele_shiko', name:'望遠四光', yomi:'ぼうえんしこう', em:'四', kind:'hikari', kl:'光札', frame:'gold', ribbon:'四光', pri:64,
+   desc:'400・500・600・800・1200mmの望遠単焦点のうち4種類',
+   test: m => new Set(m.cur.filter(l => isTelePrime(l) && l.tlen !== 'other').map(l => l.tlen)).size === 4,
+   h:'望遠四光、成立。合計金額で家が建ちます。家を建てずにレンズを建てた人です。',
+   g:'望遠四光、成立。これだけの望遠単焦点を揃えた人は、そうはいません。まさに望遠の求道者です。'},
+  {id:'tele_goko', name:'望遠五光', yomi:'ぼうえんごこう', em:'五', kind:'hikari', kl:'光札', frame:'gold', ribbon:'五光', pri:70,
+   desc:'400・500・600・800・1200mmの望遠単焦点を全種類',
+   test: m => TELE_PRIMES.filter(t => t.v !== 'other').every(t => m.cur.some(l => isTelePrime(l) && l.tlen === t.v)),
+   h:'望遠五光、成立。……本当に？ 1200mmまで揃えた人が実在するとは、作者も思っていませんでした。あなたはもう写真家ではなく、天文台です。',
+   g:'望遠五光、成立。400mmから1200mmまで、望遠単焦点の全制覇。伝説の達成者です。心から敬意を表します。'},
   {id:'akabaji', name:'赤バッチの信者', yomi:'ふべんのきぞく', em:'赤', kind:'tan', kl:'短冊', pri:35,
    desc:'レンジファインダーを保有',
    test: m => bodyHas(m, b => b.system === 'rf'),
@@ -2274,7 +2337,7 @@ function buildShareText(m) {
   const [g] = gradeOf(m.total);
   const yk = !feat('fuda') ? null   // 花札解放前は役名（煽りを含む）を出さない
     : m.confiscated ? `🔴 全役没収（ライカにより本来${m.confiscated.length}役）` : m.yaku.length ? m.yaku.map(y => y.name).join('／') : 'なし（ノーゲーム）';
-  return `【カメラ機材SN比診断 v1.1.1】
+  return `【カメラ機材SN比診断 v1.1.2】
 タイプ：${m.type.name}
 総合スコア：${Math.round(m.total)}点（${g}ランク）
 実質L/B比：${f2(m.eff)}（名目 ${f2(m.ratio)}）
@@ -2315,7 +2378,7 @@ function renderForm(kind) {
           `<button type="button" class="chip tpl ${f.tpl === i ? 'on' : ''}" data-tpl="${i}">${esc(t.name)}</button>`).join('')}</div>`).join('')}
     </details>` : '';
   const lei = `<div><div class="text-xs text-[color:var(--mute)] mb-1.5">メーカー特殊タグ</div>
-    <div class="flex flex-wrap gap-1.5"><button type="button" class="chip leica ${f.leica ? 'on' : ''}" data-group="f:${kind}:leica" data-val="1">🔴 ライカ（Leica）</button></div></div>`;
+    <div class="flex flex-wrap gap-1.5"><button type="button" class="chip leica ${f.leica ? 'on' : ''}" data-group="f:${kind}:leica" data-val="1">🔴 ライカ（Leica）</button>${kind === 'lens' && f.type === 'old' ? `<button type="button" class="chip ${f.russian ? 'on' : ''}" data-group="f:lens:russian" data-val="1">🪆 ロシアンレンズ（ヘリオス・ジュピター等）</button>` : ''}</div>${kind === 'lens' && f.type === 'old' && f.russian && feat('gag') ? '<div class="gorua">ハラショー！ 2本以上でコサックダンスが始まるぞ！</div>' : ''}</div>`;
   const fields = L.fields.filter(fd => fd.k !== 'buy' && (!fd.showIf || fd.showIf(f)));
   const ORD = {medium: 0, sensor: 1, film: 1, system: 2};
   if (kind === 'body') fields.sort((x, y) => (ORD[x.k] ?? 9) - (ORD[y.k] ?? 9));
@@ -2367,7 +2430,7 @@ function rowHTML(kind, it) {
       <div class="min-w-0">
         <div class="font-bold truncate">${kind === 'body' ? '📷 ' : ''}${esc(it.name)}</div>
         <div class="flex flex-wrap gap-1 mt-1">
-          ${it.leica ? '<span class="tag leica">Leica</span>' : ''}
+          ${it.leica ? '<span class="tag leica">Leica</span>' : ''}${it.russian ? '<span class="tag red">🪆 ロシアンレンズ</span>' : ''}
           ${kind === 'body' && qtyOf(it) > 1 ? `<span class="tag gold">×${qtyOf(it)}台</span>` : ''}
           ${orphanIds.has(it.id) ? `<span class="tag red">${feat('chaos') ? '🩸' : ''}ボディなし</span>` : ''}
           ${L.fields.filter(fd => !fd.virtual && (!fd.showIf || fd.showIf(it))).map(fd => { const tx = fd.tagFn ? fd.tagFn(it) : short(fd.opts, it[fd.k] || 'A'); return tx ? `<span class="tag ${L.tagCls(fd.k, it[fd.k])}">${esc(tx)}</span>` : ''; }).join('')}
@@ -2655,11 +2718,13 @@ function submitForm(kind) {
     name = (prev && prev.name.startsWith(L.autoBase(f) + ' #')) ? prev.name : autoName(kind, f, f.editingId);   // ベース名が同じなら番号を維持
   }
   const data = {name, price, rank: f.rank, leica: !!f.leica, autoName: auto};
+  if (kind === 'lens') data.russian = f.type === 'old' && !!f.russian;
   if (kind === 'lens') data.ultra = f.grade === 'pro' && !!f.ultra;
   L.fields.filter(fd => !fd.virtual).forEach(fd => { data[fd.k] = f[fd.k]; });
   if (kind === 'body') data.qty = f.system === 'compact' ? Math.round(clampNum(f.qty, 1, QTY_MAX, 1)) : 1;
   const list = state[L.key];
   const condeBefore = compactUnits(state.bodies);
+  const prevRus = kind === 'lens' && prev && prev.russian;
   let newLeica = !!data.leica, newEbi = kind === 'lens' && isEbiCombo(data);
   const newFish = kind === 'lens' && data.type === 'fisheye' && !(prev && prev.type === 'fisheye');
   const newCosina = kind === 'lens' && data.maker === 'cosina' && !(prev && prev.maker === 'cosina');
@@ -2687,6 +2752,8 @@ function submitForm(kind) {
   renderAll();
   const condeAfter = compactUnits(state.bodies);
   if (condeAfter > condeBefore && !(newLeica && feat('chaos')) && compactEventFx(condeBefore, condeAfter)) return;   // コンデジ台数の節目イベント（花火など）
+  const nRus = state.lenses.filter(l => l.russian && l.rank !== 'sold').length;
+  if (kind === 'lens' && data.russian && !prevRus && nRus >= 2 && !(newLeica && feat('chaos'))) { setTimeout(() => cossackFx(nRus), 300); return; }
   if (newLeica && feat('chaos')) triggerLeica(`${L.noun}「${name}」`);
   else if (newEbi && feat('chaos') && !EBI.active && !N88.active && !MELT.active) setTimeout(startEbi, 450);
   else if (newFish && feat('fx')) setTimeout(() => fisheyeFx(name), 250);
@@ -2698,7 +2765,7 @@ function startEdit(kind, id) {
   const it = state[L.key].find(x => x.id === id); if (!it) return;
   const f = {editingId: id, rank: it.rank, leica: !!it.leica};
   L.fields.filter(fd => !fd.virtual).forEach(fd => { f[fd.k] = it[fd.k]; });
-  if (kind === 'lens') f.ultra = !!it.ultra;
+  if (kind === 'lens') { f.ultra = !!it.ultra; f.russian = !!it.russian; }
   if (kind === 'body') f.qty = qtyOf(it);
   forms[kind] = f;
   $(`${kind}Name`).value = isAutoNamed(kind, it) ? '' : it.name; $(`${kind}Price`).value = it.price;
@@ -3746,6 +3813,55 @@ function compactEventFx(before, after) {
 }
 
 /* コシナを登録した瞬間：全てが解決する */
+/* ロシアンレンズ2本以上：コサックダンス（踊り手はロシアンレンズの本数ぶん、最大6人） */
+function cossackFx(n) {
+  if (document.querySelector('.cossack')) return;
+  const k = Math.min(6, Math.max(2, n));
+  logEvent(`ロシアンレンズが${n}本 → コサックダンスが始まった`, '🪆');
+  const dancer = i => `<svg class="ck-man" style="animation-delay:${i * -0.13}s" viewBox="0 0 100 160" width="140" height="224">
+      <g class="ck-body">
+        <rect x="30" y="2" width="40" height="22" rx="10" fill="#5b3a21"/><rect x="26" y="18" width="48" height="10" rx="5" fill="#6d4a2d"/>
+        <circle cx="50" cy="38" r="15" fill="#f1c9a0"/><circle cx="44" cy="36" r="2" fill="#222"/><circle cx="56" cy="36" r="2" fill="#222"/>
+        <path d="M42 44 q8 6 16 0" stroke="#7a2a12" stroke-width="2.5" fill="none"/><path d="M38 41 q12 6 24 0" stroke="#4a2c14" stroke-width="3" fill="none"/>
+        <rect x="30" y="52" width="40" height="44" rx="8" fill="#b3122a"/><rect x="30" y="80" width="40" height="6" fill="#e8c04a"/>
+        <rect x="22" y="62" width="56" height="10" rx="5" fill="#8e0d20" transform="rotate(-8 50 67)"/><rect x="22" y="62" width="56" height="10" rx="5" fill="#a10f25" transform="rotate(8 50 67)"/>
+      </g>
+      <g class="ck-legA"><rect x="34" y="92" width="12" height="36" rx="5" fill="#1d2a52"/><rect x="30" y="124" width="20" height="10" rx="4" fill="#111"/></g>
+      <g class="ck-legB"><rect x="54" y="92" width="12" height="36" rx="5" fill="#1d2a52"/><rect x="50" y="124" width="20" height="10" rx="4" fill="#111"/></g>
+    </svg>`;
+  const ov = document.createElement('div'); ov.className = 'cossack';
+  ov.innerHTML = `<div class="ck-title">🪆 ハラショー！ コサックダンス 🪆</div>
+    <div class="ck-stage">${Array.from({length: k}, (_, i) => dancer(i)).join('')}</div>
+    <div class="ck-hey">ヘイ！</div>
+    <div class="ck-sub">${esc(T(`ロシアンレンズ${n}本の宴。ピントリングが固いのは、踊り疲れたからです。`, `ロシアンレンズが${n}本揃いました。ハラショー！`))}<br><small>（タップで閉じる）</small></div>`;
+  document.body.appendChild(ov);
+  const stop = cossackMusic();
+  const close = () => { if (!ov.isConnected) return; stop(); ov.classList.add('out'); setTimeout(() => ov.remove(), 400); renderAll(); };
+  ov.addEventListener('click', close);
+  setTimeout(close, 7600);
+}
+/* だんだん速くなる、短調の踊りの曲（オリジナルの節） */
+function cossackMusic() {
+  const c = seCtx(); if (!c) return () => {};
+  const t0 = c.currentTime + 0.05, g = c.createGain(); g.gain.value = 0.5; g.connect(SE.master);
+  const A = 220, nt = s => A * Math.pow(2, s / 12);
+  const mel = [7, 7, 5, 3, 5, 7, 8, 7, 5, 3, 2, 3, 5, 3, 2, 0, 7, 7, 5, 3, 5, 7, 8, 10, 12, 10, 8, 7, 5, 7, 3, 0];
+  let t = t0, step = 0.24;
+  const nodes = [];
+  for (let r = 0; r < 3; r++) {
+    mel.forEach((s, i) => {
+      const o = c.createOscillator(), og = c.createGain(); o.type = 'square'; o.frequency.value = nt(s) * 2;
+      seEnv(og, t, 0.12, 0.005, step * 0.85); o.connect(og); og.connect(g); o.start(t); o.stop(t + step); nodes.push(o);
+      if (i % 2 === 0) {   // ブンチャッ（低音）
+        const b = c.createOscillator(), bg = c.createGain(); b.type = 'triangle'; b.frequency.value = nt(i % 4 === 0 ? -12 : -5);
+        seEnv(bg, t, 0.35, 0.005, step * 0.7); b.connect(bg); bg.connect(g); b.start(t); b.stop(t + step); nodes.push(b);
+      }
+      t += step;
+    });
+    step *= 0.72;   // 回るごとに速くなる
+  }
+  return () => { try { g.gain.setTargetAtTime(0, c.currentTime, 0.05); nodes.forEach(o => { try { o.stop(c.currentTime + 0.2); } catch (e) {} }); } catch (e) {} };
+}
 function cosinaFx() {
   sePlay.fanfare();
   logEvent('コシナを選んだ → 全てが解決', '🛐');
@@ -4154,6 +4270,7 @@ document.addEventListener('click', e => {
     } else if (g.startsWith('f:')) {
       const [, kind, k] = g.split(':');
       const f = forms[kind];
+      if (k === 'russian') { f.russian = !f.russian; renderForm(kind); return; }
       if (k === 'leica') {
         f.leica = !f.leica; renderForm(kind);   // 発動は台帳に登録したとき
         return;
@@ -4192,7 +4309,7 @@ document.addEventListener('click', e => {
   if (ds.tpl !== undefined) {
     sePlay.pashi();
     const t = LENS_TEMPLATES[Number(ds.tpl)], f = forms.lens;
-    f.type = t.type; f.focal = t.focal; f.tpl = Number(ds.tpl);
+    f.type = t.type; f.focal = t.focal; if (t.tlen) f.tlen = t.tlen; f.tpl = Number(ds.tpl);
     if (t.type === 'super_zoom' && f.grade === 'pro') { f.grade = 'std'; f.ultra = false; }
     $('lensName').value = t.name;
     renderForm('lens');
