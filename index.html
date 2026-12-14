@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>カメラ機材SN比診断 v1.1.3 — 実質L/B比＆機材役カルテ</title>
+<title>カメラ機材SN比診断 v1.1.4 — 実質L/B比＆機材役カルテ</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -530,7 +530,7 @@
 <header class="max-w-7xl mx-auto px-4 pt-6 pb-4">
   <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
     <div>
-      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <span class="text-[color:var(--red2)]">v1.1.3</span></div>
+      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <span class="text-[color:var(--red2)]">v1.1.4</span></div>
       <h1 class="serif text-2xl md:text-4xl font-black leading-tight">
         カメラ機材<span class="text-[color:var(--red2)]">SN比</span>診断
       </h1>
@@ -856,7 +856,7 @@
   <div class="redline max-w-xs mx-auto mb-4 opacity-60"></div>
   <div>※入力データはお使いのブラウザ内（localStorage）にのみ保存され、外部サーバーには送信されません。</div>
   <div>※アクセス数の集計に <a href="https://www.goatcounter.com/" target="_blank" rel="noopener" class="underline">GoatCounter</a> を使用しています（Cookieなし・個人を特定する情報は収集しません）。</div>
-  <div>カメラ機材SN比診断 v1.1.3 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
+  <div>カメラ機材SN比診断 v1.1.4 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
 </footer>
 </div><!-- /#appRoot -->
 
@@ -1071,8 +1071,30 @@ function focalLabel(fmt, v, isShort) {
 }
 /* 焦点距離の大分類（大三元・猪鹿蝶・処方箋用） */
 const FOCAL_GROUP = {wide:'wide', f35:'std', f50:'std', other:'std', f85:'mid', f135:'mid', tele:'tele', super:'super'};
-/* システム均衡度用のレンズの「種類」：ズームは種別そのもの、単焦点・オールドは焦点域ごと（35mmと50mmは同じ標準域） */
-const lensKind = l => ['prime', 'old'].includes(l.type) ? l.type + ':' + (FOCAL_GROUP[l.focal] || 'std') : l.type;
+/* システム均衡度の区分＝「ズーム／単焦点」×「焦点域」（＋特殊レンズ）。分母は区分数で固定なので、
+   本数が少ないほど満点から遠く、同じ区分に偏るほど低い。本数が増えたら焦点域を細かく割る。
+   - 8本未満：ズーム4域（広角・標準・中望遠・望遠）＋単焦点4域＋特殊1＝9区分
+   - 8本以上：ズーム4域＋単焦点6域（広角・35・50・85・135・望遠）＋特殊3（マクロ・魚眼・その他）＝13区分
+   ズームか単焦点の片方しか持たないと半分の区分が空になり低くなる。10本以上ならさらに0.6倍 */
+const BAL_FINE_N = 8, BAL_BOTH_N = 10;
+const isSpecialLens = l => ['macro', 'fisheye', 'special'].includes(l.type);
+const ZOOM_BAND   = {wide_zoom:'wide', std_zoom:'std', mid_zoom:'mid', tele:'tele', super_zoom:'std'};
+const PRIME_FINE  = {wide:'wide', f35:'35', f50:'50', other:'50', super:'50', f85:'85', f135:'135', tele:'tele'};
+const PRIME_COARSE = {wide:'wide', std:'std', mid:'mid', tele:'tele'};
+function lensBand(l, fine) {
+  if (isSpecialLens(l)) return fine ? 'sp:' + l.type : 'sp';
+  if (ZOOM_BAND[l.type]) return 'z:' + ZOOM_BAND[l.type];
+  return 'p:' + ((fine ? PRIME_FINE[l.focal] : PRIME_COARSE[FOCAL_GROUP[l.focal]]) || (fine ? '50' : 'std'));
+}
+function bandEvenness(lenses) {
+  const N = lenses.length;
+  if (N < 2) return 0;
+  const fine = N >= BAL_FINE_N, K = fine ? 13 : 9;
+  const cnt = {}; lenses.forEach(l => { const b = lensBand(l, fine); cnt[b] = (cnt[b] || 0) + 1; });
+  const H = Object.values(cnt).reduce((a, c) => { const p = c / N; return a - p * Math.log(p); }, 0);
+  const hasZoom = lenses.some(l => ZOOM_BAND[l.type]), hasPrime = lenses.some(l => !ZOOM_BAND[l.type] && !isSpecialLens(l));
+  return H / Math.log(K) * (N >= BAL_BOTH_N && !(hasZoom && hasPrime) ? 0.6 : 1);   // 10本以上で片方だけなら減点
+}
 /* 明るさ・格：表示はズーム／単焦点で切り替え。'ultra' は内部的に grade='pro' + ultra=true */
 const APERTURE_ZOOM = [
   {v:'ultra', l:'超大口径ズーム（F1.2〜F2.0）',     s:'超大口径ズーム'},
@@ -1434,12 +1456,11 @@ function compute() {
   const ratio = Ltotal / Beff;
   const eff = Lactive / Beff;
   const avg = N > 0 ? Ltotal / N : 0;
-  const kindsN = new Set(cur.map(lensKind)).size;   // システム均衡度：レンズの「種類」の数
   const s = {
     invest:  clamp((ratio / 2.5) * 100),
     util:    clamp(Math.pow(U, 0.85) * 100),
     elite:   clamp((avg / 18.0) * 100),
-    balance: N === 0 ? 0 : clamp(kindsN * 12 + (kindsN / N) * 40),   // 種類が増えるほど上がり、同じようなレンズの重複で下がる
+    balance: clamp(bandEvenness(cur) * 100),   // 「ズーム／単焦点 × 焦点域」の区分に均等に散らばっているほど高い（本数が増えるほど細かく見る）
     eff:     clamp((eff / 1.5) * 100),
   };
   const baseTotal = s.eff * 0.30 + s.util * 0.25 + s.invest * 0.20 + s.elite * 0.15 + s.balance * 0.10;
@@ -2341,7 +2362,7 @@ function buildShareText(m) {
   const [g] = gradeOf(m.total);
   const yk = !feat('fuda') ? null   // 花札解放前は役名（煽りを含む）を出さない
     : m.confiscated ? `🔴 全役没収（ライカにより本来${m.confiscated.length}役）` : m.yaku.length ? m.yaku.map(y => y.name).join('／') : 'なし（ノーゲーム）';
-  return `【カメラ機材SN比診断 v1.1.3】
+  return `【カメラ機材SN比診断 v1.1.4】
 タイプ：${m.type.name}
 総合スコア：${Math.round(m.total)}点（${g}ランク）
 実質L/B比：${f2(m.eff)}（名目 ${f2(m.ratio)}）
@@ -2477,7 +2498,7 @@ const AXIS_QUIP = {
   invest:  {hi: ['財布は泣いている', '光学への投資は惜しみなく'], lo: ['財布は安らかに眠っている', '堅実な予算配分']},
   util:    {hi: ['シャッター耐久が減っていく音がする', 'よく持ち出していて素晴らしい'], lo: ['防湿庫の湿度計だけが働いている', 'お出かけの機会を増やしてあげて']},
   elite:   {hi: ['ガラスの塊に囲まれて暮らしている', '描写にこだわる精鋭ぞろい'], lo: ['撒き餌でお腹いっぱい', '気軽に使えるレンズが中心']},
-  balance: {hi: ['整いすぎて逆に不安', 'システム全体がきれいに整っている'], lo: ['同じようなレンズばかり。違いは製造番号だけ', '違う種類のレンズを足すと世界が広がる']},
+  balance: {hi: ['整いすぎて逆に不安', 'システム全体がきれいに整っている'], lo: ['同じ画角ばかり。違いは製造番号だけ', '手薄な画角のレンズを足すと世界が広がる']},
   eff:     {hi: ['レンズ様が主役、ボディは台座', 'レンズに重きを置いた良い配分'], lo: ['ボディが主役、レンズはエキストラ', 'ボディを活かすレンズを足すとさらに良く']},
 };
 const axisQuip = (k, v) => { const q = AXIS_QUIP[k]; if (!q) return ''; const side = v >= 60 ? q.hi : v < 35 ? q.lo : null;
