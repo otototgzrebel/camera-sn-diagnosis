@@ -1021,7 +1021,7 @@ const LENS_TEMPLATES = [
 /* 望遠単焦点の焦点距離（望遠三光・四光・五光の判定用） */
 const TELE_PRIMES = [
   {v:'400', l:'400mm'}, {v:'500', l:'500mm'}, {v:'600', l:'600mm'}, {v:'800', l:'800mm'}, {v:'1200', l:'1200mm'},
-  {v:'other', l:'その他（300mmなど）', s:''},
+  {v:'other', l:'その他の望遠（300mmなど）', s:''},
 ];
 const isTelePrime = l => l.type === 'prime' && l.focal === 'tele';
 const QUICK_PRICES = {lens: [5, 10, 15, 25, 30], body: [10, 20, 30, 40, 60]};
@@ -1174,9 +1174,10 @@ const LEDGER = {
        optsFn: f => FOCALS.map(o => Object.assign({}, o, {l: focalLabel(f.fmt, o.v)})),
        noteFn: f => f.fmt === 'small' ? 'Qマウントの8.5mmなら換算約47mm→「換算50mm」。1型の9mmなら換算約24mm→「換算〜28mm」。換算は自分の感覚で決めてよし！' : '',
        tagFn: it => focalLabel(it.fmt, it.focal, true)},
-      {k:'tlen',  label:'望遠単焦点の焦点距離', opts:TELE_PRIMES, cls:'brass',
-       showIf: f => !!f && isTelePrime(f),
-       noteFn: f => f.tlen && f.tlen !== 'other' ? '400・500・600・800・1200。3種類揃えば望遠三光だ！' : '',
+      {k:'tlen',  label:'🔭 望遠単焦点（大砲）なら、焦点距離をタップ（焦点距離タグも自動で「望遠」になります）', opts:TELE_PRIMES, cls:'brass',
+       showIf: f => !!f && f.type === 'prime',
+       valFn: f => isTelePrime(f) ? f.tlen : null,
+       noteFn: f => isTelePrime(f) && f.tlen !== 'other' ? '400・500・600・800・1200。3種類揃えば望遠三光、3本以上で望遠単GODだ！' : '',
        tagFn: it => isTelePrime(it) ? short(TELE_PRIMES, it.tlen) : ''},
       {k:'grade', label:'明るさ・格',   opts:GRADES,
        labelFn: f => `明るさ・格（${isZoomType(f.type) ? 'ズーム' : '単焦点・その他'}）`, optsFn: apertureOpts, valFn: apertureVal,
@@ -4277,7 +4278,8 @@ document.addEventListener('click', e => {
       }
       if (kind === 'lens' && k === 'grade') { f.ultra = v === 'ultra'; v = v === 'ultra' ? 'pro' : v; }
       f[k] = v;
-      if (kind === 'lens' && (k === 'type' || k === 'focal')) f.tpl = null;
+      if (kind === 'lens' && (k === 'type' || k === 'focal' || k === 'tlen')) f.tpl = null;
+      if (kind === 'lens' && k === 'tlen') f.focal = 'tele';
       if (kind === 'lens' && k === 'line') { const ln = LINES.find(x => x.v === v); if (ln && ln.maker) f.maker = ln.maker; }
       if (kind === 'lens' && k === 'type') {
         f.focal = TYPE_DEFAULT_FOCAL[v] || f.focal;
