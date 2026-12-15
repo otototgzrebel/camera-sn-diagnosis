@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>カメラ機材SN比診断 v1.2.0 — 実質L/B比＆機材役カルテ</title>
+<title>カメラ機材SN比診断 v1.2.1 — 実質L/B比＆機材役カルテ</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -77,6 +77,68 @@
 .tc-ov .tc-f { margin-top: 12px; font: 800 clamp(18px, 4vw, 26px) ui-monospace, Consolas, monospace; color: #e9eef5; }
 .tc-ov .tc-f b { color: #ff6a70; }
 .tc-ov .tc-sub { max-width: min(92vw, 600px); margin-top: 14px; color: #e6edf5; font-size: 14px; line-height: 1.8; opacity: 0; animation: dzTxt 5.4s ease 1.8s forwards; }
+/* ===== 重い腰の名機（D850など、まだ現役のニコン一眼レフ） ===== */
+.ok-ov { position: fixed; inset: 0; z-index: 9000; pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px;
+  background: radial-gradient(ellipse at 50% 40%, rgba(46,40,18,.985), rgba(0,0,0,.99) 66%); color: #f4ecd2; animation: ashBg 10.6s ease forwards; }
+.ok-ov .ok-cam { font: 900 clamp(26px, 6vw, 46px)/1 "Helvetica Neue", Arial, sans-serif; letter-spacing: .08em; color: #ffd400; opacity: 0; animation: dzTxt 9s ease .2s forwards; }
+.ok-ov .ok-cam small { display: block; margin-top: 6px; font-size: 12px; letter-spacing: .3em; color: #cfc6a6; }
+.ok-ov .ok-scale { position: relative; width: min(88vw, 560px); height: 200px; margin-top: 18px; }
+.ok-ov .ok-post { position: absolute; left: 50%; top: 22px; width: 6px; height: 150px; margin-left: -3px; background: linear-gradient(#d9c27a, #7a6630); border-radius: 3px; }
+.ok-ov .ok-base { position: absolute; left: 50%; bottom: 14px; width: 120px; height: 12px; margin-left: -60px; background: #7a6630; border-radius: 6px; }
+.ok-ov .ok-beam { position: absolute; left: 6%; right: 6%; top: 18px; height: 6px; background: #d9c27a; border-radius: 3px; transform-origin: 50% 50%; animation: okSwing 6.2s ease-in-out .9s forwards; }
+.ok-ov .ok-pan { position: absolute; top: 21px; width: 46%; transform-origin: 50% 0; animation: okKeep 6.2s ease-in-out .9s forwards; }
+.ok-ov .ok-pan.l { left: 0; } .ok-ov .ok-pan.r { right: 0; }
+.ok-ov .ok-pan b { display: block; margin: 0 auto; width: 2px; height: 34px; background: #b9a560; }
+.ok-ov .ok-pan div { padding: 8px 10px 10px; border-radius: 0 0 40px 40px; border-top: 3px solid #d9c27a; background: rgba(255,255,255,.06); font-size: 12.5px; line-height: 1.6; }
+.ok-ov .ok-pan div strong { display: block; font-size: clamp(14px, 3vw, 19px); white-space: nowrap; margin-bottom: 2px; }
+.ok-ov .ok-pan.l strong { color: #ffd400; } .ok-ov .ok-pan.r strong { color: #ff8a8a; }
+.ok-ov .ok-q { margin-top: 6px; font-size: clamp(20px, 4.6vw, 34px); font-weight: 900; opacity: 0; animation: dzTxt 4s ease 7.1s forwards; }
+.ok-ov .ok-sub { max-width: min(92vw, 580px); margin-top: 10px; font-size: 13.5px; line-height: 1.9; color: #e9dfbf; opacity: 0; animation: dzTxt 3.4s ease 7.6s forwards; }
+.ok-ov .ok-stamp { margin-top: 14px; display: inline-block; padding: 4px 16px 6px; border: 3px solid #d01f28; color: #ff4a50; font-weight: 900; font-size: 22px; letter-spacing: .2em; opacity: 0;
+  animation: grStamp .5s cubic-bezier(.2,1.6,.4,1) 8.6s forwards; }
+@keyframes okSwing { 0% { transform: rotate(0); } 12% { transform: rotate(-13deg); } 28% { transform: rotate(11deg); } 44% { transform: rotate(-8deg); } 60% { transform: rotate(6deg); } 74% { transform: rotate(-3deg); } 86% { transform: rotate(1.5deg); } 100% { transform: rotate(0); } }
+@keyframes okKeep { 0% { transform: translateY(0); } 12% { transform: translateY(-35px); } 28% { transform: translateY(29px); } 44% { transform: translateY(-21px); } 60% { transform: translateY(16px); } 74% { transform: translateY(-8px); } 86% { transform: translateY(3px); } 100% { transform: translateY(0); } }
+.ok-ov .ok-pan.l { animation-name: okKeepR; } .ok-ov .ok-pan.r { animation-name: okKeep; }
+@keyframes okKeepR { 0% { transform: translateY(0); } 12% { transform: translateY(35px); } 28% { transform: translateY(-29px); } 44% { transform: translateY(21px); } 60% { transform: translateY(-16px); } 74% { transform: translateY(8px); } 86% { transform: translateY(-3px); } 100% { transform: translateY(0); } }
+/* ===== 無双。（EOS R3） ===== */
+.ms-ov { position: fixed; inset: 0; z-index: 9000; pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px;
+  background: radial-gradient(ellipse at 50% 45%, rgba(60,8,10,.96), rgba(0,0,0,.98) 65%); color: #fff; animation: ashBg 8.4s ease forwards; overflow: hidden; }
+.ms-ov .ms-ink { position: absolute; border-radius: 50%; background: #c8141c; opacity: 0; animation: msInk .5s ease-out forwards; }
+.ms-ov .ms-w { position: relative; font-family: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", serif; font-weight: 900; font-size: clamp(110px, 30vw, 300px); line-height: 1;
+  letter-spacing: -.04em; text-shadow: 0 0 40px rgba(255,40,50,.55), 6px 8px 0 #000; opacity: 0; animation: msSlam .45s cubic-bezier(.3,1.7,.5,1) .5s forwards; }
+.ms-ov .ms-w i { font-style: normal; color: #ff2a33; }
+.ms-ov .ms-cam { position: relative; margin-top: 10px; font: 800 clamp(14px, 3vw, 20px)/1 "Helvetica Neue", Arial, sans-serif; letter-spacing: .5em; opacity: 0; animation: dzTxt 6s ease 1.5s forwards; }
+.ms-ov .ms-q { position: relative; margin-top: 30px; font-size: clamp(15px, 3.2vw, 21px); font-weight: 800; opacity: 0; animation: dzTxt 5s ease 2.8s forwards; }
+.ms-ov .ms-sub { position: relative; max-width: min(92vw, 560px); margin-top: 12px; font-size: 13.5px; line-height: 1.9; color: #f0d6d6; opacity: 0; animation: dzTxt 4.5s ease 4s forwards; }
+@keyframes msSlam { 0% { opacity: 0; transform: scale(3.2) rotate(-6deg); filter: blur(6px); } 100% { opacity: 1; transform: rotate(-3deg); filter: none; } }
+@keyframes msInk { 0% { opacity: 0; transform: scale(.2); } 100% { opacity: .85; transform: scale(1); } }
+/* ===== GRist認定（RICOH GR） ===== */
+.gr-ov { position: fixed; inset: 0; z-index: 9000; pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px;
+  background: #050505; color: #f2f2f2; animation: ashBg 9.2s ease forwards; font-feature-settings: "palt"; overflow: hidden; }
+.gr-ov::before { content: ''; position: absolute; inset: -50%; opacity: .22; animation: grGrain .25s steps(2) infinite;
+  background-image: radial-gradient(rgba(255,255,255,.55) .6px, transparent .8px), radial-gradient(rgba(255,255,255,.35) .5px, transparent .7px);
+  background-size: 3px 3px, 5px 5px; background-position: 0 0, 1px 2px; }
+.gr-ov .gr-frame { position: absolute; inset: 9% 7%; opacity: 0; animation: grFrame 9s ease forwards; }
+.gr-ov .gr-frame i { position: absolute; width: 34px; height: 34px; border: 2px solid rgba(255,255,255,.75); }
+.gr-ov .gr-frame i:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; }
+.gr-ov .gr-frame i:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; }
+.gr-ov .gr-frame i:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; }
+.gr-ov .gr-frame i:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; }
+.gr-ov .gr-frame b { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px; border: 2px solid rgba(255,255,255,.6); }
+.gr-ov .gr-frame span { position: absolute; left: 0; bottom: -26px; font: 700 12px/1 ui-monospace, monospace; letter-spacing: .15em; color: rgba(255,255,255,.7); }
+.gr-ov .gr-flash { position: absolute; inset: 0; background: #fff; opacity: 0; animation: grFlash .5s ease .15s; }
+.gr-ov .gr-l { position: relative; opacity: 0; font-weight: 800; letter-spacing: .08em; animation: dzTxt 7s ease forwards; }
+.gr-ov .gr-l1 { font-size: clamp(16px, 3.4vw, 24px); animation-delay: .7s; }
+.gr-ov .gr-l2 { font-size: clamp(64px, 16vw, 150px); line-height: 1; margin: 8px 0 2px; letter-spacing: .02em; font-family: "Helvetica Neue", Arial, sans-serif; animation-delay: 1.9s; }
+.gr-ov .gr-l3 { font-size: clamp(15px, 3.2vw, 22px); animation-delay: 3.1s; }
+.gr-ov .gr-badge { position: relative; margin-top: 26px; opacity: 0; animation: grStamp .55s cubic-bezier(.2,1.6,.4,1) 4.5s forwards; }
+.gr-ov .gr-badge b { display: inline-block; padding: 6px 22px 8px; border: 3px solid #f2f2f2; font: 900 clamp(34px, 8vw, 64px)/1 "Helvetica Neue", Arial, sans-serif; letter-spacing: .06em; }
+.gr-ov .gr-badge small { display: block; margin-top: 8px; font-size: 13px; letter-spacing: .3em; opacity: .8; }
+.gr-ov .gr-sub { position: relative; max-width: min(92vw, 560px); margin-top: 16px; font-size: 13.5px; line-height: 1.9; opacity: 0; animation: dzTxt 4s ease 5.4s forwards; }
+@keyframes grGrain { 0% { transform: translate(0, 0); } 50% { transform: translate(-3%, 2%); } 100% { transform: translate(2%, -3%); } }
+@keyframes grFrame { 0% { opacity: 0; transform: scale(1.06); } 4% { opacity: 1; transform: none; } 88% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes grFlash { 0% { opacity: 0; } 20% { opacity: .9; } 100% { opacity: 0; } }
+@keyframes grStamp { 0% { opacity: 0; transform: scale(2.4) rotate(-8deg); } 100% { opacity: 1; transform: rotate(-3deg); } }
 /* ===== アダプター・タワー（マウントアダプター沼） ===== */
 .at-ov { position: fixed; inset: 0; z-index: 9000; pointer-events: none; display: flex; align-items: center; justify-content: center; gap: clamp(16px, 4vw, 48px);
   background: radial-gradient(ellipse at 35% 50%, rgba(40,48,62,.96), rgba(0,0,0,.97) 62%); animation: ashBg 8.6s ease forwards; flex-wrap: wrap; padding: 20px; }
@@ -797,7 +859,7 @@ body.view-list { background: #ecebe6 !important; }
 <header class="max-w-7xl mx-auto px-4 pt-6 pb-4">
   <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
     <div>
-      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <span class="text-[color:var(--red2)]">v1.2.0</span></div>
+      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <span class="text-[color:var(--red2)]">v1.2.1</span></div>
       <h1 class="serif text-2xl md:text-4xl font-black leading-tight">
         カメラ機材<span class="text-[color:var(--red2)]">SN比</span>診断
       </h1>
@@ -1157,7 +1219,7 @@ body.view-list { background: #ecebe6 !important; }
   <div class="redline max-w-xs mx-auto mb-4 opacity-60"></div>
   <div>※入力データはお使いのブラウザ内（localStorage）にのみ保存され、外部サーバーには送信されません。</div>
   <div>※アクセス数の集計に <a href="https://www.goatcounter.com/" target="_blank" rel="noopener" class="underline">GoatCounter</a> を使用しています（Cookieなし・個人を特定する情報は収集しません）。</div>
-  <div>カメラ機材SN比診断 v1.2.0 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
+  <div>カメラ機材SN比診断 v1.2.1 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
 </footer>
 </div><!-- /#appRoot -->
 
@@ -1465,6 +1527,24 @@ const MAKERS = [
   {v:'third', l:'サードパーティ', s:'社外（サード）'},
   {v:'cosina', l:'🛐 コシナ（フォクトレンダー等）', s:'コシナ'},
 ];
+/* まだまだ現役のニコン一眼レフの名機。今のZに乗り換える決め手がなくて、重い腰が上がらない */
+const LEGEND_SLR = [
+  [/^D850/, '高画素も連写も光学ファインダーも。一眼レフの完成形'],
+  [/^D810/, '高画素機の先駆け。シャッターの感触がいまも心地いい'],
+  [/^D780/, 'ファインダーでもライブビューでも撮れる、いいとこ取り'],
+  [/^D750/, '軽くて扱いやすいフルサイズ。気づけばずっと現役'],
+  [/^Df(?![0-9A-Za-z])/, 'ダイヤルで撮る。古いFマウントのレンズまで付く'],
+  [/^D500/, 'APS-Cの旗艦。野鳥と飛行機の人がなかなか手放さない'],
+  [/^D[56](?![0-9])/, 'プロ機の頑丈さ。電池がとにかくもつ'],
+];
+const legendOf = b => { if (!b || (b.brand && b.brand !== 'nikon' && b.brand !== 'none')) return null;
+  const nm = String(b.model || b.name || '').replace(/^(ニコン|Nikon)\s*/i, ''); const hit = LEGEND_SLR.find(([re]) => re.test(nm)); return hit ? hit[1] : null; };
+const isLegendSlr = b => !!legendOf(b);
+const isNikonZBody = b => !!b && b.brand === 'nikon' && b.mount === 'nikon_z';
+/* キヤノン EOS R3。発売時の公式キャッチコピーは「無双。」 */
+const isR3Body = b => /EOS\s?R3(?![0-9A-Za-z])/.test(`${b.model || ''} ${b.name || ''}`);
+/* RICOH GR（フィルムのGR1・GR21、GR DIGITAL、GR II〜GR IV など）。GRのファンは濃いので、特別扱い */
+const isGRBody = b => (b.brand === 'pentax' || b.brand === 'none' || !b.brand) && /(^|[^A-Za-z])GR(?![A-Za-z])|GR\s?DIGITAL|GR1|GR21/.test(`${b.model || ''} ${b.name || ''}`);
 const isThird = l => l.maker === 'third' || l.maker === 'cosina';   // コシナもサードパーティ扱い（ただし全てを解決する）
 const isCosina = l => l.maker === 'cosina';
 /* コシナが解決できるのはレンズの悩みだけ。社外・MF・本数の悩みは、むしろコシナが原因 */
@@ -3003,6 +3083,29 @@ const YAKU = [
    dyn: m => ({desc: `コシナのレンズ${m.cur.filter(isCosina).length}本。レンズの悩みは解決済み（ボディとお金の悩みは対象外）`}),
    h:'コシナを選んだ。全てが解決した。AFがない？ ピントの山が解決する。重い？ 金属鏡筒の手触りが解決する。予算？ 解決した気がする。長野県中野市の方角に足を向けて寝てはいけません。',
    g:'コシナのレンズは、ピントリングの手触りから写りまで丁寧に作られた名品ぞろいです。1本あるだけで、撮る楽しさがぐっと深まります。'},
+  {id:'grist', name:'GRist', yomi:'じーあーるいすと', em:'粒', kind:'hikari', kl:'光札', frame:'gold', ribbon:'認定', pri:96,
+   desc:'RICOH GR を持っている',
+   test: m => m.bodies.some(isGRBody),
+   dyn: m => { const n = m.bodies.filter(isGRBody).length;
+     const t = n >= 3 ? ['GR歴代の語り部', 'かたりべ', '歴', 'platinum'] : n >= 2 ? ['GR二丁拳銃', 'にちょうけんじゅう', '双', 'gold'] : ['GRist', 'じーあーるいすと', '粒', 'gold'];
+     return {name: t[0], yomi: t[1], em: t[2], frame: t[3], ribbon: t[3] === 'platinum' ? 'プラチナ認定' : '認定',
+       desc: `RICOH GR ${n}台（${m.bodies.filter(isGRBody).map(b => b.model || b.name).join('・')}）`,
+       h: n >= 2 ? `GRが${n}台。「同じカメラを何台も？」と聞かれたら、「全部違う」と答えましょう。実際、違います。GRistにとってGRは機材ではなく、生活の一部です。この診断も、GRにだけはツッコミを入れません。` :
+         'ズームがない？ いいえ、足がある。ファインダーがない？ いいえ、街全体がファインダーです。ポケットから出した瞬間に撮り終わっている。この診断は、GRにだけはツッコミを入れません。',
+       g: n >= 2 ? `GRを${n}台。それぞれの世代の写りを知っている、筋金入りのGRistです。いつでもどこでも撮れる、最高の相棒たちですね。` :
+         'いつもポケットに入っていて、出会った瞬間を逃さない。GRは「持ち歩ける」ことがいちばんの性能です。とても良い相棒を選びました。'}; },
+   h:'ズームがない？ いいえ、足がある。この診断は、GRにだけはツッコミを入れません。',
+   g:'いつもポケットに入っていて、出会った瞬間を逃さない。とても良い相棒を選びました。'},
+  {id:'omoikoshi', name:'重い腰の名機', yomi:'まだれふきでいい', em:'腰', kind:'tan', kl:'短冊', frame:'red', ribbon:'現役', pri:57,
+   desc:'D850などニコン一眼レフの名機を、いまも使っている',
+   test: m => m.bodies.some(isLegendSlr),
+   dyn: m => { const ls = m.bodies.filter(isLegendSlr), z = m.bodies.filter(isNikonZBody).length, nm = ls[0].model || ls[0].name;
+     return z ? {name: `Zも買ったけど結局${nm}`, yomi: 'おもいこしのめいき', em: '腰', desc: `ニコンの名機（${ls.map(b => b.model || b.name).join('・')}）とZボディ${z}台`,
+       h: `Zボディを${z}台も持っているのに、大事な日に持ち出すのは${nm}。Zが悪いのか、${nm}が良すぎるのか。どちらにしても、Zの立場がありません。`,
+       g: `${nm}とZの両方を持ち、場面で使い分けています。一眼レフの良さもミラーレスの良さも知っている、贅沢な二刀流です。`} :
+       {desc: `ニコンの名機（${ls.map(b => b.model || b.name).join('・')}）をいまも使っている`}; },
+   h:'今のZに、乗り換える決め手がない。だから重い腰が上がらない。名機を褒めているのか、Zを嘆いているのか、自分でもよくわかりません。',
+   g:'発売から年月が経っても使い続けたくなる、本物の名機です。光学ファインダーとFマウントのレンズ資産は、いまでも大きな魅力です。'},
   /* ---- 隠し役（沼の階層で解放されるまで成立しない） ---- */
   {id:'rinne', secret:'rinne', name:'輪廻転生', yomi:'りんねてんしょう', em:'輪', kind:'tan', kl:'短冊', frame:'red', ribbon:'隠し役', pri:62,
    desc:'手放したレンズが手持ちの2倍以上（手持ち3本以上）',
@@ -3216,7 +3319,7 @@ function buildShareText(m) {
   const [g] = gradeOf(m.total);
   const yk = !feat('fuda') ? null   // 花札解放前は役名（煽りを含む）を出さない
     : m.confiscated ? `🔴 全役没収（ライカにより本来${m.confiscated.length}役）` : m.yaku.length ? m.yaku.map(y => y.name).join('／') : 'なし（ノーゲーム）';
-  return `【カメラ機材SN比診断 v1.2.0】
+  return `【カメラ機材SN比診断 v1.2.1】
 タイプ：${m.type.name}
 総合スコア：${Math.round(m.total)}点（${g}ランク）
 実質L/B比：${f2(m.eff)}（名目 ${f2(m.ratio)}）
@@ -3296,7 +3399,7 @@ function fieldHTML(kind, f, fd) {
 }
 /* ================= レンズ型番DB（lenses.json を必要なときだけ読み込む。読めなければチップ入力だけで動く） ================= */
 let LENSDB = null, lensDbLoading = null, lensDbFail = false, lensQ = '';
-const LENSDB_COLS = ['name', 'mount', 'maker', 'type', 'fmt', 'focal', 'grade', 'ultra', 'line', 'tlen', 'brand', 'russian'];
+const LENSDB_COLS = ['name', 'mount', 'maker', 'type', 'fmt', 'focal', 'grade', 'ultra', 'line', 'tlen', 'brand', 'russian', 'ref', 'refy', 'refk'];
 /* カタカナでも探せるように、型番に含まれる英字の読みを検索キーに足す */
 const LENS_KANA = [['helios','ヘリオス'],['jupiter','ジュピター'],['industar','インダスター'],['zenitar','ゼニター'],['mir-','ミール'],['tair','タイール'],['rubinar','ルビナー'],['peleng','ペレン'],['orion','オリオン'],['russar','ルサール'],['volna','ヴォルナ'],['vega','ベガ'],['arsat','アルサット'],['kaleinar','カレイナー'],
   ['noctilux','ノクチルックス ノクチ'],['summilux','ズミルックス'],['summicron','ズミクロン'],['summarit','ズマリット'],['summaron','ズマロン'],['elmarit','エルマリート'],['elmar','エルマー'],['summar','ズマール'],['summitar','ズミタール'],['xenon','クセノン'],['hektor','ヘクトール'],['thambar','タンバール'],['apo-','アポ'],['wate','ウェイト'],
@@ -3314,7 +3417,7 @@ function loadDbScript(src, gvar) {
   });
 }
 function loadLensDb() {
-  if (!lensDbLoading) lensDbLoading = loadDbScript('lenses.js?v=v1.2.0', '__LENSDB').then(d => {
+  if (!lensDbLoading) lensDbLoading = loadDbScript('lenses.js?v=v1.2.1', '__LENSDB').then(d => {
     LENSDB = d.rows.map(r => { const o = {}; LENSDB_COLS.forEach((k, i) => o[k] = r[i]); const raw = `${o.name} ${o.brand}`.toLowerCase(); o.key = normQ(`${o.name} ${o.brand} ${makerJa(o.brand)} ${short(LENS_MOUNTS, o.mount)} ${LENS_KANA.filter(([en]) => raw.includes(en)).map(([, ja]) => ja).join(' ')}`); return o; });
   }).catch(() => { lensDbFail = true; LENSDB = []; }).finally(() => { renderLensDb(); renderLensCand(); document.querySelectorAll('.dbn-lens').forEach(e => e.textContent = dbCount(LENSDB, 1750)); });
   return lensDbLoading;
@@ -3370,11 +3473,11 @@ function applyLensDb(o) {
 }
 /* ================= ボディ機種DB（bodies.json） ================= */
 let BODYDB = null, bodyDbLoading = null, bodyDbFail = false, bodyQ = '';
-const BODYDB_COLS = ['name', 'brand', 'mount', 'grade', 'system', 'sensor', 'film', 'pixel', 'cdkind'];
+const BODYDB_COLS = ['name', 'brand', 'mount', 'grade', 'system', 'sensor', 'film', 'pixel', 'cdkind', 'ref', 'refy', 'refk'];
 const BODY_KANA = [['instax', 'チェキ インスタックス'], ['iphone', 'アイフォン'], ['pixel', 'ピクセル'], ['galaxy', 'ギャラクシー'], ['gopro', 'ゴープロ'], ['coolpix', 'クールピクス'], ['powershot', 'パワーショット'], ['lumix', 'ルミックス'], ['eos', 'イオス'], ['gfx', 'ジーエフエックス'], ['osmo', 'オズモ'], ['mavic', 'マビック ドローン'], ['xiaomi', 'シャオミ']];
 const BRAND_KANA = {canon: 'canon キヤノン キャノン', nikon: 'nikon ニコン', sony: 'sony ソニー', fuji: 'fujifilm 富士 フジ', om: 'olympus om オリンパス', pana: 'panasonic lumix パナソニック ルミックス', pentax: 'pentax ricoh ペンタックス リコー', leica: 'leica ライカ', sigma: 'sigma シグマ', hassel: 'hasselblad ハッセル'};
 function loadBodyDb() {
-  if (!bodyDbLoading) bodyDbLoading = loadDbScript('bodies.js?v=v1.2.0', '__BODYDB').then(d => {
+  if (!bodyDbLoading) bodyDbLoading = loadDbScript('bodies.js?v=v1.2.1', '__BODYDB').then(d => {
     BODYDB = d.rows.map(r => { const o = {}; BODYDB_COLS.forEach((k, i) => o[k] = r[i]); const raw = o.name.toLowerCase(); o.key = normQ(`${o.name} ${short(BRANDS, o.brand)} ${BRAND_KANA[o.brand] || ''} ${mountOf(o) ? short(LENS_MOUNTS, o.mount) : ''} ${BODY_KANA.filter(([en]) => raw.includes(en)).map(([, ja]) => ja).join(' ')}`); return o; });
   }).catch(() => { bodyDbFail = true; BODYDB = []; }).finally(() => { renderBodyDb(); renderBodyCand(); document.querySelectorAll('.dbn-body').forEach(e => e.textContent = dbCount(BODYDB, 850)); });
   return bodyDbLoading;
@@ -3465,6 +3568,12 @@ const LENS_OPT = ['mount', 'line'];                                    // マウ
 /* ライカ・ロシアンはメーカー（と型番・名前）から自動で決める。手で付けるタグは廃止 */
 const LEICA_LENS_MOUNTS = new Set(['leica_m', 'leica_r', 'leica_s']);
 const RUSSIAN_RE = /helios|ヘリオス|jupiter|ジュピター|industar|インダスター|\bmir-?\d|ミール|zenitar|ゼニタール|ゼニター|\btair|タイル|vega-|ヴェガ|orion-|オリオン|kaleinar|カレイナー|arsat|アルサット|volna|ヴォルナ|granit|グラニット|russar|ルサール|mc ?zenit|ゼニット|zenit|kmz|lzos|ソ連|ロシア/i;
+/* 参考の新品価格（発売時・税込）：型番リストに入っている機種だけ。中古やローンで買った人の目安に */
+function refPriceOf(kind, f) {
+  if (!f || !f.model) return null;
+  const db = kind === 'body' ? BODYDB : LENSDB, o = db && db.find(x => x.name === f.model);
+  return o && o.ref ? {ref: Number(o.ref), refy: o.refy, refk: o.refk} : null;
+}
 const lensDbOf = f => f.model ? LENSDB.find(o => o.name === f.model) : null;
 function leicaOf(kind, f) {
   if (kind === 'body') return f.brand === 'leica' || (f.brand === 'none' && !!f.leica);   // メーカー未指定の古いデータだけは、以前のタグを残す
@@ -3574,7 +3683,9 @@ function renderForm(kind) {
   if (kind === 'body') $('bodyPriceLbl').textContent = q > 1 ? `購入価格（万円・${q}台の合計）` : '購入価格（万円）';
   $(`${kind}Buy`).innerHTML = fieldHTML(kind, f, buyField);
   const pv = $(`${kind}Price`).value;
-  $(`${kind}QPrice`).innerHTML = QUICK_PRICES[kind].map(v =>
+  const rf = refPriceOf(kind, f);
+  $(`${kind}QPrice`).innerHTML = (rf ? `<div class="w-full text-[11px] text-[color:var(--mute)] flex flex-wrap items-center gap-1.5 mb-0.5">💡 参考：発売時の新品 <b class="text-[color:var(--brass2)]">${Math.round(rf.ref * 10000).toLocaleString()}円</b>（${rf.refy}年・${rf.refk === '直販' ? 'メーカー直販' : '店頭予想'}・税込）
+      <button type="button" class="chip !py-0.5 !px-2 !text-[11px]" data-qprice="${kind}:${rf.ref}">この金額を入れる</button></div>` : '') + QUICK_PRICES[kind].map(v =>
     `<button type="button" class="chip !py-0.5 !px-2 !text-[11px] ${pv !== '' && Number(pv) === v ? 'on' : ''}" data-qprice="${kind}:${v}">${v}万</button>`).join('')
     + `<span class="w-full"></span>` + PRICE_STEPS.map(d => `<button type="button" class="chip !py-0.5 !px-2.5 !text-[11px] tabular-nums ${d > 0 ? '' : 'opacity-80'}" data-padj="${kind}:${d}">${d > 0 ? '＋' : '−'}${Math.abs(d)}万</button>`).join('');
   // 追加フォームでは「売却済み」は選ばせない（買ったばかりの機材は売っていない）。売却は一覧の稼働ボタンで行う
@@ -3925,6 +4036,9 @@ function submitForm(kind) {
   let newLeica = !!data.leica, newEbi = kind === 'lens' && isEbiCombo(data);
   const newFish = kind === 'lens' && data.type === 'fisheye' && !(prev && prev.type === 'fisheye');
   const newCosina = kind === 'lens' && data.maker === 'cosina' && !(prev && prev.maker === 'cosina');
+  const newGR = kind === 'body' && data.rank !== 'sold' && isGRBody(data) && !(prev && isGRBody(prev));
+  const newR3 = kind === 'body' && data.rank !== 'sold' && isR3Body(data) && !(prev && isR3Body(prev));
+  const newLegend = kind === 'body' && data.rank !== 'sold' && isLegendSlr(data) && !(prev && isLegendSlr(prev));
   const newDz = kind === 'body' ? designerOf(data) : null, prevDz = prev && kind === 'body' ? designerOf(prev) : null;
   const kBefore = kind === 'lens' ? state.lenses.filter(l => l.rank !== 'sold' && l.id !== f.editingId && isKLens(l)).length : 0;
   const makerBefore = kind === 'body' ? MAKER_EVENTS.map(e => state.bodies.filter(b => b.rank !== 'sold' && b.id !== f.editingId && e.test(b)).length) : [];
@@ -3959,6 +4073,9 @@ function submitForm(kind) {
   else if (newEbi && (feat('chaos') || isEbiKing(data)) && !EBI.active && !N88.active && !MELT.active) setTimeout(() => startEbi(isEbiKing(data)), 450);
   else if (newFish && feat('fx')) setTimeout(() => fisheyeFx(name), 250);
   else if (newCosina && feat('fx')) setTimeout(cosinaFx, 300);
+  else if (newGR && feat('fx')) setTimeout(() => grFx(data), 300);
+  else if (newR3 && feat('fx')) setTimeout(() => musouFx(data), 300);
+  else if (newLegend && feat('fx')) setTimeout(() => omoiKoshiFx(data), 300);
   else if (newDz && newDz !== prevDz && feat('fx')) {   // ほかの演出（表彰状など）が終わってから、急にオシャレになる
     const go = () => (sfxBusy() || document.querySelector('.award, .dz-ov')) ? setTimeout(go, 700) : (designerFx(newDz, data.model || data.name), newK01 && setTimeout(k01Fx, 6000));
     setTimeout(go, 600);
@@ -5179,6 +5296,56 @@ function adapterTowerFx(m) {
   setTimeout(() => o.remove(), 8700);
   logEvent(`アダプター経由のマウント${ch.length}種 → 特殊イベント「アダプター・タワー」発動`, '🔩');
 }
+function omoiKoshiFx(b) {
+  const nm = b ? (b.model || b.name || 'D850') : 'D850', pro = legendOf(b) || LEGEND_SLR[0][1];
+  const hasZ = (state.bodies || []).some(x => x.rank !== 'sold' && isNikonZBody(x));
+  const o = document.createElement('div'); o.className = 'ok-ov';
+  o.innerHTML = `<div class="ok-cam">${esc(nm)}<small>NIKON　F MOUNT　まだまだ現役</small></div>
+    <div class="ok-scale"><div class="ok-post"></div><div class="ok-base"></div>
+      <div class="ok-beam"></div><div class="ok-pan l"><b></b><div><strong>名機だから</strong>${esc(pro)}</div></div>
+        <div class="ok-pan r"><b></b><div><strong>${esc(T('Zが決め手に欠けるから', '乗り換える理由がないから'))}</strong>${esc(hasZ ? T('Zも買った。でも持ち出すのは、こっち', 'Zもあるけど、こっちも手放せない') : T('新しいZを見ても、重い腰が上がらない', '新しいZを見ても、まだこれで十分'))}</div></div></div>
+    <div class="ok-q">褒めていいのか、何なのか。</div>
+    <div class="ok-sub">${esc(T(`${nm}がいまも現役なのは、${nm}が偉いからか、それとも今のZに決め手がないからか。たぶん両方です。重い腰は、今日も上がりません。Fマウントのレンズたちも、それを全力で応援しています。`, `発売から年月が経っても、第一線で使われ続ける名機です。光学ファインダーの見え方とFマウントのレンズ資産は、いまでも大きな魅力です。`))}</div>
+    <div class="ok-stamp">判定保留</div>`;
+  document.body.appendChild(o);
+  sePlay.shutter();
+  [1500, 2500, 3400, 4300, 5100].forEach(t => setTimeout(() => sePlay.pashi(), t));
+  setTimeout(() => sePlay.buzzer(), 8600);
+  setTimeout(() => o.remove(), 10700);
+  logEvent(`ニコンの名機「${nm}」→ 褒めていいのか判定保留`, '⚖️');
+}
+function musouFx(b) {
+  const nm = b ? (b.model || b.name || 'EOS R3') : 'EOS R3';
+  const o = document.createElement('div'); o.className = 'ms-ov';
+  const ink = Array.from({length: 14}, () => { const r = 6 + Math.random() * 46;
+    return `<span class="ms-ink" style="width:${r}px;height:${r}px;left:${10 + Math.random() * 80}%;top:${18 + Math.random() * 60}%;animation-delay:${560 + Math.random() * 160}ms"></span>`; }).join('');
+  o.innerHTML = `${ink}<div class="ms-w">無双<i>。</i></div><div class="ms-cam">CANON ${esc(nm.replace(/^(キヤノン|Canon)\s*/i, ''))}</div>
+    <div class="ms-q">${esc(T('……何が？', 'EOS R3 発売時の公式キャッチコピーです。'))}</div>
+    <div class="ms-sub">${esc(T('キヤノン公式のキャッチコピーです。何が無双なのかは、どこにも書いてありません。連写かもしれないし、AFかもしれないし、お値段かもしれない。広告担当の方の気合いだけは、ものすごく伝わってきます。', '速い連写と、視線で選べるAF。スポーツや野鳥の撮影現場で頼れる一台です。'))}</div>`;
+  document.body.appendChild(o);
+  setTimeout(() => { sePlay.buzzer(); const r = $('appRoot'); if (r) { r.classList.remove('shake'); void r.offsetWidth; r.classList.add('shake'); } }, 520);
+  setTimeout(() => o.remove(), 8500);
+  logEvent(`「${nm}」を登録 → 無双。`, '⚔️');
+}
+function grFx(b) {
+  const nm = b ? (b.model || b.name || 'GR') : 'RICOH GR';
+  const n = (state.bodies || []).filter(x => x.rank !== 'sold' && isGRBody(x)).length;
+  const mm = /IIIx|III\s?x/i.test(nm) ? 40 : /GR21/.test(nm) ? 21 : 28;   // GR IIIx は40mm、フィルムのGR21は21mm、それ以外は28mm
+  const l3 = mm === 40 ? 'ひと足ぶん寄った画角。街の顔が、すこし近くなる。' : mm === 21 ? '街ごと、ぜんぶ入れてしまえ。' : 'それだけで、街はぜんぶスナップになる。';
+  const o = document.createElement('div'); o.className = 'gr-ov';
+  o.innerHTML = `<div class="gr-flash"></div><div class="gr-frame"><i></i><i></i><i></i><i></i><span>${mm}mm　SNAP</span></div>
+    <div class="gr-l gr-l1">ポケットから、取り出す。</div>
+    <div class="gr-l gr-l2">${mm}mm</div>
+    <div class="gr-l gr-l3">${l3}</div>
+    <div class="gr-badge"><b>GRist</b><small>${n >= 3 ? 'GR歴代の語り部' : n >= 2 ? 'GR二丁拳銃' : '認定'}</small></div>
+    <div class="gr-sub">${esc(nm)}<br>${esc(T('世の中のカメラは2種類しかない。GRと、それ以外だ。（GRistの皆さま、いつもお世話になっております）', 'いつもカバンやポケットにいて、出会った瞬間を逃さない。GRは「持ち歩ける」ことがいちばんの性能です。'))}</div>`;
+  document.body.appendChild(o);
+  sePlay.shutter();
+  setTimeout(() => sePlay.fanfare(), 4500);
+  setTimeout(() => o.remove(), 9300);
+  setTimeout(() => { const a = ['👏 GRistの皆さまに、拍手を。', '👏 良い選択です。本当に。', '👏 この診断は、GRにだけはツッコミません。']; toast(a[Math.floor(Math.random() * a.length)]); }, 9400);
+  logEvent(`RICOH GR「${nm}」→ GRist認定`, '📷');
+}
 /* 名前イベント：入力欄に「キャノン」「富士フィルム」と書いたら訂正が入る（1回の表示につき各1回） */
 const NAME_FIXES = [
   {id: 'canon', re: /キャノン/, wrong: 'キャノン', right: ['キ', 'ヤ', 'ノン'],
@@ -5356,6 +5523,9 @@ const CATCHUP_FX = [
   {id: 'cossack',     test: m => m.cur.filter(l => l.russian).length >= 2, run: m => cossackFx(m.cur.filter(l => l.russian).length)},
   {id: 'fish',        test: m => m.cur.some(l => l.type === 'fisheye'), run: m => fisheyeFx(firstOf(m.cur, l => l.type === 'fisheye').name)},
   {id: 'cosina',      test: m => m.cur.some(l => l.maker === 'cosina'), run: () => cosinaFx()},
+  {id: 'gr',          test: m => m.bodies.some(isGRBody), run: m => grFx(firstOf(m.bodies, isGRBody))},
+  {id: 'musou',       test: m => m.bodies.some(isR3Body), run: m => musouFx(firstOf(m.bodies, isR3Body))},
+  {id: 'omoikoshi',   test: m => m.bodies.some(isLegendSlr), run: m => omoiKoshiFx(firstOf(m.bodies, isLegendSlr))},
   {id: 'koikoi',      test: m => m.yaku.some(y => y.id === 'goko_prime'), run: m => koikoiFx(m)},
   {id: 'bread',       test: m => m.yaku.some(y => y.id === 'pan_no_kazu'), run: () => { for (let i = 0; i < 12; i++) setTimeout(spawnBread, i * 110); }},
   {id: 'award',       test: m => isAllAce(m), run: () => awardFx()},
@@ -5376,7 +5546,7 @@ const FX_UNLOCK = Object.assign(Object.fromEntries(CATCHUP_FX.map(e => [e.id, e.
   levelup: () => levelOf(META.maxDepth) > 0,
   gedatsu: () => gedatsuN(META.maxDepth) >= 1,
 });
-const FX_OVERLAYS = '.award, .dz-ov, .ash-ov, .fm-ov, .hk-ov, .rn-ov, .fj-ov, .cp-ov, .nf-ov, .at-ov, .tc-ov, .gt-ov, .invoice.in';
+const FX_OVERLAYS = '.ok-ov, .ms-ov, .gr-ov, .award, .dz-ov, .ash-ov, .fm-ov, .hk-ov, .rn-ov, .fj-ov, .cp-ov, .nf-ov, .at-ov, .tc-ov, .gt-ov, .invoice.in';
 let catchUpTimer = null, catchUpLast = 0, catchUpCount = 0;
 const CATCHUP_GAP = 9000, CATCHUP_MAX = 3;   // 取りこぼしの演出は1つずつ・9秒以上あけて・1回の表示で3つまで（残りは再生パネルの「未見」か次回）
 function catchUpFx(m) {
@@ -6028,6 +6198,9 @@ bodyMultiplyFx = fxRec('multiply', bodyMultiplyFx);
 awardFx = fxRec('award', awardFx);
 cossackFx = fxRec('cossack', cossackFx);
 cosinaFx = fxRec('cosina', cosinaFx);
+grFx = fxRec('gr', grFx);
+musouFx = fxRec('musou', musouFx);
+omoiKoshiFx = fxRec('omoikoshi', omoiKoshiFx);
 k01Fx = fxRec('k01', k01Fx);
 alphaShockFx = fxRec('alpha', alphaShockFx);
 fMountFx = fxRec('fmount', fMountFx);
@@ -6067,6 +6240,9 @@ const FX_REPLAY = [
   {id: 'award', em: '🏆', l: '表彰式', run: () => awardFx()},
   {id: 'cossack', em: '🪆', l: 'コサックダンス', run: () => cossackFx(Math.max(2, state.lenses.filter(l => l.russian && l.rank !== 'sold').length))},
   {id: 'cosina', em: '🏭', l: 'コシナ', run: () => cosinaFx()},
+  {id: 'gr', em: '📷', l: 'GRist認定', run: () => grFx(firstOf(compute().bodies, isGRBody))},
+  {id: 'musou', em: '⚔️', l: '無双。（EOS R3）', run: () => musouFx(firstOf(compute().bodies, isR3Body))},
+  {id: 'omoikoshi', em: '⚖️', l: '重い腰の名機（D850など）', run: () => omoiKoshiFx(firstOf(compute().bodies, isLegendSlr))},
   {id: 'k01', em: '📦', l: 'PENTAX K-01', run: () => k01Fx()},
   {id: 'alpha', em: 'α', l: 'αショック（ソニー）', run: () => alphaShockFx(state.bodies.find(b => b.rank !== 'sold' && isAlphaBody(b)) || null)},
   {id: 'kmount', em: '🟢', l: '不滅のKマウント（ペンタックス）', run: () => kMountFx(state.lenses.find(l => l.rank !== 'sold' && isKLens(l)) || null)},
@@ -6410,7 +6586,7 @@ function renderCollection() {
   </div>
   <div class="cv-paper">
     <h1>機材台帳 — 手持ちリスト</h1>
-    <div class="cv-sub">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 現在${firstYm ? `　／　記録の始まり：${ymJa(firstYm)}` : ''}　／　カメラ機材SN比診断 v1.2.0</div>
+    <div class="cv-sub">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 現在${firstYm ? `　／　記録の始まり：${ymJa(firstYm)}` : ''}　／　カメラ機材SN比診断 v1.2.1</div>
     <div class="cv-stats">
       <div class="cv-stat"><span>現役ボディ</span><b>${sum(curB, it => qtyOf(it))}台</b><span>${f1(sum(curB, it => it.price))}万円</span></div>
       <div class="cv-stat"><span>現役レンズ</span><b>${curL.length}本</b><span>${f1(sum(curL, it => it.price))}万円</span></div>
