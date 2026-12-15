@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>カメラ機材SN比診断 v1.2.1 — 実質L/B比＆機材役カルテ</title>
+<title>カメラ機材SN比診断 v1.2.2 — 実質L/B比＆機材役カルテ</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -77,6 +77,21 @@
 .tc-ov .tc-f { margin-top: 12px; font: 800 clamp(18px, 4vw, 26px) ui-monospace, Consolas, monospace; color: #e9eef5; }
 .tc-ov .tc-f b { color: #ff6a70; }
 .tc-ov .tc-sub { max-width: min(92vw, 600px); margin-top: 14px; color: #e6edf5; font-size: 14px; line-height: 1.8; opacity: 0; animation: dzTxt 5.4s ease 1.8s forwards; }
+/* ===== 更新履歴 ===== */
+.clog-ov { position: fixed; inset: 0; z-index: 9500; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0,0,0,.72); }
+.clog-ov.hidden { display: none; }
+.clog-panel { width: min(640px, 100%); max-height: 86vh; overflow-y: auto; background: #121215; border: 1px solid #3a3226; border-radius: 16px; padding: 20px 20px 24px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+.clog-ver { margin-top: 18px; padding-top: 14px; border-top: 1px dashed #2c2c33; }
+.clog-ver:first-of-type { margin-top: 8px; border-top: 0; padding-top: 0; }
+.clog-ver h3 { display: flex; align-items: baseline; gap: 10px; font-weight: 900; font-size: 17px; color: #f1d68e; }
+.clog-ver h3 small { font-size: 12px; font-weight: 600; color: #8b8b95; }
+.clog-ver ul { margin-top: 6px; list-style: none; padding: 0; }
+.clog-ver li { display: flex; gap: 8px; align-items: flex-start; padding: 4px 0; font-size: 13.5px; line-height: 1.7; color: #e6e1d4; }
+.clog-tag { flex: none; margin-top: 3px; padding: 0 6px; border-radius: 4px; font-size: 10.5px; font-weight: 800; line-height: 1.7; }
+.clog-tag.new { background: #3a2f12; color: #f1d68e; } .clog-tag.chg { background: #13283a; color: #9fd2ff; }
+.clog-tag.fix { background: #13301f; color: #8be0aa; } .clog-tag.secret { background: #2a1430; color: #e3a8f0; }
+.clog-mask { display: inline-block; padding: 0 3px; border-radius: 3px; background: #2b2b33; color: transparent; text-shadow: none; user-select: none; letter-spacing: -.1em; }
+.clog-mask::before { content: attr(data-m); color: #6d6d78; letter-spacing: .02em; }
 /* ===== 重い腰の名機（D850など、まだ現役のニコン一眼レフ） ===== */
 .ok-ov { position: fixed; inset: 0; z-index: 9000; pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px;
   background: radial-gradient(ellipse at 50% 40%, rgba(46,40,18,.985), rgba(0,0,0,.99) 66%); color: #f4ecd2; animation: ashBg 10.6s ease forwards; }
@@ -394,6 +409,12 @@ body.view-list { background: #ecebe6 !important; }
   .fuda.hikari{background:
       radial-gradient(circle at 75% 25%,rgba(255,220,120,.55) 0 22%,transparent 23%),
       linear-gradient(170deg,#2a0d0f 0%,#7a1016 55%,#3a0a0c 100%);}
+  /* 蛍石札：光札のさらに上。高級レンズにしか使われない蛍石（紫〜青緑に透ける結晶）の色 */
+  .fuda.hotaru{background:
+      radial-gradient(circle at 78% 22%,rgba(200,255,240,.45) 0 16%,transparent 17%),
+      radial-gradient(circle at 15% 90%,rgba(120,255,200,.22),transparent 50%),
+      linear-gradient(160deg,#1c0f38 0%,#4b2a8a 38%,#1f6b78 72%,#0e2a33 100%);}
+  .fuda.hotaru .kind{color:#d9fff2;text-shadow:0 0 8px rgba(160,255,220,.8);}
   .fuda.tan{background:
       repeating-linear-gradient(135deg,rgba(255,255,255,.04) 0 6px,transparent 6px 12px),
       linear-gradient(170deg,#4a0a0e,#9e141c 60%,#4a0a0e);}
@@ -427,6 +448,12 @@ body.view-list { background: #ecebe6 !important; }
   @keyframes platGlow{50%{box-shadow:0 0 0 3px #0b0b0d inset,0 0 0 5px rgba(255,255,255,1) inset,0 0 34px rgba(220,236,255,.95),0 8px 20px rgba(0,0,0,.5);}}
   @keyframes platSweep{0%{transform:translateX(-60%)}55%,100%{transform:translateX(60%)}}
   @media (prefers-reduced-motion: reduce){.fuda.frame-platinum,.fuda.frame-platinum::after{animation:none}}
+  .fuda.hotaru.frame-platinum{border-color:#d8fff0;background-image:
+      linear-gradient(160deg,rgba(255,255,255,.12),rgba(180,255,230,.05) 45%,rgba(255,255,255,.10)),
+      radial-gradient(circle at 78% 22%,rgba(200,255,240,.45) 0 16%,transparent 17%),
+      radial-gradient(circle at 15% 90%,rgba(120,255,200,.22),transparent 50%),
+      linear-gradient(160deg,#1c0f38 0%,#4b2a8a 38%,#1f6b78 72%,#0e2a33 100%);}
+  .fuda.hotaru.frame-platinum .ribbon{background:linear-gradient(180deg,#f3e9ff,#b9a0ee 50%,#6fd3c0);color:#1a1030;}
   .fuda.frame-red .ribbon{background:linear-gradient(180deg,#ff6a70,#c4141c);color:#fff;}
   .fuda.featured{min-height:170px;}
   .fuda.featured .fname{font-size:1.45rem;}
@@ -859,7 +886,7 @@ body.view-list { background: #ecebe6 !important; }
 <header class="max-w-7xl mx-auto px-4 pt-6 pb-4">
   <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
     <div>
-      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <span class="text-[color:var(--red2)]">v1.2.1</span></div>
+      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <button type="button" data-clog class="text-[color:var(--red2)] underline decoration-dotted underline-offset-2" title="更新履歴を見る">v1.2.2</button></div>
       <h1 class="serif text-2xl md:text-4xl font-black leading-tight">
         カメラ機材<span class="text-[color:var(--red2)]">SN比</span>診断
       </h1>
@@ -1219,8 +1246,19 @@ body.view-list { background: #ecebe6 !important; }
   <div class="redline max-w-xs mx-auto mb-4 opacity-60"></div>
   <div>※入力データはお使いのブラウザ内（localStorage）にのみ保存され、外部サーバーには送信されません。</div>
   <div>※アクセス数の集計に <a href="https://www.goatcounter.com/" target="_blank" rel="noopener" class="underline">GoatCounter</a> を使用しています（Cookieなし・個人を特定する情報は収集しません）。</div>
-  <div>カメラ機材SN比診断 v1.2.1 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
+  <div>カメラ機材SN比診断 v1.2.2 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
+  <div><button type="button" data-clog class="underline text-[color:var(--brass2)]">📜 更新履歴</button></div>
 </footer>
+<div id="clogModal" class="clog-ov hidden" role="dialog" aria-modal="true" aria-labelledby="clogTitle">
+  <div class="clog-panel">
+    <div class="flex items-center justify-between gap-3">
+      <h2 id="clogTitle" class="serif text-xl font-black">📜 更新履歴</h2>
+      <button type="button" data-clog-close class="chip !py-1 !px-3" aria-label="閉じる">✕ 閉じる</button>
+    </div>
+    <p class="text-[11px] text-[color:var(--mute)] mt-1">イベントや役の中身は、出会ったときの楽しみのために <span class="clog-mask" data-m="■■■"></span> で伏せています。不具合の修正はそのまま書いています。</p>
+    <div id="clogBody"></div>
+  </div>
+</div>
 </div><!-- /#appRoot -->
 
 <!-- ===== MFT信者判定：溶解システム ===== -->
@@ -1596,7 +1634,8 @@ const BRANDS = [
   {v:'nikon',  g:'main', r:'jp', l:'ニコン'},
   {v:'sony',   g:'main', r:'jp', l:'ソニー'},
   {v:'fuji',   g:'main', r:'jp', l:'富士フイルム', s:'富士フイルム'},
-  {v:'om',     g:'main', r:'jp', l:'OM／オリンパス', s:'OM／オリンパス'},
+  {v:'om',     g:'main', r:'jp', l:'OM SYSTEM', s:'OM SYSTEM'},
+  {v:'olympus', g:'main', r:'jp', l:'オリンパス', s:'オリンパス'},
   {v:'pana',   g:'main', r:'jp', l:'パナソニック', s:'パナソニック'},
   {v:'pentax', g:'main', r:'jp', l:'ペンタックス／リコー', s:'ペンタックス／リコー'},
   {v:'leica',  g:'main', r:'de', l:'🔴 Leica（ライカ）', s:'Leica'},
@@ -1673,7 +1712,8 @@ const BRAND_NOTE = {
   nikon: '黄色い帯の誇り。ベストの胸ポケットの数が増えないよう注意。',
   sony: 'ボディは最高。純正レンズの値札も最高。',
   fuji: 'レンズより先にフィルムシミュレーションを選んだ人。',
-  om: 'まだ「オリンパス」と呼んでいる。そうだろう？',
+  om: 'OM SYSTEM。……でも、まだ「オリンパス」と呼んでいる。そうだろう？',
+  olympus: 'オリンパス。ロゴにちゃんと「OLYMPUS」と書いてある、正真正銘のオリンパス。',
   pana: '静止画も撮っていますか？',
   pentax: '一眼レフの最後の砦。ミラーレスは出ない。あなたも出ない。',
   leica: 'ライカを選んだ。赤い丸が近づいてくる。',
@@ -1719,7 +1759,7 @@ const brandOf = b => b.brand && b.brand !== 'none' ? b.brand : null;
 
 /* レンズマウント：各社が手がけたマウントを古今東西すべて。m＝そのマウントを作った／使ったメーカー（BRANDSのv）、g＝並べるグループ */
 const MOUNT_GROUPS = [
-  ['canon', 'キヤノン'], ['nikon', 'ニコン'], ['sony', 'ソニー／ミノルタ'], ['fuji', '富士フイルム'], ['om', 'OM／オリンパス・パナソニック'],
+  ['canon', 'キヤノン'], ['nikon', 'ニコン'], ['sony', 'ソニー／ミノルタ'], ['fuji', '富士フイルム'], ['om', 'オリンパス／OM SYSTEM・パナソニック'],
   ['pentax', 'ペンタックス／リコー'], ['leica', 'Leica・Lマウント連合'], ['hassel', 'Hasselblad'], ['jpold', '日本の名門（コニカ・ヤシカ・マミヤ・ブロニカ等）'],
   ['de', 'ドイツ・ヨーロッパ'], ['east', 'ソ連・東側'], ['other', 'その他のメーカー'], ['univ', '汎用・サードパーティ・シネマ'],
 ];
@@ -1750,10 +1790,10 @@ const LENS_MOUNTS = [
   {v:'fuji_g',   g:'fuji', m:['fuji'], l:'富士フイルムG（GFX）', s:'Gマウント'},
   {v:'fuji_gx',  g:'fuji', m:['fuji'], l:'フジカGX680（中判）', s:'GX680', dead:1},
   // OM／パナ
-  {v:'om',       g:'om', m:['om'], l:'OMマウント（フィルム）', s:'OM', dead:1},
-  {v:'penf',     g:'om', m:['om'], l:'ペンF（ハーフ判一眼）', s:'ペンF', dead:1},
-  {v:'ft',       g:'om', m:['om', 'pana', 'sigma', 'leica'], l:'フォーサーズ', s:'フォーサーズ', dead:1},
-  {v:'mft',      g:'om', m:['om', 'pana'], l:'マイクロフォーサーズ', s:'MFT'},
+  {v:'om',       g:'om', m:['om', 'olympus'], l:'OMマウント（フィルム）', s:'OM', dead:1},
+  {v:'penf',     g:'om', m:['om', 'olympus'], l:'ペンF（ハーフ判一眼）', s:'ペンF', dead:1},
+  {v:'ft',       g:'om', m:['om', 'olympus', 'pana', 'sigma', 'leica'], l:'フォーサーズ', s:'フォーサーズ', dead:1},
+  {v:'mft',      g:'om', m:['om', 'olympus', 'pana'], l:'マイクロフォーサーズ', s:'MFT'},
   // ペンタックス
   {v:'pk',       g:'pentax', m:['pentax', 'chinon'], l:'ペンタックスK', s:'Kマウント'},
   {v:'pq',       g:'pentax', m:['pentax'], l:'ペンタックスQ', s:'Qマウント', dead:1},
@@ -1992,6 +2032,9 @@ function migrateBodyV1(b) {
   }
   return out;
 }
+/* オリンパス時代の機種名（E-M・PEN E-・PEN-F・フォーサーズのE-・フィルムのOM-xN/Ti/OM-10・ペンF・STYLUSなど）。OM-1/3/5のデジタルとOM SYSTEM PEN、TG-7はOM SYSTEM */
+const isOlympusEra = t => !/OM SYSTEM|TG-7|OM-1\s*Mark|OM-1（デジタル）|OM-5|^\s*OM-3\s*$|OM-3(?!Ti)\b/.test(t) &&
+  /E-M\d|E-P\d|E-PL\d|E-PM\d|PEN|ペン|^\s*E-\d|OM-1（フィルム）|OM-\d(N|Ti|\s?MD)|OM-10|OM-2|OM-4|STYLUS|XA|μ|オリンパス|OLYMPUS/i.test(t);
 function normalizeItem(kind, raw) {
   const L = LEDGER[kind], it = {id: typeof raw.id === 'string' ? raw.id : uid()};
   it.price = clampNum(raw.price, 0, 9999, 0);
@@ -1999,6 +2042,7 @@ function normalizeItem(kind, raw) {
   L.fields.filter(f => !f.virtual).forEach(f => { it[f.k] = has(f.opts, raw[f.k]) ? raw[f.k] : L.defaults[f.k]; });
   it.rank = has(RANKS, raw.rank) ? raw.rank : 'reg';
   if (raw.leica) it.leica = true;
+  if (kind === 'body' && it.brand === 'om' && isOlympusEra(`${raw.model || ''} ${raw.name || ''}`)) it.brand = 'olympus';   // OM／オリンパスを2つに分けた（旧データの移行）
   if (kind === 'body' && it.grade === 'film') it.sensor = FILM_SENSOR[it.film] || 'ff';
   if (raw.autoName) it.autoName = true;
   if (raw.ultra && it.grade === 'pro') it.ultra = true;
@@ -2232,7 +2276,8 @@ function compute() {
   m.type = judgeType(m);
   m.yaku = YAKU.filter(y => { try { return y.test(m); } catch (e) { return false; } })
                .map(y => y.dyn ? Object.assign({}, y, y.dyn(m)) : y)   // 構成によって文言が変わる役
-               .sort((a, b) => (b.pri || 0) - (a.pri || 0));
+               .map(toHotaru)                                         // プラチナ枠と、特に珍しい役は蛍石札に
+               .sort((a, b) => (b.kind === 'hotaru') - (a.kind === 'hotaru') || (b.pri || 0) - (a.pri || 0));
   // ライカが1つでも存在すると、役はすべて没収（赤い丸だけが残る）
   m.leicaItems = [...m.bodies, ...m.cur].filter(x => x.leica);
   if (m.leicaItems.length && feat('fx') && !state.leicaGone) { m.confiscated = m.yaku; m.yaku = []; }   // 割れたら消える。新しいライカを登録すると、また出る
@@ -2773,7 +2818,9 @@ const YAKU = [
    desc:'富士フイルムのボディを保有', test: m => bodyHas(m, b => b.brand === 'fuji'),
    h:'買ったのはカメラではなくクラシッククローム。レンズの話をしているときも、頭の中はレシピの話です。RAWで撮ったことは、たぶんない。', g:'撮って出しの色を楽しめる、写真を一番楽しんでいる人の選び方です。'},
   {id:'mk_olympus', name:'まだオリンパスと呼ぶ人', yomi:'しゃめいへんこうをみとめない', em:'O', kind:'kasu', kl:'カス札', pri:22,
-   desc:'OM／オリンパスのボディを保有', test: m => bodyHas(m, b => b.brand === 'om'),
+   desc:'OM SYSTEM／オリンパスのボディを保有', test: m => bodyHas(m, isOmBody),
+   dyn: m => bodyHas(m, b => b.brand === 'om') ? {} : {name: '正真正銘のオリンパス使い', yomi: 'ほんもののおりんぱす', kind: 'hikari', kl: '光札', frame: 'gold', ribbon: '本物', pri: 59, desc: 'オリンパス時代のボディだけを保有（OM SYSTEMはなし）',
+     h: 'ロゴにOLYMPUSと書いてあるので、オリンパスと呼んでも誰にも訂正されません。むしろ堂々と呼んでください。', g: 'オリンパス時代の名機を大切に使い続けている、筋の通った選び方です。'},
    h:'社名が変わっても、あなたの中ではずっとオリンパス。「OMデジタルソリューションズ」と一息で言えたら、この札は外れます。', g:'小さく軽く、どこへでも持ち出せる。機動力に優れた最高の相棒です。'},
   {id:'mk_pentax', name:'最後の一眼レフ戦士', yomi:'みらーれすはださない', em:'戦', kind:'hikari', kl:'光札', frame:'gold', ribbon:'籠城', pri:60,
    desc:'ペンタックス／リコーのボディを保有', test: m => bodyHas(m, b => b.brand === 'pentax'),
@@ -3251,8 +3298,8 @@ function buildKarte(m) {
   // 役コメント（花札解放後）
   if (feat('fuda')) m.yaku.filter(y => !y.featured).forEach(y => {
     const cls = y.frame === 'red' ? 'alert' : y.frame === 'platinum' ? 'honor plat' : y.frame === 'gold' ? 'honor' : '';
-    const ic = y.frame === 'platinum' ? '💎' : y.frame === 'gold' ? '🏅' : y.frame === 'red' ? '🔥' : '🎴';
-    out.push(`<p class="${cls}">${ic} <b class="serif ${y.frame === 'platinum' ? 'text-[#e6eef9]' : y.frame === 'gold' ? 'text-[color:var(--brass2)]' : 'text-[color:var(--red2)]'}">${esc(y.name)}</b>：${esc(T(y.h, y.g))}${y.hx && y.hx(m) ? ' ' + esc(y.hx(m)) : ''}</p>`);
+    const ic = y.frame === 'platinum' ? '🔮' : y.frame === 'gold' ? '🏅' : y.frame === 'red' ? '🔥' : '🎴';
+    out.push(`<p class="${cls}">${ic} <b class="serif ${y.frame === 'platinum' ? 'text-[#c8ffe9]' : y.frame === 'gold' ? 'text-[color:var(--brass2)]' : 'text-[color:var(--red2)]'}">${esc(y.name)}</b>：${esc(T(y.h, y.g))}${y.hx && y.hx(m) ? ' ' + esc(y.hx(m)) : ''}</p>`);
   });
   return out.join('');
 }
@@ -3319,7 +3366,7 @@ function buildShareText(m) {
   const [g] = gradeOf(m.total);
   const yk = !feat('fuda') ? null   // 花札解放前は役名（煽りを含む）を出さない
     : m.confiscated ? `🔴 全役没収（ライカにより本来${m.confiscated.length}役）` : m.yaku.length ? m.yaku.map(y => y.name).join('／') : 'なし（ノーゲーム）';
-  return `【カメラ機材SN比診断 v1.2.1】
+  return `【カメラ機材SN比診断 v1.2.2】
 タイプ：${m.type.name}
 総合スコア：${Math.round(m.total)}点（${g}ランク）
 実質L/B比：${f2(m.eff)}（名目 ${f2(m.ratio)}）
@@ -3332,7 +3379,7 @@ ${yk === null ? `構成の特徴：${m.yaku.length}件` : `成立した役：${y
 /* ================= 描画 ================= */
 /* メーカーのアイコン：各社のロゴではなく、頭文字＋イメージカラーの簡易バッジ（商標のロゴは使わない） */
 const BADGE = {
-  canon:['C','#c8161d'], nikon:['N','#f5c400','#111'], sony:['S','#1b1b1b'], fuji:['F','#14874a'], om:['OM','#123f8c'], pana:['P','#0a4fb4'],
+  canon:['C','#c8161d'], nikon:['N','#f5c400','#111'], sony:['S','#1b1b1b'], fuji:['F','#14874a'], om:['OM','#123f8c'], olympus:['Ol','#0b3a8c'], pana:['P','#0a4fb4'],
   pentax:['Px','#2b2b2b'], leica:['L','#d40f1a','#fff',1], sigma:['Σ','#3a3a3a'], hassel:['H','#6b6b6b'], minolta:['Mi','#1c5fae'], konica:['Ko','#0e78b8'],
   bronica:['Br','#5a4a3a'], topcon:['Tc','#3d6b3d'], kowa:['Kw','#7a3d3d'], bessa:['Co','#8a6a1f'], epson:['Ep','#1f3f8f'], horseman:['Hm','#5c4a33'],
   toyo:['Ty','#4f5d3a'], tachihara:['Ta','#8b5a2b'], contax:['Cx','#7a1f2b'], zeissikon:['ZI','#244a7a'], voigt:['V','#6b5a2a'], exakta:['Ex','#4a4a6b'],
@@ -3344,7 +3391,7 @@ const BADGE = {
   olympus:['O','#123f8c'], samsung:['Sm','#1428a0'], rollei:['Ro','#3a3a3a'], kodak:['K','#e8a700','#111'], dji:['D','#2a2a2a'], soviet:['☭','#9a1f1f'],
   'east germany':['DDR','#4a4a4a'], miranda:['Mr','#5a5a7a'], petri:['Pe','#6b5a4a'], cine:['🎬','#333'], 'large format':['4×5','#5a4a3a'], generic:['?','#555'],
 };
-const BADGE_ALIAS = {fujifilm:'fuji', 'om system':'om', panasonic:'pana', hasselblad:'hassel', 'voigtländer':'voigt', voigtlander:'voigt', cosina:'bessa', 'konica minolta':'minolta'};
+const BADGE_ALIAS = {fujifilm:'fuji', 'om system':'om', 'om digital':'om', panasonic:'pana', hasselblad:'hassel', 'voigtländer':'voigt', voigtlander:'voigt', cosina:'bessa', 'konica minolta':'minolta'};
 function brandBadge(key) {
   if (!key || key === 'none') return '';
   const ja = Object.keys(MAKER_JA).find(e => MAKER_JA[e] === key), k = String(ja || key).toLowerCase(), b = BADGE[k] || BADGE[BADGE_ALIAS[k]];
@@ -3417,7 +3464,7 @@ function loadDbScript(src, gvar) {
   });
 }
 function loadLensDb() {
-  if (!lensDbLoading) lensDbLoading = loadDbScript('lenses.js?v=v1.2.1', '__LENSDB').then(d => {
+  if (!lensDbLoading) lensDbLoading = loadDbScript('lenses.js?v=v1.2.2', '__LENSDB').then(d => {
     LENSDB = d.rows.map(r => { const o = {}; LENSDB_COLS.forEach((k, i) => o[k] = r[i]); const raw = `${o.name} ${o.brand}`.toLowerCase(); o.key = normQ(`${o.name} ${o.brand} ${makerJa(o.brand)} ${short(LENS_MOUNTS, o.mount)} ${LENS_KANA.filter(([en]) => raw.includes(en)).map(([, ja]) => ja).join(' ')}`); return o; });
   }).catch(() => { lensDbFail = true; LENSDB = []; }).finally(() => { renderLensDb(); renderLensCand(); document.querySelectorAll('.dbn-lens').forEach(e => e.textContent = dbCount(LENSDB, 1750)); });
   return lensDbLoading;
@@ -3475,9 +3522,9 @@ function applyLensDb(o) {
 let BODYDB = null, bodyDbLoading = null, bodyDbFail = false, bodyQ = '';
 const BODYDB_COLS = ['name', 'brand', 'mount', 'grade', 'system', 'sensor', 'film', 'pixel', 'cdkind', 'ref', 'refy', 'refk'];
 const BODY_KANA = [['instax', 'チェキ インスタックス'], ['iphone', 'アイフォン'], ['pixel', 'ピクセル'], ['galaxy', 'ギャラクシー'], ['gopro', 'ゴープロ'], ['coolpix', 'クールピクス'], ['powershot', 'パワーショット'], ['lumix', 'ルミックス'], ['eos', 'イオス'], ['gfx', 'ジーエフエックス'], ['osmo', 'オズモ'], ['mavic', 'マビック ドローン'], ['xiaomi', 'シャオミ']];
-const BRAND_KANA = {canon: 'canon キヤノン キャノン', nikon: 'nikon ニコン', sony: 'sony ソニー', fuji: 'fujifilm 富士 フジ', om: 'olympus om オリンパス', pana: 'panasonic lumix パナソニック ルミックス', pentax: 'pentax ricoh ペンタックス リコー', leica: 'leica ライカ', sigma: 'sigma シグマ', hassel: 'hasselblad ハッセル'};
+const BRAND_KANA = {canon: 'canon キヤノン キャノン', nikon: 'nikon ニコン', sony: 'sony ソニー', fuji: 'fujifilm 富士 フジ', om: 'om system omシステム オーエム オリンパス', olympus: 'olympus オリンパス', pana: 'panasonic lumix パナソニック ルミックス', pentax: 'pentax ricoh ペンタックス リコー', leica: 'leica ライカ', sigma: 'sigma シグマ', hassel: 'hasselblad ハッセル'};
 function loadBodyDb() {
-  if (!bodyDbLoading) bodyDbLoading = loadDbScript('bodies.js?v=v1.2.1', '__BODYDB').then(d => {
+  if (!bodyDbLoading) bodyDbLoading = loadDbScript('bodies.js?v=v1.2.2', '__BODYDB').then(d => {
     BODYDB = d.rows.map(r => { const o = {}; BODYDB_COLS.forEach((k, i) => o[k] = r[i]); const raw = o.name.toLowerCase(); o.key = normQ(`${o.name} ${short(BRANDS, o.brand)} ${BRAND_KANA[o.brand] || ''} ${mountOf(o) ? short(LENS_MOUNTS, o.mount) : ''} ${BODY_KANA.filter(([en]) => raw.includes(en)).map(([, ja]) => ja).join(' ')}`); return o; });
   }).catch(() => { bodyDbFail = true; BODYDB = []; }).finally(() => { renderBodyDb(); renderBodyCand(); document.querySelectorAll('.dbn-body').forEach(e => e.textContent = dbCount(BODYDB, 850)); });
   return bodyDbLoading;
@@ -3497,7 +3544,8 @@ function renderBodyDb() {
     return;
   }
   const toks = bodyQ.normalize('NFKC').toLowerCase().split(/\s+/).map(normQ).filter(Boolean);
-  const hits = BODYDB.filter(o => toks.every(t => o.key.includes(t))).sort((a, b) => a.name.length - b.name.length).slice(0, 30);
+  const whole = o => { const ws = o.name.normalize('NFKC').toLowerCase().split(/[\s\-_/・（）()]+/); return toks.every(t => ws.includes(t)) ? 0 : 1; };   // 「PEN」でPENTAXより先にPENシリーズを
+  const hits = BODYDB.filter(o => toks.every(t => o.key.includes(t))).sort((a, b) => whole(a) - whole(b) || a.name.length - b.name.length).slice(0, 30);
   box.innerHTML = hits.length ? `<div class="flex flex-col gap-1 max-h-72 overflow-y-auto">${hits.map(o => `<button type="button" class="chip tpl !text-left !justify-start" data-bodydb="${BODYDB.indexOf(o)}"><b>${esc(o.name)}</b> <span class="opacity-60 text-[10px]">${esc(bodyOptTags(o))}</span></button>`).join('')}</div>`
     : `<div class="text-[11px] text-[color:var(--mute)]">見つかりません。「その他のボディ」で入力できます。<button type="button" class="underline text-[color:var(--brass2)] ml-1" data-dbreq="body">📮 リストへの追加をリクエスト</button></div>`;
 }
@@ -3839,6 +3887,11 @@ $('famToggle').addEventListener('click', () => {
   if (famOn) toast(T('👪 点線が家計から見たあなたの機材です。重なっていない部分が、夫婦（家族）会議の議題です。', '👪 点線は家計の目線から見た図です。お互いの見え方の違いを楽しんでください。'));
 });
 
+/* 蛍石札（光札の上）：段階称号のプラチナ枠すべてと、下の5役 */
+function toHotaru(y) {
+  if (y.frame !== 'platinum' && !['goko_prime', 'tele_goko', 'film_zenseiha', 'camera_lover', 'junai'].includes(y.id)) return y;   // 関数宣言だけで完結（読み込み順に左右されない）
+  return Object.assign({}, y, {kind: 'hotaru', kl: '蛍石札', frame: 'platinum', ribbon: y.frame === 'platinum' ? String(y.ribbon || '蛍石札').replace('プラチナ', '蛍石') : '蛍石札'});
+}
 function fudaHTML(y, i, solved) {
   const cls = [y.kind, y.frame ? `frame-${y.frame}` : '', y.featured ? 'featured col-span-2 sm:col-span-3' : y.wide ? 'col-span-2' : ''].join(' ');
   return `<div class="fuda ${cls}" style="animation-delay:${i * 60}ms">
@@ -3884,7 +3937,7 @@ function renderResults(m) {
       : '<div class="col-span-full text-sm text-[color:var(--mute)] py-3">特記事項はありません。</div>';
   } else {
   const nGold = m.yaku.filter(y => y.frame === 'gold').length, nRed = m.yaku.filter(y => y.frame === 'red').length, nPlat = m.yaku.filter(y => y.frame === 'platinum').length;
-  $('yakuCount').innerHTML = `${m.yaku.length}役 成立 ${nPlat ? `<span class="ml-2 text-[#e6eef9] font-bold">💎白金${nPlat}</span>` : ''}<span class="ml-2 text-[color:var(--brass2)]">金枠${nGold}</span> <span class="text-[color:var(--red2)]">赤枠${nRed}</span>`;
+  $('yakuCount').innerHTML = `${m.yaku.length}役 成立 ${nPlat ? `<span class="ml-2 text-[#c8ffe9] font-bold">🔮蛍石${nPlat}</span>` : ''}<span class="ml-2 text-[color:var(--brass2)]">金枠${nGold}</span> <span class="text-[color:var(--red2)]">赤枠${nRed}</span>`;
   if (m.confiscated) {
     $('yakuCount').innerHTML = `<span class="text-[color:var(--red2)] font-bold">全役没収</span> <span class="text-[color:var(--mute)]">（本来${m.confiscated.length}役）</span>`;
     const capText = T(
@@ -5259,7 +5312,7 @@ const CORP_EVENTS = {
     note: () => T('2021年1月1日、オリンパスの映像事業は投資ファンド（日本産業パートナーズ）のもとで新会社へ。オリンパス本体は内視鏡の会社として元気です。巣立ったのはカメラだけ。……あなたのボディの「OLYMPUS」ロゴは、もう歴史の一部です。', '2021年、オリンパスのカメラ事業はOMデジタルソリューションズへ。ZUIKOの名前とマイクロフォーサーズは、OM SYSTEMとして続いています。')},
 };
 const isPentaxBody = b => !!b && b.brand === 'pentax';
-const isOmBody = b => !!b && b.brand === 'om';
+const isOmBody = b => !!b && (b.brand === 'om' || b.brand === 'olympus');   // オリンパス時代もOM SYSTEMも、同じ系譜として数える
 function corpFx(key, b, n) {
   const c = CORP_EVENTS[key]; if (!c) return;
   const nm = b ? (b.model || b.name) : short(BRANDS, key);
@@ -5346,6 +5399,81 @@ function grFx(b) {
   setTimeout(() => { const a = ['👏 GRistの皆さまに、拍手を。', '👏 良い選択です。本当に。', '👏 この診断は、GRにだけはツッコミません。']; toast(a[Math.floor(Math.random() * a.length)]); }, 9400);
   logEvent(`RICOH GR「${nm}」→ GRist認定`, '📷');
 }
+/* 更新履歴。t: new=追加 chg=変更 fix=修正 secret=伏字のイベント・役。本文の〔…〕は伏字になる（中の文字は表示しない） */
+const CHANGELOG = [
+  {v: 'v1.2.2', d: '2026-12-16', items: [
+    ['chg', 'メーカーの「OM／オリンパス」を「オリンパス」と「OM SYSTEM」に分けました。登録済みの機材は、機種名から自動で振り分けます'],
+    ['new', '型番リストに OM SYSTEM PEN（2026年）を追加'],
+    ['chg', 'ボディを名前で探すとき、単語がぴったり合う機種を先に出すように（「PEN」で PENTAX より先に PEN シリーズ）'],
+    ['secret', '光札のさらに上に、新しい札〔蛍石札〕を追加。いくつかの役が格上げされます'],
+    ['secret', '〔オリンパス〕まわりの役に、新しい呼び名を追加'],
+    ['new', '更新履歴（この画面）を追加'],
+  ]},
+  {v: 'v1.2.1', d: '2026-12-15', items: [
+    ['new', '型番から機種を選ぶと、発売時の参考の新品価格（税込）を表示。ワンタップで購入価格に入れられます（まずは現行ボディ34機種）'],
+    ['secret', '特定の機種を登録すると起きるイベントを3つ追加（〔GR〕・〔EOS R3〕・〔D850〕）'],
+  ]},
+  {v: 'v1.2.0', d: '2026-12-15', items: [
+    ['new', '型番リスト（レンズ約1750本・ボディ約850機種）から選ぶだけで登録できるように。リストにない機種は追加リクエストを送れます'],
+    ['new', 'マウントアダプターとテレコンの台帳（金額はL/B比に入れず、別枠で集計）'],
+    ['new', '購入価格のショートカットに「100万」を追加'],
+    ['chg', 'メーカー名の表記を統一（国内メーカーは日本語、海外メーカーは英語）。メーカー選択ボタンに機種数を表示'],
+    ['chg', '手放した機材を画面から消さず、取り消し線つきで残すように'],
+    ['new', '見逃したイベントを後から見られる「✨未見」ボタン。アップデートで増えたイベントも、条件を満たしていれば1つずつ出ます'],
+    ['secret', 'メーカー別のイベント、〔アダプター〕・〔テレコン〕まわりのイベントと役を多数追加'],
+  ]},
+  {v: 'v1.1.5', d: '2026-12-15', items: [
+    ['chg', '実稼働率を、機材の価格で重み付けして計算するように'],
+    ['chg', '光学投資力を、レンズの実際の投資額（中古・ローンは割り引く）で評価するように'],
+    ['chg', 'レンズ精鋭度を、焦点域ごとの高級レンズの有無と割合で評価。撒き餌レンズは軽く減点'],
+    ['secret', '沼の最深部〔解脱〕の、その先の続編を追加'],
+  ]},
+  {v: 'v1.1.4', d: '2026-12-14', items: [
+    ['chg', 'システム均衡度を「ズーム／単焦点 × 焦点域」の区分の均等さで評価（8本以上で区分を細分化）'],
+  ]},
+  {v: 'v1.1.3', d: '2026-12-14', items: [
+    ['chg', 'システム均衡度を、レンズの種類の多さで評価（似たレンズの重複は減点）'],
+  ]},
+  {v: 'v1.1.2', d: '2026-12-14', items: [
+    ['secret', '〔ロシアンレンズ〕と〔望遠単焦点〕の役とイベントを追加'],
+    ['chg', '望遠単焦点の焦点距離を、「単焦点」を選んだ時点で入力できるように'],
+  ]},
+  {v: 'v1.1.1', d: '2026-12-14', items: [
+    ['new', 'レンズのフォーマット（フルサイズ・APS-C など）を指定できるように'],
+    ['new', 'フィルムの種類（インスタント・大判など）を追加'],
+    ['secret', 'フィルム機の役を13件追加'],
+    ['secret', '〔赤い丸〕まわりの演出を追加'],
+  ]},
+  {v: 'v1.1.0', d: '2026-12-14', items: [
+    ['new', 'コンデジの台数を入力できるように'],
+    ['secret', 'コンデジの台数に応じたイベント（〔10台〕で〔花火〕）'],
+  ]},
+  {v: 'v1.0.1', d: '2026-12-14', items: [
+    ['fix', '画素数クラスの範囲に隙間があり、一部の画素数がどのクラスにも入らなかった不具合を修正'],
+  ]},
+  {v: 'v1.0.0', d: '2026-12-10', items: [
+    ['new', '公開'],
+    ['new', 'データの完全リセットと、端末内の保存スロット'],
+    ['new', 'アクセス数の計測（GoatCounter。Cookieなし・個人を特定する情報は集めません）'],
+    ['chg', '最初はふつうの診断ツール。使い込むほど本性を現す「沼の階層」を導入'],
+    ['secret', '〔コシナ〕まわりの役とイベント'],
+    ['fix', '〔コシナ〕の判子が、レンズと関係のない悩みにまで押されていた不具合を修正'],
+    ['fix', '辛口の言葉が、まだ解放されていないのに一部表示されていた不具合を修正'],
+  ]},
+];
+const CLOG_TAG = {new: '追加', chg: '変更', fix: '修正', secret: '🔒 伏字'};
+const clogText = t => esc(t).replace(/〔([^〕]*)〕/g, (_, w) => `<span class="clog-mask" data-m="${'■'.repeat(Math.max(2, Math.min(6, [...w].length)))}" aria-label="伏字"></span>`);
+function openChangelog() {
+  $('clogBody').innerHTML = CHANGELOG.map(r => `<section class="clog-ver"><h3>${esc(r.v)}<small>${esc(r.d.replace(/-/g, '/'))}</small></h3>
+    <ul>${r.items.map(([t, x]) => `<li><span class="clog-tag ${t}">${CLOG_TAG[t]}</span><span>${clogText(x)}</span></li>`).join('')}</ul></section>`).join('');
+  $('clogModal').classList.remove('hidden');
+}
+const closeChangelog = () => $('clogModal').classList.add('hidden');
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-clog]')) { openChangelog(); return; }
+  if (e.target.closest('[data-clog-close]') || e.target.id === 'clogModal') closeChangelog();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('clogModal').classList.contains('hidden')) closeChangelog(); });
 /* 名前イベント：入力欄に「キャノン」「富士フィルム」と書いたら訂正が入る（1回の表示につき各1回） */
 const NAME_FIXES = [
   {id: 'canon', re: /キャノン/, wrong: 'キャノン', right: ['キ', 'ヤ', 'ノン'],
@@ -6586,7 +6714,7 @@ function renderCollection() {
   </div>
   <div class="cv-paper">
     <h1>機材台帳 — 手持ちリスト</h1>
-    <div class="cv-sub">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 現在${firstYm ? `　／　記録の始まり：${ymJa(firstYm)}` : ''}　／　カメラ機材SN比診断 v1.2.1</div>
+    <div class="cv-sub">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 現在${firstYm ? `　／　記録の始まり：${ymJa(firstYm)}` : ''}　／　カメラ機材SN比診断 v1.2.2</div>
     <div class="cv-stats">
       <div class="cv-stat"><span>現役ボディ</span><b>${sum(curB, it => qtyOf(it))}台</b><span>${f1(sum(curB, it => it.price))}万円</span></div>
       <div class="cv-stat"><span>現役レンズ</span><b>${curL.length}本</b><span>${f1(sum(curL, it => it.price))}万円</span></div>
