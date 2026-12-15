@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>カメラ機材SN比診断 v1.2.5 — 実質L/B比＆機材役カルテ</title>
+<title>カメラ機材SN比診断 v1.2.6 — 実質L/B比＆機材役カルテ</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -472,6 +472,16 @@ body.view-list { background: #ecebe6 !important; }
   .fuda .fdesc{font-size:.7rem;color:#e7dcc6;opacity:.85;line-height:1.45;}
   .fuda .kind{position:absolute;right:8px;bottom:6px;font-size:.6rem;color:#e8c877;opacity:.7;letter-spacing:.15em;writing-mode:vertical-rl;}
   .karte p{line-height:1.85;}
+  .karte .karte-h{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--brass2);border-top:1px solid #2c2c33;padding-top:.6rem;margin-top:.9rem;}
+  .karte .karte-h:first-child{border-top:0;padding-top:0;margin-top:0;}
+  .karte details.karte-yaku > summary{cursor:pointer;list-style:none;font-size:12px;color:var(--brass2);border:1px dashed #3a3a42;border-radius:10px;padding:.45rem .75rem;}
+  .karte details.karte-yaku[open] > summary{margin-bottom:.6rem;}
+  .karte details.karte-yaku > summary::before{content:'▸ ';}
+  .karte details.karte-yaku[open] > summary::before{content:'▾ ';}
+  .karte details.karte-yaku > summary::after{content:' — タップで開く';opacity:.6;}
+  .karte details.karte-yaku[open] > summary::after{content:' — タップで閉じる';}
+  .karte details.karte-yaku > summary::-webkit-details-marker{display:none;}
+  .karte details.karte-yaku > div{display:flex;flex-direction:column;gap:.6rem;}
   .karte p.alert{border:1px solid #ff3b44;background:linear-gradient(90deg,rgba(255,59,68,.14),transparent);border-radius:10px;padding:.5rem .75rem;}
   .karte p.honor.plat{border-color:#dfe8f5;background:linear-gradient(90deg,rgba(225,236,250,.16),transparent);box-shadow:0 0 14px rgba(210,228,255,.25);}
   .karte p.honor{border:1px solid #c9a24a;background:linear-gradient(90deg,rgba(201,162,74,.12),transparent);border-radius:10px;padding:.5rem .75rem;}
@@ -886,7 +896,7 @@ body.view-list { background: #ecebe6 !important; }
 <header class="max-w-7xl mx-auto px-4 pt-6 pb-4">
   <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
     <div>
-      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <button type="button" data-clog class="text-[color:var(--red2)] underline decoration-dotted underline-offset-2" title="更新履歴を見る">v1.2.5</button></div>
+      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <button type="button" data-clog class="text-[color:var(--red2)] underline decoration-dotted underline-offset-2" title="更新履歴を見る">v1.2.6</button></div>
       <h1 class="serif text-2xl md:text-4xl font-black leading-tight">
         カメラ機材<span class="text-[color:var(--red2)]">SN比</span>診断
       </h1>
@@ -907,44 +917,9 @@ body.view-list { background: #ecebe6 !important; }
 
 <main class="max-w-7xl mx-auto px-4 pb-10 space-y-5">
 
-  <!-- ===== Presets ===== -->
-  <section class="panel p-4" id="presetPanel">
-    <div class="panel-title mb-3">お試しプリセット（ワンタップで仮データ投入）</div>
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-      <button class="preset" data-preset="ace">
-        <div class="font-bold">👑 王道のエース構成</div>
-        <div class="text-xs text-[color:var(--mute)] mt-1">高級ボディ40万＋大三元標準30万＋単焦点15万</div>
-      </button>
-      <button class="preset" data-preset="school">
-        <div class="font-bold">🏃 現場主義・スクールフォト構成</div>
-        <div class="text-xs text-[color:var(--mute)] mt-1">高級ボディ45万＋高倍率ズーム12万のみ</div>
-      </button>
-      <button class="preset" data-preset="cabinet">
-        <div class="font-bold">🗄️ 防湿庫の守護神</div>
-        <div class="text-xs text-[color:var(--mute)] mt-1">ボディ30万＋レンズ6本総額110万・大半が防湿庫</div>
-      </button>
-    </div>
-  </section>
-
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
     <!-- ===== Left: Inputs ===== -->
     <div class="lg:col-span-5 space-y-5">
-
-      <!-- Basic settings -->
-      <section id="soldLensBox" class="panel p-4 space-y-4 hidden">
-        <div class="panel-title">基本情報</div>
-        <div class="flex items-center justify-between gap-3">
-          <div>
-            <div class="text-sm font-bold">以前に入力した「手放したレンズ」の本数</div>
-            <div class="text-[10px] text-[color:var(--mute)]">この欄は廃止しました。これからは、手放したレンズも稼働ランク「売却済み」で台帳に追加してください。台帳に入れ直した分だけ減らせます</div>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button type="button" class="btn btn-ghost !px-3 !py-1.5" data-soldlens="-1">−</button>
-            <span id="soldLensCount" class="w-10 text-center font-bold tabular-nums">0</span>
-            <span class="text-xs text-[color:var(--mute)]">本</span>
-          </div>
-        </div>
-      </section>
 
       <!-- ① 機材を追加（ボディ／レンズ切替の1パネル） -->
       <section class="panel p-4 space-y-4" id="addPanel">
@@ -1110,12 +1085,16 @@ body.view-list { background: #ecebe6 !important; }
         </div>
       </section>
 
+      <!-- 沼の深さ -->
+      <section class="panel p-4 md:p-5" id="depthPanel"></section>
+
       <!-- Yaku -->
       <section class="panel p-4 md:p-5">
         <div class="flex items-center justify-between mb-3">
           <div class="panel-title" id="yakuTitle">機材役（成立した役）</div>
           <div id="yakuCount" class="text-xs text-[color:var(--mute)]"></div>
         </div>
+        <div id="yakuFilter" class="flex flex-wrap gap-1 mb-3"></div>
         <div id="yakuGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
       </section>
 
@@ -1123,7 +1102,6 @@ body.view-list { background: #ecebe6 !important; }
       <section class="panel p-4 md:p-5">
         <div class="flex items-center justify-between mb-3">
           <div class="panel-title" id="karteTitle">辛口カルテ</div>
-          <div id="depthBadge" class="text-xs"></div>
         </div>
         <div id="karte" class="karte space-y-3 text-[0.92rem]"></div>
         <div class="mt-5">
@@ -1238,13 +1216,33 @@ body.view-list { background: #ecebe6 !important; }
       </div>
     </div>
   </section>
+  <!-- ===== Presets ===== -->
+  <details class="panel p-4" id="presetPanel">
+    <summary class="panel-title cursor-pointer select-none">🧪 お試しプリセット（仮データで試す・いまの台帳は上書きされます）</summary>
+    <div class="mt-3"></div>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <button class="preset" data-preset="ace">
+        <div class="font-bold">👑 王道のエース構成</div>
+        <div class="text-xs text-[color:var(--mute)] mt-1">高級ボディ40万＋大三元標準30万＋単焦点15万</div>
+      </button>
+      <button class="preset" data-preset="school">
+        <div class="font-bold">🏃 現場主義・スクールフォト構成</div>
+        <div class="text-xs text-[color:var(--mute)] mt-1">高級ボディ45万＋高倍率ズーム12万のみ</div>
+      </button>
+      <button class="preset" data-preset="cabinet">
+        <div class="font-bold">🗄️ 防湿庫の守護神</div>
+        <div class="text-xs text-[color:var(--mute)] mt-1">ボディ30万＋レンズ6本総額110万・大半が防湿庫</div>
+      </button>
+    </div>
+  </details>
+
 </main>
 
 <footer class="border-t border-[#222] py-6 text-center text-xs text-[color:var(--mute)] space-y-1 px-4">
   <div class="redline max-w-xs mx-auto mb-4 opacity-60"></div>
   <div>※入力データはお使いのブラウザ内（localStorage）にのみ保存され、外部サーバーには送信されません。</div>
   <div>※アクセス数の集計に <a href="https://www.goatcounter.com/" target="_blank" rel="noopener" class="underline">GoatCounter</a> を使用しています（Cookieなし・個人を特定する情報は収集しません）。</div>
-  <div>カメラ機材SN比診断 v1.2.5 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
+  <div>カメラ機材SN比診断 v1.2.6 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
   <div><button type="button" data-clog class="underline text-[color:var(--brass2)]">📜 更新履歴</button></div>
 </footer>
 <div id="clogModal" class="clog-ov hidden" role="dialog" aria-modal="true" aria-labelledby="clogTitle">
@@ -1985,7 +1983,7 @@ function normalizeAcc(x) {
 }
 const defaultState = () => ({
   version: SCHEMA_VERSION,
-  settings: {mounts: 1, soldLenses: 0},
+  settings: {mounts: 1},
   bodies: [],
   lenses: [],
   accs: [],
@@ -2064,7 +2062,7 @@ function normalize(raw) {
   d.settings.mounts = [1, 2, 3].includes(Number(st.mounts)) ? Number(st.mounts) : 1;
   const legacyBuy = has(STYLES, st.style) ? st.style : 'new';   // 旧：全体設定 → 各機材の購入スタイルへ
   [raw.bodies, raw.lenses].forEach(a => Array.isArray(a) && a.forEach(x => { if (x && typeof x === 'object' && !has(STYLES, x.buy)) x.buy = legacyBuy; }));
-  d.settings.soldLenses = Math.round(clampNum(st.soldLenses, 0, 999, 0));
+  delete d.settings.soldLenses;   // 「手放したレンズの本数」欄は廃止（v1.2.6で旧データも破棄）
   d.mode = raw.mode === 'gentle' ? 'gentle' : 'harsh';
   if (isV1) d.bodies = migrateBodyV1(raw.body);
   else if (Array.isArray(raw.bodies)) d.bodies = raw.bodies.filter(x => x && typeof x === 'object').flatMap(x => {
@@ -2231,7 +2229,7 @@ function compute() {
   const B = sum(bodies, valOf);                 // B_total：現役ボディ合計
   const Beff = Math.max(B, 10);
   const cur = state.lenses.filter(l => l.rank !== 'sold');
-  const soldLenses = (Number(state.settings.soldLenses) || 0) + state.lenses.filter(l => l.rank === 'sold').length;   // 台帳にない分のカウンター＋売却済みで記録したレンズ
+  const soldLenses = state.lenses.filter(l => l.rank === 'sold').length;   // 台帳にない分のカウンター＋売却済みで記録したレンズ
   const N = cur.length;
   const Ltotal = sum(cur, valOf);
   const Lactive = sum(cur, l => valOf(l) * rankW(l.rank));
@@ -2263,12 +2261,17 @@ function compute() {
   const bodyMounts = [...new Set(bodies.filter(b => !isIntegrated(b)).map(mountOf).filter(Boolean))];   // コンデジ等のレンズ一体型はマウント数に入れない   // マウント数は自己申告をやめ、登録されたマウントから数える
   const lensMounts = [...new Set(cur.map(mountOf).filter(Boolean))];
   const mountsN = bodyMounts.length || lensMounts.length || 1;             // ボディのマウントが未登録ならレンズのマウントで代用
-  const depth = (B + Ltotal) * 0.1 + soldAll * 1.5 + (mountsN - 1) * 3 + Math.max(0, nb - 1) * 2
-              + (nbUnits - nb) * 1 + sum(bodiesSold, valOf) * 0.03;   // まとめ登録したコンデジも1台1mずつ沈む
+  const depthParts = [   // 沼の深さの内訳（表示用）
+    ['💴', '手持ち機材の金額', (B + Ltotal) * 0.1, `${f1(B + Ltotal)}万円 × 0.1m`],
+    ['💸', '手放した機材', soldAll * 1.5 + sum(bodiesSold, valOf) * 0.03, `${soldAll}点 × 1.5m（売ったボディの金額も少し）`],
+    ['🔀', 'マウントの数', (mountsN - 1) * 3, `${mountsN}マウント（2つ目から1つ3m）`],
+    ['📷', 'ボディの台数', Math.max(0, nb - 1) * 2 + (nbUnits - nb) * 1, `${nbUnits}台（2台目から1台2m・まとめ登録のコンデジは1m）`],
+  ];
+  const depth = sum(depthParts, x => x[2]);   // まとめ登録したコンデジも1台1mずつ沈む
   const m = {B, Beff, cur, soldLenses, N, Ltotal, baseTotal, bonus, Lactive, U, ratio, eff, avg, s, total, baseTotal, bonus, aces, working,
     nAce: cnt('ace'), nReg: cnt('reg'), nBench: cnt('bench'), nCab: cnt('cabinet'),
     everBodies: state.bodies, everLenses: state.lenses,   // 売却済みも含む（一時的でも所有した機材）
-    accs: (state.accs || []).filter(a => a.rank !== 'sold'), bodies, bodiesSold, nb, nbUnits, nCompact, mainBody, soldAll, orphans, bodyMounts, settings: Object.assign({}, state.settings, {mounts: Math.min(3, mountsN)}), depth};
+    accs: (state.accs || []).filter(a => a.rank !== 'sold'), bodies, bodiesSold, nb, nbUnits, nCompact, mainBody, soldAll, orphans, bodyMounts, settings: Object.assign({}, state.settings, {mounts: Math.min(3, mountsN)}), depth, depthParts};
   // 購入スタイル（機材ごと）の集計
   const owned = [...m.bodies, ...m.cur];
   m.buyN = {new: 0, used: 0, loan: 0, junk: 0}; m.buyAmt = {new: 0, used: 0, loan: 0, junk: 0};
@@ -3250,9 +3253,45 @@ function gradeOf(total) {
   if (total >= 40) return ['C', '伸びしろ多め'];
   return ['D', '機材より先に撮影を'];
 }
+/* 役の札の種類ごとの表示ON/OFF（端末に保存。役の成立・点数には影響しない） */
+const YAKU_KIND_ORDER = ['hotaru', 'hikari', 'tan', 'tane', 'kasu', 'ura', 'normal'];
+const yakuShown = y => !(META.yakuOff || []).includes(y.kind);
+function yakuFilterHTML(m) {
+  const kinds = YAKU_KIND_ORDER.map(k => [k, m.yaku.filter(y => y.kind === k)]).filter(([, a]) => a.length);
+  if (kinds.length < 2) return '';
+  const off = META.yakuOff || [];
+  return `<span class="text-[10px] text-[color:var(--mute)] self-center mr-1">表示する札</span>` + kinds.map(([k, a]) =>
+    `<button type="button" class="chip !py-0.5 !px-2 !text-[11px] ${off.includes(k) ? 'opacity-50 line-through' : 'on'}" data-ykind="${k}" aria-pressed="${!off.includes(k)}">${k === 'hotaru' ? '🔮 ' : ''}${esc(a[0].kl || k)} ${a.length}</button>`).join('')
+    + (off.length ? `<button type="button" class="chip !py-0.5 !px-2 !text-[11px]" data-ykind="*">ぜんぶ表示</button>` : '');
+}
+let karteYakuOpen = false;
+/* 沼の深さ：いまの深さ・階層・次の階層までの距離・内訳を1枚で */
+document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('karte-yaku')) karteYakuOpen = e.target.open; }, true);
+function depthPanelHTML(m) {
+  const d = m.depth, lv = levelOf(d), L = LEVELS[lv], N = LEVELS[lv + 1], gn = gedatsuN(d);
+  const name = levelName(d), em = gn ? '🪷' : L.em;
+  const next = N ? {name: N.name, em: N.em, at: N.at, from: L.at} : {name: gedatsuName(gn + 1), em: '🪷', at: GEDATSU_AT + gn * GEDATSU_STEP, from: GEDATSU_AT + (gn - 1) * GEDATSU_STEP};
+  const pct = Math.max(0, Math.min(100, (d - next.from) / (next.at - next.from) * 100));
+  const parts = m.depthParts.filter(x => x[2] > 0.05), mx = Math.max(1, ...parts.map(x => x[2]));
+  const rows = parts.length ? parts.map(([ic, k, v, note]) => `<div class="grid grid-cols-[1.4rem_7rem_1fr_3.5rem] items-center gap-2 text-xs">
+      <span>${ic}</span><span class="text-[color:var(--mute)]">${k}</span><div class="meter"><i style="width:${(v / mx * 100).toFixed(0)}%"></i></div><b class="text-right tabular-nums">${f1(v)}m</b>
+      <span></span><span class="col-span-3 text-[10px] text-[color:var(--mute)] -mt-1">${esc(note)}</span></div>`).join('')
+    : '<div class="text-xs text-[color:var(--mute)]">まだ沈んでいません。機材を登録すると深くなります。</div>';
+  return `<div class="flex items-center justify-between mb-3"><div class="panel-title">🌊 沼の深さ</div>
+      <span class="text-[11px] text-[color:var(--mute)]">過去最深 <b class="tabular-nums">${f1(META.maxDepth)}m</b></span></div>
+    <div class="flex items-end gap-3 flex-wrap">
+      <div class="text-4xl font-black tabular-nums text-[color:var(--brass2)] leading-none">${f1(d)}<span class="text-lg ml-0.5">m</span></div>
+      <div class="pb-0.5"><span class="stamp !text-sm">${em} ${esc(name)}</span></div>
+    </div>
+    <div class="mt-3 text-xs">次の「${next.em} ${esc(next.name)}」（${next.at}m）まで <b class="text-[color:var(--brass2)] tabular-nums">あと${f1(Math.max(0, next.at - d))}m</b></div>
+    <div class="meter mt-1"><i style="width:${pct.toFixed(1)}%"></i></div>
+    <div class="mt-4 space-y-2">${rows}</div>`;
+}
 function buildKarte(m) {
   const out = [];
   const t = m.type;
+  const sec = t => out.push(`<div class="karte-h">${t}</div>`);
+  sec('🩺 総評');
   // 最優先警報は冒頭に
   if (feat('fuda')) m.yaku.filter(y => y.featured).forEach(y => out.push(`<p class="alert">🚨 <b class="serif text-[color:var(--red2)]">${esc(y.name)}</b>：${esc(T(y.h, y.g))}</p>`));
 
@@ -3269,6 +3308,7 @@ function buildKarte(m) {
   out.push(`<p class="text-[color:var(--mute)] text-sm">▸ このタイプの正しい在り方：${esc(t.ideal)}</p>`);
 
   // L/B比
+  sec('📐 L/B比');
   const e = m.eff, gap = m.Ltotal - m.Lactive;
   let lb;
   if (m.N === 0) lb = T('レンズ0本につきL/B比は計測不能。ボディキャップ越しに撮れるのは虚無だけです。', 'まずは1本目のレンズから。L/B比の物語はそこから始まりますよ。');
@@ -3284,6 +3324,7 @@ function buildKarte(m) {
   }
 
   // 主力ボディの格
+  sec('📷 ボディとマウント');
   const mb = m.mainBody;
   if (!mb) {
     out.push(`<p>📷 ${esc(T('現役ボディ0台。B_totalは下限10万円で計算しています。シャッターの押せない機材診断へようこそ。', '現役ボディが未登録です。ボディ台帳に追加すると、より正確に診断できます。'))}</p>`);
@@ -3304,22 +3345,29 @@ function buildKarte(m) {
     }
   }
 
+  // 二刀流
+  if (m.settings.mounts >= 2 && m.nAce < m.settings.mounts) out.push(`<p>⚔️ ${esc(T(`${m.settings.mounts >= 3 ? '3マウント以上' : '二刀流'}なのにエースは${m.nAce}本。各マウントにエースがいない二刀流は、ただの分散投資の失敗です。新製品発表会のたびに心だけ浮気していませんか。`, '複数マウントそれぞれにエースが育つと、二刀流の真価が発揮されますよ。'))}</p>`);
   // 購入スタイル
   const st = m.buyMain;
+  if (st) sec('🧾 買い方');
   if (st) out.push(`<p class="text-[color:var(--mute)] text-xs">購入内訳：新品${m.buyN.new}・中古${m.buyN.used}・ローン${m.buyN.loan}${m.buyN.junk ? `・ジャンク${m.buyN.junk}` : ''}${m.buyN.loan ? `（ローン購入分 ${f1(m.buyAmt.loan)}万円）` : ''}</p>`);
   if (st === 'new') out.push(`<p>🧾 ${esc(T('新品主義。保証書と初期傷ゼロの安心に毎回数万円払う人。売るときの下落も込みで愛してあげてください。', '新品で大切に使う派。保証と安心は立派な投資です。'))}</p>`);
   if (st === 'used') out.push(`<p>🔁 ${esc(T('中古巡回組。「美品」「良品」の差額で30分悩み、買取価格の更新通知で手が震えるタイプ。でも実はL/B比を一番上げやすい良い沼です。', '中古を賢く使う派。同じ予算でワンランク上のレンズに手が届く、上手な選び方です。'))}</p>`);
   if (st === 'loan') out.push(`<p>💳 ${esc(T('分割の民。防湿庫で眠るレンズに月々払い続けるほど虚しいことはありません。支払いは稼働で回収しましょう。', '計画的な分割購入。支払いが終わる頃にはきっと手に馴染んだ相棒になっています。'))}</p>`);
 
-  // 二刀流
-  if (m.settings.mounts >= 2 && m.nAce < m.settings.mounts) out.push(`<p>⚔️ ${esc(T(`${m.settings.mounts >= 3 ? '3マウント以上' : '二刀流'}なのにエースは${m.nAce}本。各マウントにエースがいない二刀流は、ただの分散投資の失敗です。新製品発表会のたびに心だけ浮気していませんか。`, '複数マウントそれぞれにエースが育つと、二刀流の真価が発揮されますよ。'))}</p>`);
 
   // 役コメント（花札解放後）
-  if (feat('fuda')) m.yaku.filter(y => !y.featured).forEach(y => {
+  const ys = feat('fuda') && !m.confiscated ? m.yaku.filter(y => !y.featured && yakuShown(y)) : [];
+  const yout = [];
+  ys.forEach(y => {
     const cls = y.frame === 'red' ? 'alert' : y.frame === 'platinum' ? 'honor plat' : y.frame === 'gold' ? 'honor' : '';
     const ic = y.frame === 'platinum' ? '🔮' : y.frame === 'gold' ? '🏅' : y.frame === 'red' ? '🔥' : '🎴';
-    out.push(`<p class="${cls}">${ic} <b class="serif ${y.frame === 'platinum' ? 'text-[#c8ffe9]' : y.frame === 'gold' ? 'text-[color:var(--brass2)]' : 'text-[color:var(--red2)]'}">${esc(y.name)}</b>：${esc(T(y.h, y.g))}${y.hx && y.hx(m) ? ' ' + esc(y.hx(m)) : ''}</p>`);
+    yout.push(`<p class="${cls}">${ic} <b class="serif ${y.frame === 'platinum' ? 'text-[#c8ffe9]' : y.frame === 'gold' ? 'text-[color:var(--brass2)]' : 'text-[color:var(--red2)]'}">${esc(y.name)}</b>：${esc(T(y.h, y.g))}${y.hx && y.hx(m) ? ' ' + esc(y.hx(m)) : ''}</p>`);
   });
+  if (ys.length) {
+    const hid = m.yaku.filter(y => !y.featured && !yakuShown(y)).length;
+    out.push(`<div class="karte-h">🎴 役のひとこと</div><details class="karte-yaku" ${karteYakuOpen ? 'open' : ''}><summary>成立した役へのひとこと ${ys.length}件${hid ? `（札の表示設定で${hid}件を非表示）` : ''}</summary><div>${yout.join('')}</div></details>`);
+  }
   return out.join('');
 }
 
@@ -3385,7 +3433,7 @@ function buildShareText(m) {
   const [g] = gradeOf(m.total);
   const yk = !feat('fuda') ? null   // 花札解放前は役名（煽りを含む）を出さない
     : m.confiscated ? `🔴 全役没収（ライカにより本来${m.confiscated.length}役）` : m.yaku.length ? m.yaku.map(y => y.name).join('／') : 'なし（ノーゲーム）';
-  return `【カメラ機材SN比診断 v1.2.5】
+  return `【カメラ機材SN比診断 v1.2.6】
 タイプ：${m.type.name}
 総合スコア：${Math.round(m.total)}点（${g}ランク）
 実質L/B比：${f2(m.eff)}（名目 ${f2(m.ratio)}）
@@ -3430,8 +3478,6 @@ function chipsHTML(opts, current, group, extraCls = '') {
   ).join('');
 }
 function renderSettings() {
-  $('soldLensCount').textContent = state.settings.soldLenses || 0;
-  $('soldLensBox').classList.toggle('hidden', !state.settings.soldLenses);   // 旧データで本数が残っている人にだけ出す
 }
 function rankChipsHTML(current, attrs, list = RANKS) {
   return list.map(r =>
@@ -3484,7 +3530,7 @@ function loadDbScript(src, gvar) {
   });
 }
 function loadLensDb() {
-  if (!lensDbLoading) lensDbLoading = loadDbScript('lenses.js?v=v1.2.5', '__LENSDB').then(d => {
+  if (!lensDbLoading) lensDbLoading = loadDbScript('lenses.js?v=v1.2.6', '__LENSDB').then(d => {
     LENSDB = d.rows.map(r => { const o = {}; LENSDB_COLS.forEach((k, i) => o[k] = r[i]); const raw = `${o.name} ${o.brand}`.toLowerCase(); o.key = normQ(`${o.name} ${o.brand} ${makerJa(o.brand)} ${short(LENS_MOUNTS, o.mount)} ${LENS_KANA.filter(([en]) => raw.includes(en)).map(([, ja]) => ja).join(' ')}`); return o; });
   }).catch(() => { lensDbFail = true; LENSDB = []; }).finally(() => { renderLensDb(); renderLensCand(); document.querySelectorAll('.dbn-lens').forEach(e => e.textContent = dbCount(LENSDB, 1750)); });
   return lensDbLoading;
@@ -3560,7 +3606,7 @@ const BODYDB_COLS = ['name', 'brand', 'mount', 'grade', 'system', 'sensor', 'fil
 const BODY_KANA = [['instax', 'チェキ インスタックス'], ['iphone', 'アイフォン'], ['pixel', 'ピクセル'], ['galaxy', 'ギャラクシー'], ['gopro', 'ゴープロ'], ['coolpix', 'クールピクス'], ['powershot', 'パワーショット'], ['lumix', 'ルミックス'], ['eos', 'イオス'], ['gfx', 'ジーエフエックス'], ['osmo', 'オズモ'], ['mavic', 'マビック ドローン'], ['xiaomi', 'シャオミ']];
 const BRAND_KANA = {canon: 'canon キヤノン キャノン', nikon: 'nikon ニコン', sony: 'sony ソニー', fuji: 'fujifilm 富士 フジ', om: 'om system omシステム オーエム オリンパス', olympus: 'olympus オリンパス', pana: 'panasonic lumix パナソニック ルミックス', pentax: 'pentax ricoh ペンタックス リコー', leica: 'leica ライカ', sigma: 'sigma シグマ', hassel: 'hasselblad ハッセル'};
 function loadBodyDb() {
-  if (!bodyDbLoading) bodyDbLoading = loadDbScript('bodies.js?v=v1.2.5', '__BODYDB').then(d => {
+  if (!bodyDbLoading) bodyDbLoading = loadDbScript('bodies.js?v=v1.2.6', '__BODYDB').then(d => {
     BODYDB = d.rows.map(r => { const o = {}; BODYDB_COLS.forEach((k, i) => o[k] = r[i]); const raw = o.name.toLowerCase(); o.key = normQ(`${o.name} ${short(BRANDS, o.brand)} ${BRAND_KANA[o.brand] || ''} ${mountOf(o) ? short(LENS_MOUNTS, o.mount) : ''} ${BODY_KANA.filter(([en]) => raw.includes(en)).map(([, ja]) => ja).join(' ')}`); return o; });
   }).catch(() => { bodyDbFail = true; BODYDB = []; }).finally(() => { renderBodyDb(); renderBodyCand(); document.querySelectorAll('.dbn-body').forEach(e => e.textContent = dbCount(BODYDB, 850)); });
   return bodyDbLoading;
@@ -3964,6 +4010,7 @@ function renderResults(m) {
 
   // 役（花札解放前は「構成の特徴」として地味な一覧で出す）
   $('yakuTitle').textContent = feat('fuda') ? '機材役（成立した役）' : '構成の特徴';
+  $('yakuFilter').innerHTML = feat('fuda') && !m.confiscated ? yakuFilterHTML(m) : '';
   if (!feat('fuda')) {
     $('yakuCount').textContent = m.yaku.length ? `${m.yaku.length}件` : '';
     $('yakuGrid').innerHTML = m.yaku.length
@@ -3986,13 +4033,14 @@ function renderResults(m) {
         <div class="red-dot-cap text-xs text-[color:var(--mute)] mt-3 text-center">${esc(`${capText} ${tap}`)}</div>
       </div>`;
   } else
-  $('yakuGrid').innerHTML = m.yaku.length ? m.yaku.map((y, i) => fudaHTML(y, i, m.cur.some(isCosina))).join('')
+  $('yakuGrid').innerHTML = m.yaku.length && !m.yaku.some(yakuShown) ? `<div class="col-span-full text-sm text-[color:var(--mute)] text-center py-6 border border-dashed border-[#33333a] rounded-xl">表示する札がすべてOFFです（${m.yaku.length}役 成立）。上のボタンで表示を切り替えられます。</div>`
+    : m.yaku.length ? m.yaku.filter(yakuShown).map((y, i) => fudaHTML(y, i, m.cur.some(isCosina))).join('')
     : `<div class="col-span-full text-sm text-[color:var(--mute)] text-center py-6 border border-dashed border-[#33333a] rounded-xl">役なし。${esc(T('盛り上がりに欠ける、堅実すぎる手札です。', 'まだ役はありません。構成を変えると出現するかも。'))}</div>`;
   }
 
   // カルテ
   $('karteTitle').textContent = !feat('harsh') ? '診断カルテ' : state.mode === 'gentle' ? 'やさしいカルテ' : '辛口カルテ';
-  $('depthBadge').innerHTML = `<span class="text-[color:var(--mute)]">沼深度</span> <b class="text-[color:var(--brass2)] tabular-nums">${f1(m.depth)}m</b> <span class="stamp !text-xs ml-1">${levelName(m.depth)}</span>`;
+  $('depthPanel').innerHTML = depthPanelHTML(m);
   $('karte').innerHTML = buildKarte(m);
   $('rx').innerHTML = buildRx(m).map(r => `<div class="rx rounded-r-lg px-3 py-2">
     <div class="text-xs font-bold text-[color:var(--brass2)]">${r.icon} ${r.k}</div><div class="text-sm mt-0.5">${esc(r.v)}</div></div>`).join('');
@@ -4255,7 +4303,7 @@ function applyPreset(key) {
   const p = PRESETS[key]; if (!p) return;
   if ((state.lenses.length || state.bodies.length) && !confirm(`現在のボディ台帳・レンズ台帳を「${p.label}」のプリセットで上書きします。\n（診断履歴と出入り記録は残ります）`)) return;
   const buy = p.settings.style || 'new';
-  state.settings = {mounts: p.settings.mounts || 1, soldLenses: 0};
+  state.settings = {mounts: p.settings.mounts || 1};
   state.bodies = p.bodies.map(x => Object.assign({id: uid(), buy}, x));
   state.lenses = p.lenses.map(x => Object.assign({id: uid(), maker: 'pure', buy}, x));
   logEvent(`プリセット「${p.label}」を読み込み`, '🎴');
@@ -5440,6 +5488,13 @@ function grFx(b) {
 }
 /* 更新履歴。t: new=追加 chg=変更 fix=修正 secret=伏字のイベント・役。本文の〔…〕は伏字になる（中の文字は表示しない） */
 const CHANGELOG = [
+  {v: 'v1.2.6', d: '2026-12-16', items: [
+    ['new', '「沼の深さ」を専用の欄に。いまの深さ・次の階層まであと何m・何で沈んでいるかの内訳を表示'],
+    ['new', '役の札を種類ごとに表示ON/OFFできるように（見た目だけで、役の成立や点数は変わりません）'],
+    ['chg', 'カルテを見出しごとに整理し、役ごとのひとことは折りたたみに'],
+    ['chg', 'お試しプリセットをページの下へ移動（ふだんは閉じています）'],
+    ['chg', '以前の「手放したレンズの本数」の入力値を破棄。手放した機材は台帳の「売却済み」だけで数えます'],
+  ]},
   {v: 'v1.2.5', d: '2026-12-16', items: [
     ['new', '購入スタイルに「ジャンク」を追加。診断上の価値は0として計算し、台数・本数には数えます'],
     ['secret', 'ジャンクにまつわる〔新しい役〕を追加'],
@@ -6194,12 +6249,6 @@ document.addEventListener('click', e => {
     }
     return;
   }
-  if (ds.soldlens) {
-    const before = state.settings.soldLenses || 0;
-    state.settings.soldLenses = Math.max(0, Math.min(999, before + Number(ds.soldlens)));
-    if (state.settings.soldLenses !== before) logEvent(`手放したレンズ ${before}本 → ${state.settings.soldLenses}本`, Number(ds.soldlens) > 0 ? '💴' : '↩');
-    renderSettings(); renderAll(); return;
-  }
   if (ds.rankKind) {
     sePlay.pashi(); setRank(ds.rankKind, ds.rankId, ds.val); return; }
   if (ds.edit) { const [k, id] = ds.edit.split(':'); startEdit(k, id); return; }
@@ -6237,6 +6286,12 @@ document.addEventListener('click', e => {
   if (ds.submit) { submitForm(ds.submit); return; }
   if (ds.cancel) { resetForm(ds.cancel); return; }
   if (ds.preset) { applyPreset(ds.preset); return; }
+  if (ds.ykind) {   // 札の種類ごとの表示ON/OFF
+    sePlay.pashi();
+    const off = new Set(META.yakuOff || []);
+    if (ds.ykind === '*') off.clear(); else off.has(ds.ykind) ? off.delete(ds.ykind) : off.add(ds.ykind);
+    META.yakuOff = [...off]; saveMeta(); renderAll(); return;
+  }
   if (ds.mtheme) { sePlay.pashi(); META.theme = ds.mtheme; saveMeta(); applyMetaPrefs(); renderMeta(compute()); return; }
   if (ds.mnight) { sePlay.pashi(); META.nightAlways = ds.mnight === '1'; saveMeta(); applyMetaPrefs(); renderMeta(compute()); return; }
   if (ds.mending) { gedatsuFx(gedatsuN(META.maxDepth)); return; }
@@ -6770,13 +6825,13 @@ function renderCollection() {
   </div>
   <div class="cv-paper">
     <h1>機材台帳 — 手持ちリスト</h1>
-    <div class="cv-sub">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 現在${firstYm ? `　／　記録の始まり：${ymJa(firstYm)}` : ''}　／　カメラ機材SN比診断 v1.2.5</div>
+    <div class="cv-sub">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 現在${firstYm ? `　／　記録の始まり：${ymJa(firstYm)}` : ''}　／　カメラ機材SN比診断 v1.2.6</div>
     <div class="cv-stats">
       <div class="cv-stat"><span>現役ボディ</span><b>${sum(curB, it => qtyOf(it))}台</b><span>${f1(sum(curB, it => it.price))}万円</span></div>
       <div class="cv-stat"><span>現役レンズ</span><b>${curL.length}本</b><span>${f1(sum(curL, it => it.price))}万円</span></div>
       ${(state.accs || []).length ? `<div class="cv-stat"><span>アクセサリー（別枠）</span><b>${state.accs.filter(a => a.rank !== 'sold').length}点</b><span>${f1(sum(state.accs.filter(a => a.rank !== 'sold'), a => a.price))}万円</span></div>` : ''}
       <div class="cv-stat"><span>これまでの購入額（台帳の全機材）</span><b>${f1(totalAll)}万円</b><span>${items.length}点</span></div>
-      <div class="cv-stat"><span>売却で回収</span><b>${f1(recovered)}万円</b><span>手放した ${sold.length}点${state.settings.soldLenses ? `＋台帳外レンズ${state.settings.soldLenses}本` : ''}</span></div>
+      <div class="cv-stat"><span>売却で回収</span><b>${f1(recovered)}万円</b><span>手放した ${sold.length}点</span></div>
       <div class="cv-stat"><span>実質の持ち出し</span><b>${f1(totalAll - recovered)}万円</b><span>購入額 − 回収額</span></div>
     </div>
     <h2>買い方の内訳</h2>
