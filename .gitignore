@@ -1,5 +1,7 @@
-# 公開するのは index.html と README のみ。原本とプロンプトは手元管理
+# 公開するのは index.html・lenses.js・bodies.js と README のみ。原本・型番DBの元データ・プロンプトは手元管理
 *
 !.gitignore
 !index.html
+!lenses.js
 !README.md
+!bodies.js
