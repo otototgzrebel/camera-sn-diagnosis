@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>カメラ機材SN比診断 v1.2.4 — 実質L/B比＆機材役カルテ</title>
+<title>カメラ機材SN比診断 v1.2.5 — 実質L/B比＆機材役カルテ</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -886,7 +886,7 @@ body.view-list { background: #ecebe6 !important; }
 <header class="max-w-7xl mx-auto px-4 pt-6 pb-4">
   <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
     <div>
-      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <button type="button" data-clog class="text-[color:var(--red2)] underline decoration-dotted underline-offset-2" title="更新履歴を見る">v1.2.4</button></div>
+      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <button type="button" data-clog class="text-[color:var(--red2)] underline decoration-dotted underline-offset-2" title="更新履歴を見る">v1.2.5</button></div>
       <h1 class="serif text-2xl md:text-4xl font-black leading-tight">
         カメラ機材<span class="text-[color:var(--red2)]">SN比</span>診断
       </h1>
@@ -1244,7 +1244,7 @@ body.view-list { background: #ecebe6 !important; }
   <div class="redline max-w-xs mx-auto mb-4 opacity-60"></div>
   <div>※入力データはお使いのブラウザ内（localStorage）にのみ保存され、外部サーバーには送信されません。</div>
   <div>※アクセス数の集計に <a href="https://www.goatcounter.com/" target="_blank" rel="noopener" class="underline">GoatCounter</a> を使用しています（Cookieなし・個人を特定する情報は収集しません）。</div>
-  <div>カメラ機材SN比診断 v1.2.4 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
+  <div>カメラ機材SN比診断 v1.2.5 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
   <div><button type="button" data-clog class="underline text-[color:var(--brass2)]">📜 更新履歴</button></div>
 </footer>
 <div id="clogModal" class="clog-ov hidden" role="dialog" aria-modal="true" aria-labelledby="clogTitle">
@@ -1335,9 +1335,11 @@ const STYLES = [
   {v:'new',  l:'🧾 新品で購入',         s:'新品'},
   {v:'used', l:'🔁 中古（マップ巡回）',  s:'中古'},
   {v:'loan', l:'💳 ローン・分割',        s:'ローン'},
+  {v:'junk', l:'🗑 ジャンク',            s:'ジャンク'},   // 価値は0として計算（台数・本数・役・イベントには数える）
 ];
 /* 光学投資力での購入スタイルの重み：新品は満額、中古は7割、ローンは5割（自分の金ではまだない） */
-const BUY_INVEST = {new: 1, used: 0.7, loan: 0.5};
+const BUY_INVEST = {new: 1, used: 0.7, loan: 0.5, junk: 0};
+const valOf = x => x.buy === 'junk' ? 0 : x.price;   // 診断で使う価値。ジャンクは0（払った額は手持ちリストにだけ残す）
 const buyField = {k:'buy', label:'購入スタイル（この機材を買ったとき）', opts:STYLES, cls:'brass'};
 /* --- ボディ --- */
 const BODY_GRADES = [
@@ -2226,19 +2228,19 @@ const sum = (arr, fn) => arr.reduce((a, x) => a + fn(x), 0);
 function compute() {
   const bodies = state.bodies.filter(b => b.rank !== 'sold');
   const bodiesSold = state.bodies.filter(b => b.rank === 'sold');
-  const B = sum(bodies, b => b.price);                 // B_total：現役ボディ合計
+  const B = sum(bodies, valOf);                 // B_total：現役ボディ合計
   const Beff = Math.max(B, 10);
   const cur = state.lenses.filter(l => l.rank !== 'sold');
   const soldLenses = (Number(state.settings.soldLenses) || 0) + state.lenses.filter(l => l.rank === 'sold').length;   // 台帳にない分のカウンター＋売却済みで記録したレンズ
   const N = cur.length;
-  const Ltotal = sum(cur, l => l.price);
-  const Lactive = sum(cur, l => l.price * rankW(l.rank));
+  const Ltotal = sum(cur, valOf);
+  const Lactive = sum(cur, l => valOf(l) * rankW(l.rank));
   const U = N ? sum(cur, l => rankW(l.rank)) / N : 0;
-  const Uw = N ? sum(cur, l => Math.max(l.price, 1) * rankW(l.rank)) / sum(cur, l => Math.max(l.price, 1)) : 0;   // 価格で重み付けした稼働率：高いレンズほど稼働が問われ、安いレンズは寝ていても影響が小さい
+  const Uw = N ? sum(cur, l => Math.max(valOf(l), 1) * rankW(l.rank)) / sum(cur, l => Math.max(valOf(l), 1)) : 0;   // 価格で重み付けした稼働率：高いレンズほど稼働が問われ、安いレンズは寝ていても影響が小さい
   const ratio = Ltotal / Beff;
   const eff = Lactive / Beff;
   const avg = N > 0 ? Ltotal / N : 0;
-  const Linv = sum(cur, l => l.price * (BUY_INVEST[l.buy] ?? 1));   // 中古・ローンは投資力が弱いとして割り引いた実投資額
+  const Linv = sum(cur, l => l.price * (BUY_INVEST[l.buy] ?? 1));   // ジャンクは0   // 中古・ローンは投資力が弱いとして割り引いた実投資額
   const s = {
     invest:  clamp((1 - Math.exp(-Linv / 30)) * 100),   // 光学投資力：レンズへの実投資額で、最初はすぐ上がり以降はなかなか上がらない（30万で63、60万で86、100万で96）
     util:    clamp(Math.pow(Uw, 0.85) * 100),
@@ -2252,7 +2254,7 @@ function compute() {
   const aces = cur.filter(l => l.rank === 'ace');
   const working = cur.filter(l => l.rank === 'ace' || l.rank === 'reg');
   const cnt = r => cur.filter(l => l.rank === r).length;
-  const mainBody = [...bodies].sort((a, b) => RANK_ORDER[a.rank] - RANK_ORDER[b.rank] || b.price - a.price)[0] || null;
+  const mainBody = [...bodies].sort((a, b) => RANK_ORDER[a.rank] - RANK_ORDER[b.rank] || valOf(b) - valOf(a))[0] || null;
   const nb = bodies.length;
   const nbUnits = sum(bodies, qtyOf);                  // コンデジの台数ぶんも数えた実台数
   const nCompact = compactUnits(bodies);
@@ -2262,14 +2264,14 @@ function compute() {
   const lensMounts = [...new Set(cur.map(mountOf).filter(Boolean))];
   const mountsN = bodyMounts.length || lensMounts.length || 1;             // ボディのマウントが未登録ならレンズのマウントで代用
   const depth = (B + Ltotal) * 0.1 + soldAll * 1.5 + (mountsN - 1) * 3 + Math.max(0, nb - 1) * 2
-              + (nbUnits - nb) * 1 + sum(bodiesSold, b => b.price) * 0.03;   // まとめ登録したコンデジも1台1mずつ沈む
+              + (nbUnits - nb) * 1 + sum(bodiesSold, valOf) * 0.03;   // まとめ登録したコンデジも1台1mずつ沈む
   const m = {B, Beff, cur, soldLenses, N, Ltotal, baseTotal, bonus, Lactive, U, ratio, eff, avg, s, total, baseTotal, bonus, aces, working,
     nAce: cnt('ace'), nReg: cnt('reg'), nBench: cnt('bench'), nCab: cnt('cabinet'),
     everBodies: state.bodies, everLenses: state.lenses,   // 売却済みも含む（一時的でも所有した機材）
     accs: (state.accs || []).filter(a => a.rank !== 'sold'), bodies, bodiesSold, nb, nbUnits, nCompact, mainBody, soldAll, orphans, bodyMounts, settings: Object.assign({}, state.settings, {mounts: Math.min(3, mountsN)}), depth};
   // 購入スタイル（機材ごと）の集計
   const owned = [...m.bodies, ...m.cur];
-  m.buyN = {new: 0, used: 0, loan: 0}; m.buyAmt = {new: 0, used: 0, loan: 0};
+  m.buyN = {new: 0, used: 0, loan: 0, junk: 0}; m.buyAmt = {new: 0, used: 0, loan: 0, junk: 0};
   owned.forEach(x => { const b = x.buy || 'new'; m.buyN[b]++; m.buyAmt[b] += x.price; });
   m.buyMain = owned.length ? ['loan', 'used', 'new'].reduce((a, b) => m.buyN[b] > m.buyN[a] ? b : a, 'new') : null;
   m.type = judgeType(m);
@@ -3142,6 +3144,24 @@ const YAKU = [
          'いつもポケットに入っていて、出会った瞬間を逃さない。GRは「持ち歩ける」ことがいちばんの性能です。とても良い相棒を選びました。'}; },
    h:'ズームがない？ いいえ、足がある。この診断は、GRにだけはツッコミを入れません。',
    g:'いつもポケットに入っていて、出会った瞬間を逃さない。とても良い相棒を選びました。'},
+  {id:'aobako', name:'青い箱の住人', yomi:'じゃんくばこ', em:'箱', kind:'kasu', kl:'カス札', pri:58,
+   desc:'ジャンクで買った機材を持っている',
+   test: m => [...m.bodies, ...m.cur].some(x => x.buy === 'junk'),
+   dyn: m => { const all = [...m.bodies, ...m.cur], js = all.filter(x => x.buy === 'junk'), n = js.length, paid = sum(js, x => x.price);
+     const whole = n >= 3 && n === all.length;   // 手持ちが全部ジャンク
+     const t = whole ? {name: '人生まるごと青い箱', yomi: 'ぜんぶじゃんく', em: '青', kind: 'hikari', kl: '光札', frame: 'platinum', ribbon: '全部ジャンク'}
+       : n >= 4 ? {name: '青い箱に入った人生を謳歌せよ', yomi: 'あおばこじんせい', em: '謳', kind: 'hikari', kl: '光札', frame: 'gold', ribbon: '謳歌'}
+       : n >= 2 ? {name: '青箱巡礼者', yomi: 'あおばこじゅんれい', em: '巡', kind: 'tan', kl: '短冊', frame: 'red', ribbon: '常連'}
+       : {};
+     return Object.assign(t, {desc: `ジャンクで買った機材 ${n}点（払ったのは${f1(paid)}万円・診断上の価値は0）`,
+       h: whole ? `手持ち${n}点、全部ジャンク。新品の箱を開けたことはありますか？ 休日はカメラ市の開場前から並び、ジャンク台の前で誰よりも早くしゃがみ込む。「動作未確認」は「たぶん動かない」の丁寧語です。それでも買う。あなたの防湿庫は、もはや青い箱の別館です。`
+         : n >= 4 ? `ジャンク${n}点。カメラ市に行ってまでジャンクを漁るの？ 遠征費のほうが本体より高いのでは？ 「カビ・クモリ・絞り粘り」を三種の神器と呼び、「現状渡し・ノークレーム・ノーリターン」を祝詞として唱える。青い箱の前でしゃがみ込むその背中に、店員はもう声をかけません。`
+         : n >= 2 ? `ジャンク${n}点。中古コーナーを素通りして、店の隅の青い箱へ一直線。「これ、たぶん直る」は直らないフラグです。直すための道具代で、普通の中古が買えていたことには気づかないふりをしましょう。`
+         : 'ジャンクで1点。「動作未確認」の文字にときめきましたか？ それ、店員が確認する気も起きなかったという意味です。次はカメラ市のジャンク台で会いましょう。もう戻れません。',
+       g: n >= 4 ? `ジャンク${n}点を迎え入れて、ちゃんと手元に置いています。見捨てられた機材にもう一度出番を作る、とても優しい沼の住人です。`
+         : 'ジャンクの中から掘り出し物を見つけるのは、目利きと運の両方が要る遊びです。直して使えたら、それは世界に一台だけの相棒です。'}); },
+   h:'「動作未確認」の文字にときめきましたか？ それ、店員が確認する気も起きなかったという意味です。',
+   g:'ジャンクの中から掘り出し物を見つけるのは、目利きと運の両方が要る遊びです。'},
   {id:'omoikoshi', name:'重い腰の名機', yomi:'まだれふきでいい', em:'腰', kind:'tan', kl:'短冊', frame:'red', ribbon:'現役', pri:57,
    desc:'D850などニコン一眼レフの名機を、いまも使っている',
    test: m => m.bodies.some(isLegendSlr),
@@ -3286,7 +3306,7 @@ function buildKarte(m) {
 
   // 購入スタイル
   const st = m.buyMain;
-  if (st) out.push(`<p class="text-[color:var(--mute)] text-xs">購入内訳：新品${m.buyN.new}・中古${m.buyN.used}・ローン${m.buyN.loan}${m.buyN.loan ? `（ローン購入分 ${f1(m.buyAmt.loan)}万円）` : ''}</p>`);
+  if (st) out.push(`<p class="text-[color:var(--mute)] text-xs">購入内訳：新品${m.buyN.new}・中古${m.buyN.used}・ローン${m.buyN.loan}${m.buyN.junk ? `・ジャンク${m.buyN.junk}` : ''}${m.buyN.loan ? `（ローン購入分 ${f1(m.buyAmt.loan)}万円）` : ''}</p>`);
   if (st === 'new') out.push(`<p>🧾 ${esc(T('新品主義。保証書と初期傷ゼロの安心に毎回数万円払う人。売るときの下落も込みで愛してあげてください。', '新品で大切に使う派。保証と安心は立派な投資です。'))}</p>`);
   if (st === 'used') out.push(`<p>🔁 ${esc(T('中古巡回組。「美品」「良品」の差額で30分悩み、買取価格の更新通知で手が震えるタイプ。でも実はL/B比を一番上げやすい良い沼です。', '中古を賢く使う派。同じ予算でワンランク上のレンズに手が届く、上手な選び方です。'))}</p>`);
   if (st === 'loan') out.push(`<p>💳 ${esc(T('分割の民。防湿庫で眠るレンズに月々払い続けるほど虚しいことはありません。支払いは稼働で回収しましょう。', '計画的な分割購入。支払いが終わる頃にはきっと手に馴染んだ相棒になっています。'))}</p>`);
@@ -3365,7 +3385,7 @@ function buildShareText(m) {
   const [g] = gradeOf(m.total);
   const yk = !feat('fuda') ? null   // 花札解放前は役名（煽りを含む）を出さない
     : m.confiscated ? `🔴 全役没収（ライカにより本来${m.confiscated.length}役）` : m.yaku.length ? m.yaku.map(y => y.name).join('／') : 'なし（ノーゲーム）';
-  return `【カメラ機材SN比診断 v1.2.4】
+  return `【カメラ機材SN比診断 v1.2.5】
 タイプ：${m.type.name}
 総合スコア：${Math.round(m.total)}点（${g}ランク）
 実質L/B比：${f2(m.eff)}（名目 ${f2(m.ratio)}）
@@ -3464,7 +3484,7 @@ function loadDbScript(src, gvar) {
   });
 }
 function loadLensDb() {
-  if (!lensDbLoading) lensDbLoading = loadDbScript('lenses.js?v=v1.2.4', '__LENSDB').then(d => {
+  if (!lensDbLoading) lensDbLoading = loadDbScript('lenses.js?v=v1.2.5', '__LENSDB').then(d => {
     LENSDB = d.rows.map(r => { const o = {}; LENSDB_COLS.forEach((k, i) => o[k] = r[i]); const raw = `${o.name} ${o.brand}`.toLowerCase(); o.key = normQ(`${o.name} ${o.brand} ${makerJa(o.brand)} ${short(LENS_MOUNTS, o.mount)} ${LENS_KANA.filter(([en]) => raw.includes(en)).map(([, ja]) => ja).join(' ')}`); return o; });
   }).catch(() => { lensDbFail = true; LENSDB = []; }).finally(() => { renderLensDb(); renderLensCand(); document.querySelectorAll('.dbn-lens').forEach(e => e.textContent = dbCount(LENSDB, 1750)); });
   return lensDbLoading;
@@ -3540,7 +3560,7 @@ const BODYDB_COLS = ['name', 'brand', 'mount', 'grade', 'system', 'sensor', 'fil
 const BODY_KANA = [['instax', 'チェキ インスタックス'], ['iphone', 'アイフォン'], ['pixel', 'ピクセル'], ['galaxy', 'ギャラクシー'], ['gopro', 'ゴープロ'], ['coolpix', 'クールピクス'], ['powershot', 'パワーショット'], ['lumix', 'ルミックス'], ['eos', 'イオス'], ['gfx', 'ジーエフエックス'], ['osmo', 'オズモ'], ['mavic', 'マビック ドローン'], ['xiaomi', 'シャオミ']];
 const BRAND_KANA = {canon: 'canon キヤノン キャノン', nikon: 'nikon ニコン', sony: 'sony ソニー', fuji: 'fujifilm 富士 フジ', om: 'om system omシステム オーエム オリンパス', olympus: 'olympus オリンパス', pana: 'panasonic lumix パナソニック ルミックス', pentax: 'pentax ricoh ペンタックス リコー', leica: 'leica ライカ', sigma: 'sigma シグマ', hassel: 'hasselblad ハッセル'};
 function loadBodyDb() {
-  if (!bodyDbLoading) bodyDbLoading = loadDbScript('bodies.js?v=v1.2.4', '__BODYDB').then(d => {
+  if (!bodyDbLoading) bodyDbLoading = loadDbScript('bodies.js?v=v1.2.5', '__BODYDB').then(d => {
     BODYDB = d.rows.map(r => { const o = {}; BODYDB_COLS.forEach((k, i) => o[k] = r[i]); const raw = o.name.toLowerCase(); o.key = normQ(`${o.name} ${short(BRANDS, o.brand)} ${BRAND_KANA[o.brand] || ''} ${mountOf(o) ? short(LENS_MOUNTS, o.mount) : ''} ${BODY_KANA.filter(([en]) => raw.includes(en)).map(([, ja]) => ja).join(' ')}`); return o; });
   }).catch(() => { bodyDbFail = true; BODYDB = []; }).finally(() => { renderBodyDb(); renderBodyCand(); document.querySelectorAll('.dbn-body').forEach(e => e.textContent = dbCount(BODYDB, 850)); });
   return bodyDbLoading;
@@ -3745,7 +3765,7 @@ function renderForm(kind) {
     renderBodyDb(); renderBodyCand();
   }
   if (kind === 'body') $('bodyPriceLbl').textContent = q > 1 ? `購入価格（万円・${q}台の合計）` : '購入価格（万円）';
-  $(`${kind}Buy`).innerHTML = fieldHTML(kind, f, buyField);
+  $(`${kind}Buy`).innerHTML = fieldHTML(kind, f, buyField) + (f.buy === 'junk' ? `<div class="text-[10px] text-[color:var(--mute)] mt-1">🗑 ジャンクは価値0として診断します（金額は手持ちリストの購入額にだけ残ります）。${kind === 'lens' ? '本数' : '台数'}・役・イベントには数えます</div>` : '');
   const pv = $(`${kind}Price`).value;
   const rf = refPriceOf(kind, f);
   $(`${kind}QPrice`).innerHTML = (rf ? `<div class="w-full text-[11px] text-[color:var(--mute)] flex flex-wrap items-center gap-1.5 mb-0.5">💡 参考：発売時の新品 <b class="text-[color:var(--brass2)]">${Math.round(rf.ref * 10000).toLocaleString()}円</b>（${rf.refy}年・${rf.refk === '直販' ? 'メーカー直販' : rf.refk === '定価' ? 'メーカー希望小売価格' : '店頭予想'}・税込）
@@ -3786,8 +3806,8 @@ function rowHTML(kind, it) {
   const L = LEDGER[kind];
   const w = rankW(it.rank);
   const sub = kind === 'lens'
-    ? (w === null ? '計算対象外' : `稼働 ${f1(it.price * w)}万`)
-    : (it.rank === 'sold' ? '計算対象外' : 'B_totalに算入');
+    ? (w === null ? '計算対象外' : it.buy === 'junk' ? 'ジャンク・価値0' : `稼働 ${f1(it.price * w)}万`)
+    : (it.rank === 'sold' ? '計算対象外' : it.buy === 'junk' ? 'ジャンク・価値0' : 'B_totalに算入');
   return `<div class="ledger-row p-3 ${it.rank === 'sold' ? 'sold' : ''}">
     <div class="flex items-start justify-between gap-2">
       <div class="min-w-0">
@@ -5420,6 +5440,10 @@ function grFx(b) {
 }
 /* 更新履歴。t: new=追加 chg=変更 fix=修正 secret=伏字のイベント・役。本文の〔…〕は伏字になる（中の文字は表示しない） */
 const CHANGELOG = [
+  {v: 'v1.2.5', d: '2026-12-16', items: [
+    ['new', '購入スタイルに「ジャンク」を追加。診断上の価値は0として計算し、台数・本数には数えます'],
+    ['secret', 'ジャンクにまつわる〔新しい役〕を追加'],
+  ]},
   {v: 'v1.2.4', d: '2026-12-16', items: [
     ['new', 'ボディ・レンズの追加で、稼働ランク「売却済み」を選べるように（手放した機材を最初から記録できる）'],
     ['chg', '「これまでに手放したレンズ」の本数欄を廃止。以前に入力した本数はそのまま数え、減らすことだけできます'],
@@ -6746,7 +6770,7 @@ function renderCollection() {
   </div>
   <div class="cv-paper">
     <h1>機材台帳 — 手持ちリスト</h1>
-    <div class="cv-sub">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 現在${firstYm ? `　／　記録の始まり：${ymJa(firstYm)}` : ''}　／　カメラ機材SN比診断 v1.2.4</div>
+    <div class="cv-sub">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 現在${firstYm ? `　／　記録の始まり：${ymJa(firstYm)}` : ''}　／　カメラ機材SN比診断 v1.2.5</div>
     <div class="cv-stats">
       <div class="cv-stat"><span>現役ボディ</span><b>${sum(curB, it => qtyOf(it))}台</b><span>${f1(sum(curB, it => it.price))}万円</span></div>
       <div class="cv-stat"><span>現役レンズ</span><b>${curL.length}本</b><span>${f1(sum(curL, it => it.price))}万円</span></div>
