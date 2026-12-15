@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>カメラ機材SN比診断 v1.2.2 — 実質L/B比＆機材役カルテ</title>
+<title>カメラ機材SN比診断 v1.2.3 — 実質L/B比＆機材役カルテ</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -886,7 +886,7 @@ body.view-list { background: #ecebe6 !important; }
 <header class="max-w-7xl mx-auto px-4 pt-6 pb-4">
   <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
     <div>
-      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <button type="button" data-clog class="text-[color:var(--red2)] underline decoration-dotted underline-offset-2" title="更新履歴を見る">v1.2.2</button></div>
+      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <button type="button" data-clog class="text-[color:var(--red2)] underline decoration-dotted underline-offset-2" title="更新履歴を見る">v1.2.3</button></div>
       <h1 class="serif text-2xl md:text-4xl font-black leading-tight">
         カメラ機材<span class="text-[color:var(--red2)]">SN比</span>診断
       </h1>
@@ -1246,7 +1246,7 @@ body.view-list { background: #ecebe6 !important; }
   <div class="redline max-w-xs mx-auto mb-4 opacity-60"></div>
   <div>※入力データはお使いのブラウザ内（localStorage）にのみ保存され、外部サーバーには送信されません。</div>
   <div>※アクセス数の集計に <a href="https://www.goatcounter.com/" target="_blank" rel="noopener" class="underline">GoatCounter</a> を使用しています（Cookieなし・個人を特定する情報は収集しません）。</div>
-  <div>カメラ機材SN比診断 v1.2.2 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
+  <div>カメラ機材SN比診断 v1.2.3 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
   <div><button type="button" data-clog class="underline text-[color:var(--brass2)]">📜 更新履歴</button></div>
 </footer>
 <div id="clogModal" class="clog-ov hidden" role="dialog" aria-modal="true" aria-labelledby="clogTitle">
@@ -3366,7 +3366,7 @@ function buildShareText(m) {
   const [g] = gradeOf(m.total);
   const yk = !feat('fuda') ? null   // 花札解放前は役名（煽りを含む）を出さない
     : m.confiscated ? `🔴 全役没収（ライカにより本来${m.confiscated.length}役）` : m.yaku.length ? m.yaku.map(y => y.name).join('／') : 'なし（ノーゲーム）';
-  return `【カメラ機材SN比診断 v1.2.2】
+  return `【カメラ機材SN比診断 v1.2.3】
 タイプ：${m.type.name}
 総合スコア：${Math.round(m.total)}点（${g}ランク）
 実質L/B比：${f2(m.eff)}（名目 ${f2(m.ratio)}）
@@ -3464,7 +3464,7 @@ function loadDbScript(src, gvar) {
   });
 }
 function loadLensDb() {
-  if (!lensDbLoading) lensDbLoading = loadDbScript('lenses.js?v=v1.2.2', '__LENSDB').then(d => {
+  if (!lensDbLoading) lensDbLoading = loadDbScript('lenses.js?v=v1.2.3', '__LENSDB').then(d => {
     LENSDB = d.rows.map(r => { const o = {}; LENSDB_COLS.forEach((k, i) => o[k] = r[i]); const raw = `${o.name} ${o.brand}`.toLowerCase(); o.key = normQ(`${o.name} ${o.brand} ${makerJa(o.brand)} ${short(LENS_MOUNTS, o.mount)} ${LENS_KANA.filter(([en]) => raw.includes(en)).map(([, ja]) => ja).join(' ')}`); return o; });
   }).catch(() => { lensDbFail = true; LENSDB = []; }).finally(() => { renderLensDb(); renderLensCand(); document.querySelectorAll('.dbn-lens').forEach(e => e.textContent = dbCount(LENSDB, 1750)); });
   return lensDbLoading;
@@ -3477,19 +3477,35 @@ function lensDbHits(q) {
     .sort((a, b) => (bm.has(b.mount) - bm.has(a.mount)) || a.name.length - b.name.length).slice(0, 30);
 }
 /* 文字を打たなくても選べる：メーカーのチップ → そのメーカーの一覧（方式・マウントごとに見出し） */
-function dbBrowseHTML(db, cur, brandList, brandLabel, groupOf, itemHTML, attr, mainN = 12) {
+function dbBrowseHTML(db, cur, brandList, brandLabel, groupOf, itemHTML, attr, mainN = 12, curG = null, subOf = null, curS = null) {
   const chip = b => `<button type="button" class="chip !py-0.5 !px-2 !text-[11px] ${cur === b ? 'on' : ''}" data-${attr}="${esc(b)}">${brandBadge(b)}${esc(brandLabel(b))}</button>`;
   const main = brandList.slice(0, mainN), rest = brandList.slice(mainN);
   const chips = main.map(chip).join('') + (rest.length ? `<details class="w-full mt-1" ${rest.includes(cur) ? 'open' : ''}><summary class="text-[11px] text-[color:var(--brass2)] cursor-pointer select-none">📚 ほかのメーカー（${rest.length}社）</summary><div class="flex flex-wrap gap-1 mt-1">${rest.map(chip).join('')}</div></details>` : '');
   let list = '';
   if (cur) {
     const groups = new Map();
-    db.forEach((o, i) => { if (o.brand !== cur) return; const g = groupOf(o); if (!groups.has(g)) groups.set(g, []); groups.get(g).push(itemHTML(o, i)); });
-    list = `<div class="flex flex-col gap-1 max-h-80 overflow-y-auto mt-2 pr-1">${[...groups].map(([g, a]) => `<div class="text-[10px] text-[color:var(--brass2)] mt-1.5 mb-0.5">— ${esc(g)}（${a.length}）</div>${a.join('')}`).join('')}</div>`;
+    db.forEach((o, i) => { if (o.brand !== cur) return; const g = groupOf(o); if (!groups.has(g)) groups.set(g, []); groups.get(g).push({o, h: itemHTML(o, i)}); });
+    /* 区分（マウント・方式など）が2つ以上あれば、区分ボタンで一覧を絞る。未選択なら最初の区分、「すべて」で全部 */
+    const keys = [...groups.keys()], g0 = curG === '*' ? '*' : groups.has(curG) ? curG : keys[0];
+    const gchip = (v, l) => `<button type="button" class="chip !py-0.5 !px-2 !text-[11px] ${g0 === v ? 'on' : ''}" data-${attr}g="${esc(v)}">${esc(l)}</button>`;
+    const gbar = keys.length > 1 ? `<div class="text-[10px] text-[color:var(--mute)] mt-2 mb-1">区分で絞る</div><div class="flex flex-wrap gap-1">${keys.map(g => gchip(g, `${g} ${groups.get(g).length}`)).join('')}${gchip('*', `すべて ${[...groups.values()].reduce((n, a) => n + a.length, 0)}`)}</div>` : '';
+    let shown = keys.length > 1 && g0 !== '*' ? [[g0, groups.get(g0)]] : [...groups];
+    /* もう1段（レンズならズーム／単焦点）。表示中の区分に両方あるときだけボタンを出す */
+    let sbar = '';
+    if (subOf) {
+      const all = shown.flatMap(([, a]) => a), sc = {}; all.forEach(x => { const k = subOf(x.o); sc[k] = (sc[k] || 0) + 1; });
+      const sk = Object.keys(sc), s0 = sk.includes(curS) ? curS : '*';
+      if (sk.length > 1) {
+        const schip = (v, l) => `<button type="button" class="chip !py-0.5 !px-2 !text-[11px] ${s0 === v ? 'on' : ''}" data-${attr}s="${esc(v)}">${esc(l)}</button>`;
+        sbar = `<div class="flex flex-wrap gap-1 mt-1.5">${schip('*', `ぜんぶ ${all.length}`)}${sk.map(k => schip(k, `${k} ${sc[k]}`)).join('')}</div>`;
+        if (s0 !== '*') shown = shown.map(([g, a]) => [g, a.filter(x => subOf(x.o) === s0)]).filter(([, a]) => a.length);
+      }
+    }
+    list = `${gbar}${sbar}<div class="flex flex-col gap-1 max-h-80 overflow-y-auto mt-2 pr-1">${shown.map(([g, a]) => `<div class="text-[10px] text-[color:var(--brass2)] mt-1.5 mb-0.5">— ${esc(g)}（${a.length}）</div>${a.map(x => x.h).join('')}`).join('')}</div>`;
   }
   return `<div class="text-[11px] text-[color:var(--mute)] mb-1">${cur ? 'メーカーを選び直すか、下の一覧から選んでください' : '↓ メーカーを選ぶと一覧が出ます'}</div><div class="flex flex-wrap gap-1">${chips}</div>${list}`;
 }
-let lensBrowse = null, bodyBrowse = null;
+let lensBrowse = null, bodyBrowse = null, lensBrowseG = null, bodyBrowseG = null, lensBrowseS = null;   // メーカーと、その中の区分
 function renderLensDb() {
   const box = $('lensDbResults'); if (!box) return;
   if (!LENSDB) { box.innerHTML = '<div class="text-[11px] text-[color:var(--mute)]">型番リストを読み込み中…</div>'; loadLensDb(); return; }
@@ -3498,7 +3514,7 @@ function renderLensDb() {
     const cnt = {}; LENSDB.forEach(o => { cnt[o.brand] = (cnt[o.brand] || 0) + 1; });
     const brands = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]);
     box.innerHTML = dbBrowseHTML(LENSDB, lensBrowse, brands, b => `${makerJa(b)} ${cnt[b]}`, o => short(LENS_MOUNTS, o.mount) + (o.fmt !== 'ff' ? '・' + short(LENS_FMTS, o.fmt) : ''),
-      (o, i) => `<button type="button" class="chip tpl !text-left !justify-start" data-lensdb="${i}"><b>${esc(o.name)}</b></button>`, 'lbrowse', 14);
+      (o, i) => `<button type="button" class="chip tpl !text-left !justify-start" data-lensdb="${i}"><b>${esc(o.name)}</b></button>`, 'lbrowse', 14, lensBrowseG, o => isZoomType(o.type) ? 'ズーム' : '単焦点', lensBrowseS);
     return;
   }
   const hits = lensDbHits(lensQ);
@@ -3524,7 +3540,7 @@ const BODYDB_COLS = ['name', 'brand', 'mount', 'grade', 'system', 'sensor', 'fil
 const BODY_KANA = [['instax', 'チェキ インスタックス'], ['iphone', 'アイフォン'], ['pixel', 'ピクセル'], ['galaxy', 'ギャラクシー'], ['gopro', 'ゴープロ'], ['coolpix', 'クールピクス'], ['powershot', 'パワーショット'], ['lumix', 'ルミックス'], ['eos', 'イオス'], ['gfx', 'ジーエフエックス'], ['osmo', 'オズモ'], ['mavic', 'マビック ドローン'], ['xiaomi', 'シャオミ']];
 const BRAND_KANA = {canon: 'canon キヤノン キャノン', nikon: 'nikon ニコン', sony: 'sony ソニー', fuji: 'fujifilm 富士 フジ', om: 'om system omシステム オーエム オリンパス', olympus: 'olympus オリンパス', pana: 'panasonic lumix パナソニック ルミックス', pentax: 'pentax ricoh ペンタックス リコー', leica: 'leica ライカ', sigma: 'sigma シグマ', hassel: 'hasselblad ハッセル'};
 function loadBodyDb() {
-  if (!bodyDbLoading) bodyDbLoading = loadDbScript('bodies.js?v=v1.2.2', '__BODYDB').then(d => {
+  if (!bodyDbLoading) bodyDbLoading = loadDbScript('bodies.js?v=v1.2.3', '__BODYDB').then(d => {
     BODYDB = d.rows.map(r => { const o = {}; BODYDB_COLS.forEach((k, i) => o[k] = r[i]); const raw = o.name.toLowerCase(); o.key = normQ(`${o.name} ${short(BRANDS, o.brand)} ${BRAND_KANA[o.brand] || ''} ${mountOf(o) ? short(LENS_MOUNTS, o.mount) : ''} ${BODY_KANA.filter(([en]) => raw.includes(en)).map(([, ja]) => ja).join(' ')}`); return o; });
   }).catch(() => { bodyDbFail = true; BODYDB = []; }).finally(() => { renderBodyDb(); renderBodyCand(); document.querySelectorAll('.dbn-body').forEach(e => e.textContent = dbCount(BODYDB, 850)); });
   return bodyDbLoading;
@@ -3540,7 +3556,7 @@ function renderBodyDb() {
     const brands = BRANDS.map(b => b.v).filter(v => cnt[v]);
     box.innerHTML = dbBrowseHTML(BODYDB, bodyBrowse, brands, b => `${short(BRANDS, b)} ${cnt[b]}`,
       o => `${short(SYSTEMS, o.system)}・${o.grade === 'film' ? short(FILM_FORMATS, o.film) : short(SENSORS, o.sensor)}`,
-      (o, i) => `<button type="button" class="chip tpl !text-left !justify-start" data-bodydb="${i}"><b>${esc(o.name)}</b>${mountOf(o) ? ` <span class="opacity-60 text-[10px]">${esc(short(LENS_MOUNTS, o.mount))}</span>` : ''}</button>`, 'bbrowse', BRANDS.filter(b => b.g === 'main' && cnt[b.v]).length);
+      (o, i) => `<button type="button" class="chip tpl !text-left !justify-start" data-bodydb="${i}"><b>${esc(o.name)}</b>${mountOf(o) ? ` <span class="opacity-60 text-[10px]">${esc(short(LENS_MOUNTS, o.mount))}</span>` : ''}</button>`, 'bbrowse', BRANDS.filter(b => b.g === 'main' && cnt[b.v]).length, bodyBrowseG);
     return;
   }
   const toks = bodyQ.normalize('NFKC').toLowerCase().split(/\s+/).map(normQ).filter(Boolean);
@@ -3732,7 +3748,7 @@ function renderForm(kind) {
   $(`${kind}Buy`).innerHTML = fieldHTML(kind, f, buyField);
   const pv = $(`${kind}Price`).value;
   const rf = refPriceOf(kind, f);
-  $(`${kind}QPrice`).innerHTML = (rf ? `<div class="w-full text-[11px] text-[color:var(--mute)] flex flex-wrap items-center gap-1.5 mb-0.5">💡 参考：発売時の新品 <b class="text-[color:var(--brass2)]">${Math.round(rf.ref * 10000).toLocaleString()}円</b>（${rf.refy}年・${rf.refk === '直販' ? 'メーカー直販' : '店頭予想'}・税込）
+  $(`${kind}QPrice`).innerHTML = (rf ? `<div class="w-full text-[11px] text-[color:var(--mute)] flex flex-wrap items-center gap-1.5 mb-0.5">💡 参考：発売時の新品 <b class="text-[color:var(--brass2)]">${Math.round(rf.ref * 10000).toLocaleString()}円</b>（${rf.refy}年・${rf.refk === '直販' ? 'メーカー直販' : rf.refk === '定価' ? 'メーカー希望小売価格' : '店頭予想'}・税込）
       <button type="button" class="chip !py-0.5 !px-2 !text-[11px]" data-qprice="${kind}:${rf.ref}">この金額を入れる</button></div>` : '') + QUICK_PRICES[kind].map(v =>
     `<button type="button" class="chip !py-0.5 !px-2 !text-[11px] ${pv !== '' && Number(pv) === v ? 'on' : ''}" data-qprice="${kind}:${v}">${v}万</button>`).join('')
     + `<span class="w-full"></span>` + PRICE_STEPS.map(d => `<button type="button" class="chip !py-0.5 !px-2.5 !text-[11px] tabular-nums ${d > 0 ? '' : 'opacity-80'}" data-padj="${kind}:${d}">${d > 0 ? '＋' : '−'}${Math.abs(d)}万</button>`).join('');
@@ -5401,6 +5417,11 @@ function grFx(b) {
 }
 /* 更新履歴。t: new=追加 chg=変更 fix=修正 secret=伏字のイベント・役。本文の〔…〕は伏字になる（中の文字は表示しない） */
 const CHANGELOG = [
+  {v: 'v1.2.3', d: '2026-12-16', items: [
+    ['new', 'レンズにも参考の新品価格（発売時・税込）を表示。まずは人気レンズ16本。メーカー希望小売価格の区分も追加'],
+    ['new', 'メーカーを選んだあとの一覧を、区分（マウント・方式など）のボタンで絞れるように（レンズ・ボディ共通）'],
+    ['new', 'レンズの一覧を、さらに「ズーム／単焦点」で絞れるように'],
+  ]},
   {v: 'v1.2.2', d: '2026-12-16', items: [
     ['chg', 'メーカーの「OM／オリンパス」を「オリンパス」と「OM SYSTEM」に分けました。登録済みの機材は、機種名から自動で振り分けます'],
     ['new', '型番リストに OM SYSTEM PEN（2026年）を追加'],
@@ -6153,8 +6174,11 @@ document.addEventListener('click', e => {
   if (ds.del) { const [k, id] = ds.del.split(':'); deleteItem(k, id, t); return; }
   if (ds.padj) { sePlay.pashi(); const [k, d] = ds.padj.split(':'); const el = $(`${k}Price`); const v = Math.max(0, Math.round(((Number(el.value) || 0) + Number(d)) * 10) / 10); el.value = v; renderForm(k); return; }
   if (ds.qprice) { sePlay.pashi(); const [k, v] = ds.qprice.split(':'); $(`${k}Price`).value = v; renderForm(k); return; }
-  if (ds.bbrowse !== undefined) { sePlay.pashi(); bodyBrowse = bodyBrowse === ds.bbrowse ? null : ds.bbrowse; renderBodyDb(); return; }
-  if (ds.lbrowse !== undefined) { sePlay.pashi(); lensBrowse = lensBrowse === ds.lbrowse ? null : ds.lbrowse; renderLensDb(); return; }
+  if (ds.bbrowse !== undefined) { sePlay.pashi(); bodyBrowse = bodyBrowse === ds.bbrowse ? null : ds.bbrowse; bodyBrowseG = null; renderBodyDb(); return; }
+  if (ds.bbrowseg !== undefined) { sePlay.pashi(); bodyBrowseG = ds.bbrowseg; renderBodyDb(); return; }
+  if (ds.lbrowse !== undefined) { sePlay.pashi(); lensBrowse = lensBrowse === ds.lbrowse ? null : ds.lbrowse; lensBrowseG = null; renderLensDb(); return; }
+  if (ds.lbrowseg !== undefined) { sePlay.pashi(); lensBrowseG = ds.lbrowseg; renderLensDb(); return; }
+  if (ds.lbrowses !== undefined) { sePlay.pashi(); lensBrowseS = ds.lbrowses; renderLensDb(); return; }
   if (ds.bmode) { sePlay.pashi(); const f = forms.body; f.mode = ds.bmode; if (ds.bmode === 'manual') { f.model = null; f.detail = false; } renderForm('body'); return; }
   if (ds.bclear) { sePlay.pashi(); const f = forms.body; f.model = null; f.detail = false; bodyQ = ''; renderForm('body'); $('bodyDbQ') && $('bodyDbQ').focus(); return; }
   if (ds.bdetail) { sePlay.pashi(); forms.body.detail = !forms.body.detail; renderForm('body'); return; }
@@ -6714,7 +6738,7 @@ function renderCollection() {
   </div>
   <div class="cv-paper">
     <h1>機材台帳 — 手持ちリスト</h1>
-    <div class="cv-sub">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 現在${firstYm ? `　／　記録の始まり：${ymJa(firstYm)}` : ''}　／　カメラ機材SN比診断 v1.2.2</div>
+    <div class="cv-sub">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 現在${firstYm ? `　／　記録の始まり：${ymJa(firstYm)}` : ''}　／　カメラ機材SN比診断 v1.2.3</div>
     <div class="cv-stats">
       <div class="cv-stat"><span>現役ボディ</span><b>${sum(curB, it => qtyOf(it))}台</b><span>${f1(sum(curB, it => it.price))}万円</span></div>
       <div class="cv-stat"><span>現役レンズ</span><b>${curL.length}本</b><span>${f1(sum(curL, it => it.price))}万円</span></div>
