@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>カメラ機材SN比診断 v1.2.16 — 実質L/B比＆機材役カルテ</title>
+<title>カメラ機材SN比診断 v1.2.17 — 実質L/B比＆機材役カルテ</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1117,7 +1117,7 @@ body.view-list { background: #ecebe6 !important; }
 <header class="max-w-7xl mx-auto px-4 pt-6 pb-4">
   <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
     <div>
-      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <button type="button" data-clog class="text-[color:var(--red2)] underline decoration-dotted underline-offset-2" title="更新履歴を見る">v1.2.16</button></div>
+      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <button type="button" data-clog class="text-[color:var(--red2)] underline decoration-dotted underline-offset-2" title="更新履歴を見る">v1.2.17</button></div>
       <h1 class="serif text-2xl md:text-4xl font-black leading-tight">
         カメラ機材<span class="text-[color:var(--red2)]">SN比</span>診断
       </h1>
@@ -1463,7 +1463,7 @@ body.view-list { background: #ecebe6 !important; }
   <div class="redline max-w-xs mx-auto mb-4 opacity-60"></div>
   <div>※入力データはお使いのブラウザ内（localStorage）にのみ保存され、外部サーバーには送信されません。</div>
   <div>※アクセス数の集計に <a href="https://www.goatcounter.com/" target="_blank" rel="noopener" class="underline">GoatCounter</a> を使用しています（Cookieなし・個人を特定する情報は収集しません）。</div>
-  <div>カメラ機材SN比診断 v1.2.16 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
+  <div>カメラ機材SN比診断 v1.2.17 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
   <div><button type="button" data-clog class="underline text-[color:var(--brass2)]">📜 更新履歴</button></div>
 </footer>
 <div id="clogModal" class="clog-ov hidden" role="dialog" aria-modal="true" aria-labelledby="clogTitle">
@@ -2013,6 +2013,7 @@ const LENS_MOUNTS = [
   {v:'nikon_s',  g:'nikon', m:['nikon'], l:'ニコンS（レンジファインダー）', s:'ニコンS', dead:1},
   {v:'nikon_f',  g:'nikon', m:['nikon'], l:'ニコンF（Ai・AF・AF-S含む）', s:'ニコンF'},
   {v:'nikon_1',  g:'nikon', m:['nikon'], l:'ニコン1', s:'ニコン1', dead:1},
+  {v:'nikonos',  g:'nikon', m:['nikon'], l:'ニコノス（水中カメラ）', s:'ニコノス', dead:1},
   {v:'nikon_z',  g:'nikon', m:['nikon'], l:'ニコンZ', s:'ニコンZ'},
   // ソニー／ミノルタ
   {v:'minolta_sr', g:'sony', m:['minolta'], l:'ミノルタSR（MC／MD）', s:'ミノルタMD', dead:1},
@@ -2028,7 +2029,7 @@ const LENS_MOUNTS = [
   {v:'om',       g:'om', m:['om', 'olympus'], l:'OMマウント（フィルム）', s:'OM', dead:1},
   {v:'penf',     g:'om', m:['om', 'olympus'], l:'ペンF（ハーフ判一眼）', s:'ペンF', dead:1},
   {v:'ft',       g:'om', m:['om', 'olympus', 'pana', 'sigma', 'leica'], l:'フォーサーズ', s:'フォーサーズ', dead:1},
-  {v:'mft',      g:'om', m:['om', 'olympus', 'pana', 'yi'], l:'マイクロフォーサーズ', s:'MFT'},
+  {v:'mft',      g:'om', m:['om', 'olympus', 'pana', 'yi', 'kodak'], l:'マイクロフォーサーズ', s:'MFT'},
   // ペンタックス
   {v:'pk',       g:'pentax', m:['pentax', 'chinon'], l:'ペンタックスK', s:'Kマウント'},
   {v:'pq',       g:'pentax', m:['pentax'], l:'ペンタックスQ', s:'Qマウント', dead:1},
@@ -3848,7 +3849,7 @@ function buildShareText(m) {
   const [g] = gradeOf(m.total);
   const yk = !feat('fuda') ? null   // 花札解放前は役名（煽りを含む）を出さない
     : m.confiscated ? `🔴 全役没収（ライカにより本来${m.confiscated.length}役）` : m.yaku.length ? m.yaku.map(y => y.name).join('／') : 'なし（ノーゲーム）';
-  return `【カメラ機材SN比診断 v1.2.16】
+  return `【カメラ機材SN比診断 v1.2.17】
 タイプ：${m.type.name}
 総合スコア：${Math.round(m.total)}点（${g}ランク）
 実質L/B比：${f2(m.eff)}（名目 ${f2(m.ratio)}）
@@ -3973,7 +3974,7 @@ function loadDbScript(src, gvar) {
   });
 }
 function loadLensDb() {
-  if (!lensDbLoading) lensDbLoading = loadDbScript('lenses.js?v=v1.2.16', '__LENSDB').then(d => {
+  if (!lensDbLoading) lensDbLoading = loadDbScript('lenses.js?v=v1.2.17', '__LENSDB').then(d => {
     LENSDB = d.rows.map(r => { const o = {}; LENSDB_COLS.forEach((k, i) => o[k] = r[i]); const raw = `${o.name} ${o.brand}`.toLowerCase(); o.key = normQ(`${o.name} ${o.brand} ${makerJa(o.brand)} ${short(LENS_MOUNTS, o.mount)} ${LENS_KANA.filter(([en]) => raw.includes(en)).map(([, ja]) => ja).join(' ')}`); return o; });
   }).catch(() => { lensDbFail = true; LENSDB = []; }).finally(() => { renderLensDb(); renderLensCand(); document.querySelectorAll('.dbn-lens').forEach(e => e.textContent = dbCount(LENSDB, 1750)); });
   return lensDbLoading;
@@ -4049,7 +4050,7 @@ const BODYDB_COLS = ['name', 'brand', 'mount', 'grade', 'system', 'sensor', 'fil
 const BODY_KANA = [['instax', 'チェキ インスタックス'], ['iphone', 'アイフォン'], ['pixel', 'ピクセル'], ['galaxy', 'ギャラクシー'], ['gopro', 'ゴープロ'], ['coolpix', 'クールピクス'], ['powershot', 'パワーショット'], ['lumix', 'ルミックス'], ['eos', 'イオス'], ['gfx', 'ジーエフエックス'], ['osmo', 'オズモ'], ['mavic', 'マビック ドローン'], ['xiaomi', 'シャオミ'], ['yi m1', 'シャオイー シャオミ xiaoyi']];
 const BRAND_KANA = {canon: 'canon キヤノン キャノン', nikon: 'nikon ニコン', sony: 'sony ソニー', fuji: 'fujifilm 富士 フジ', om: 'om system omシステム オーエム オリンパス', olympus: 'olympus オリンパス', pana: 'panasonic lumix パナソニック ルミックス', pentax: 'pentax ricoh ペンタックス リコー', leica: 'leica ライカ', sigma: 'sigma シグマ', hassel: 'hasselblad ハッセル'};
 function loadBodyDb() {
-  if (!bodyDbLoading) bodyDbLoading = loadDbScript('bodies.js?v=v1.2.16', '__BODYDB').then(d => {
+  if (!bodyDbLoading) bodyDbLoading = loadDbScript('bodies.js?v=v1.2.17', '__BODYDB').then(d => {
     BODYDB = d.rows.map(r => { const o = {}; BODYDB_COLS.forEach((k, i) => o[k] = r[i]); const raw = o.name.toLowerCase(); o.key = normQ(`${o.name} ${short(BRANDS, o.brand)} ${BRAND_KANA[o.brand] || ''} ${mountOf(o) ? short(LENS_MOUNTS, o.mount) : ''} ${BODY_KANA.filter(([en]) => raw.includes(en)).map(([, ja]) => ja).join(' ')}`); return o; });
   }).catch(() => { bodyDbFail = true; BODYDB = []; }).finally(() => { renderBodyDb(); renderBodyCand(); document.querySelectorAll('.dbn-body').forEach(e => e.textContent = dbCount(BODYDB, 850)); });
   return bodyDbLoading;
@@ -4074,14 +4075,20 @@ function renderBodyDb() {
   box.innerHTML = hits.length ? `<div class="flex flex-col gap-1 max-h-72 overflow-y-auto">${hits.map(o => `<button type="button" class="chip tpl !text-left !justify-start" data-bodydb="${BODYDB.indexOf(o)}"><b>${esc(o.name)}</b> <span class="opacity-60 text-[10px]">${esc(bodyOptTags(o))}</span></button>`).join('')}</div>`
     : `<div class="text-[11px] text-[color:var(--mute)]">見つかりません。「その他のボディ」で入力できます。<button type="button" class="underline text-[color:var(--brass2)] ml-1" data-dbreq="body">📮 リストへの追加をリクエスト</button></div>`;
 }
+/* 一覧で調べがつかなかった値（空欄）＝利用者に選んでもらう項目 */
+const BODY_ASK = [['sensor', 'センサーサイズ'], ['pixel', '画素数クラス']];
+const bodyMissing = f => isFilmF(f) ? [] : BODY_ASK.filter(([k]) => !f[k]).map(([, l]) => l);
 function applyBodyDb(o) {
   const f = forms.body;
   Object.assign(f, {mode: 'db', model: o.name, detail: false, brand: o.brand, mount: o.mount, grade: o.grade, system: o.system, sensor: o.sensor, pixel: o.pixel, cdkind: o.cdkind || 'normal'});
   if (o.film) f.film = o.film;
   if (o.brand === 'leica') f.leica = true;
+  const miss = bodyMissing(f);
+  if (miss.length) f.detail = true;   // 調べがつかなかった項目があれば入力欄を開く
   $('bodyName').value = o.name;
   bodyQ = '';
   renderForm('body');
+  if (miss.length) { toast(`「${o.name}」の${miss.join('・')}は調べがつきませんでした。お手持ちの機種に合わせて選んでください`); const el = $('bodyAsk'); el && el.scrollIntoView({behavior: 'smooth', block: 'center'}); return; }
   if (!f.editingId && $('bodyPrice').value === '') { $('bodyPrice').scrollIntoView({behavior: 'smooth', block: 'center'}); $('bodyPrice').focus({preventScroll: true}); }
   toast(f.editingId ? `「${o.name}」に更新。価格・稼働はそのまま。保存を押してください` : `「${o.name}」をセット。価格を入れて追加（価格は自己申告）`);
 }
@@ -4246,8 +4253,10 @@ function renderForm(kind) {
   } else {
     const showChips = f.mode === 'manual' || f.detail;
     const req = fields.filter(fd => !BODY_OPT.includes(fd.k)), opt = fields.filter(fd => BODY_OPT.includes(fd.k));
-    const optOpen = f.detail || brandOf(f) || (f.pixel && f.pixel !== 'std');
+    const optOpen = f.detail || brandOf(f) || (f.pixel && f.pixel !== 'std') || !f.pixel;
+    const miss = bodyMissing(f);
     $(`${kind}Fields`).innerHTML = (showChips ? `<div class="text-[11px] text-[color:var(--brass2)]">${f.mode === 'manual' ? '✍ 一覧にないボディ：診断に必要な項目だけ選んでください' : '✎ 機種から入った値を直せます'}</div>`
+      + (miss.length ? `<div id="bodyAsk" class="tplbox text-[11px] text-[color:var(--red2)]">🔍 この機種の<b>${miss.join('・')}</b>は調べがつきませんでした。お手持ちの機種に合わせて選んでください（選ぶと追加できます）</div>` : '')
       + req.map(fd => fieldHTML(kind, f, fd)).join('')
       + `<details class="tplbox" ${optOpen ? 'open' : ''}><summary class="text-xs text-[color:var(--brass2)] cursor-pointer select-none">任意：メーカー・マウント・画素数（役が増えます）</summary>
         <div class="space-y-3 mt-2">${opt.map(fd => fieldHTML(kind, f, fd)).join('')}${lei}</div></details>` : '');
@@ -4268,12 +4277,13 @@ function renderForm(kind) {
     `<button type="button" class="chip rk r-${r.v} ${f.rank === r.v ? 'on' : ''}" data-group="f:${kind}:rank" data-val="${r.v}">${r.l}${kind === 'lens' && r.w !== null ? `<span class="opacity-60 ml-1">${r.w.toFixed(1)}</span>` : ''}</button>`).join('');
   const nm = $(`${kind}Name`).value.trim() || autoName(kind, f, f.editingId);
   const needModel = f.mode === 'db' && !f.model;
-  const ok = pv !== '' && isFinite(Number(pv)) && Number(pv) >= 0 && !needModel;
+  const missF = kind === 'body' ? bodyMissing(f) : [];
+  const ok = pv !== '' && isFinite(Number(pv)) && Number(pv) >= 0 && !needModel && !missF.length;
   $(`${kind}Nav`).innerHTML = `<div class="w-full space-y-1.5">
     <button type="button" data-submit="${kind}" id="${kind}Submit" class="btn btn-brass w-full ${ok ? '' : 'opacity-60'}">${editing ? '✓ 変更を保存' : `＋ ${L.noun}を台帳に追加`}</button>
     <div class="text-[11px] text-center ${ok ? 'text-[color:var(--mute)]' : 'text-[color:var(--red2)]'}">${ok
       ? `「${esc(nm)}」${q > 1 ? `×${q}台 ` : ''}${f1(Number(pv))}万円・${esc(label(RANKS, f.rank))}・${esc(short(STYLES, f.buy || 'new'))}`
-      : needModel ? (kind === 'lens' ? '↑ 型番を選ぶか、「その他のレンズ」に切り替えてください' : '↑ 機種を選ぶか、「その他のボディ」に切り替えてください') : '↑ 購入価格を入れると追加できます'}</div></div>`;
+      : missF.length ? `↑ ${missF.join('・')}を選んでください（この機種は調べがつきませんでした）` : needModel ? (kind === 'lens' ? '↑ 型番を選ぶか、「その他のレンズ」に切り替えてください' : '↑ 機種を選ぶか、「その他のボディ」に切り替えてください') : '↑ 購入価格を入れると追加できます'}</div></div>`;
   $(`${kind}FormTitle`).textContent = editing ? `✎ ${L.noun}を編集中` : `新しい${L.noun}を追加`;
   $(`${kind}Cancel`).classList.toggle('hidden', !editing);
   $(`${kind}Name`).placeholder = `空欄なら自動命名（${autoName(kind, f, f.editingId)}）`;
@@ -4590,6 +4600,8 @@ function resetForm(kind) {
 function submitForm(kind) {
   const L = LEDGER[kind], f = forms[kind];
   if (f.mode === 'db' && !f.model) { toast(kind === 'lens' ? '型番を選ぶか、「その他のレンズ」に切り替えてください' : '機種を選ぶか、「その他のボディ」に切り替えてください'); const qi = $(kind === 'lens' ? 'lensDbQ' : 'bodyDbQ'); qi && qi.focus(); return; }
+  const missS = kind === 'body' ? bodyMissing(f) : [];
+  if (missS.length) { toast(`${missS.join('・')}を選んでください（この機種は調べがつきませんでした）`); const el = $('bodyAsk'); el && el.scrollIntoView({behavior: 'smooth', block: 'center'}); return; }
   const pv = $(`${kind}Price`).value;
   const price = Number(pv);
   if (pv === '' || !isFinite(price) || price < 0) { toast('購入価格（万円）を入力してください'); $(`${kind}Price`).scrollIntoView({behavior: 'smooth', block: 'center'}); $(`${kind}Price`).focus({preventScroll: true}); return; }
@@ -6188,6 +6200,14 @@ function grFx(b) {
 }
 /* 更新履歴。t: new=追加 chg=変更 fix=修正 secret=伏字のイベント・役。本文の〔…〕は伏字になる（中の文字は表示しない） */
 const CHANGELOG = [
+  {v: 'v1.2.17', d: '2026-12-16', items: [
+    ['new', 'コンデジを大幅拡充：キヤノン PowerShot G・S・Pro・D（防水）と IXY DIGITAL、ニコン COOLPIX（旧機種・P・B・AW・W300 など）、ソニー サイバーショット（F・P・T・W・H・HX・QX）とマビカ、カシオ エクシリム（初代 EX-S1・ZR・TRYX・EX-100 など）'],
+    ['new', '水中カメラを追加：ニコノス（初代〜V・RS。マウント「ニコノス」を新設）、オリンパス Tough TG-1〜TG-6、富士 FinePix XP'],
+    ['new', 'APSフィルムカメラを追加：EOS IX Lite、ニコン プロネア・ヌビス、キヤノン IXY（APS）、ミノルタ ベクティス、コンタックス T ix、オリンパス センチュリオン など'],
+    ['new', 'ペンタックス・ミノルタ・中判（マミヤ・ハッセルブラッド・ブロニカ・ローライ・ヤシカ・コーワ・キエフ・フェーズワン・ライカS など）のボディを拡充'],
+    ['new', 'コダック PIXPRO S-1（マイクロフォーサーズ）とキットレンズを追加'],
+    ['chg', '画素数やセンサーサイズが調べきれなかった機種は、選んだときに入力欄を開いて選んでもらうように（選ぶまで追加できません）'],
+  ]},
   {v: 'v1.2.16', d: '2026-12-16', items: [
     ['new', 'パナソニックのボディを拡充：GH1〜GH3、G2〜G99II、GX1〜GX8、GF1〜GF9、GM1・GM5 など27機種'],
     ['fix', 'マイクロフォーサーズやLマウントの純正レンズが、作り手に関係なく「OM」などの決まった会社の純正として表示されていたのを修正（レンズ名と手持ちのボディから判定）'],
@@ -7702,7 +7722,7 @@ function renderCollection() {
   </div>
   <div class="cv-paper">
     <h1>機材台帳 — 手持ちリスト</h1>
-    <div class="cv-sub">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 現在${firstYm ? `　／　記録の始まり：${ymJa(firstYm)}` : ''}　／　カメラ機材SN比診断 v1.2.16</div>
+    <div class="cv-sub">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 現在${firstYm ? `　／　記録の始まり：${ymJa(firstYm)}` : ''}　／　カメラ機材SN比診断 v1.2.17</div>
     <div class="cv-stats">
       <div class="cv-stat"><span>現役ボディ</span><b>${sum(curB, it => qtyOf(it))}台</b><span>${f1(sum(curB, it => it.price))}万円</span></div>
       <div class="cv-stat"><span>現役レンズ</span><b>${curL.length}本</b><span>${f1(sum(curL, it => it.price))}万円</span></div>
