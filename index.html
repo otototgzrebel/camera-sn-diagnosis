@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>カメラ機材SN比診断 v1.2.11 — 実質L/B比＆機材役カルテ</title>
+<title>カメラ機材SN比診断 v1.2.12 — 実質L/B比＆機材役カルテ</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -857,6 +857,8 @@ body.view-list { background: #ecebe6 !important; }
   .sfx-hygro{position:fixed;right:12px;bottom:12px;z-index:7200;padding:.4rem .7rem;border-radius:10px;font-size:.75rem;
     background:rgba(16,24,30,.9);border:1px solid #4a6a7a;color:#cfe6ef;box-shadow:0 6px 18px rgba(0,0,0,.5);}
   .sfx-hygro b{font-size:1.05rem;color:#8fd3f0;margin:0 .2rem;}
+  .sfx-hygro .hy-x{margin-left:.5rem;padding:.1rem .55rem;border-radius:7px;border:1px solid #6a8a9a;background:#22323c;color:#e6f4fa;font-size:.72rem;font-weight:700;cursor:pointer;}
+  .sfx-hygro .hy-x:hover{background:#2e4552;}
   /* 五光：こいこい */
   #koikoi{position:fixed;inset:0;z-index:8800;display:none;place-items:center;background:radial-gradient(circle at 50% 45%,rgba(40,8,10,.94),rgba(0,0,0,.97));}
   #koikoi.show{display:grid;animation:ebiIn .25s ease-out;}
@@ -1034,7 +1036,7 @@ body.view-list { background: #ecebe6 !important; }
 <header class="max-w-7xl mx-auto px-4 pt-6 pb-4">
   <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
     <div>
-      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <button type="button" data-clog class="text-[color:var(--red2)] underline decoration-dotted underline-offset-2" title="更新履歴を見る">v1.2.11</button></div>
+      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <button type="button" data-clog class="text-[color:var(--red2)] underline decoration-dotted underline-offset-2" title="更新履歴を見る">v1.2.12</button></div>
       <h1 class="serif text-2xl md:text-4xl font-black leading-tight">
         カメラ機材<span class="text-[color:var(--red2)]">SN比</span>診断
       </h1>
@@ -1380,7 +1382,7 @@ body.view-list { background: #ecebe6 !important; }
   <div class="redline max-w-xs mx-auto mb-4 opacity-60"></div>
   <div>※入力データはお使いのブラウザ内（localStorage）にのみ保存され、外部サーバーには送信されません。</div>
   <div>※アクセス数の集計に <a href="https://www.goatcounter.com/" target="_blank" rel="noopener" class="underline">GoatCounter</a> を使用しています（Cookieなし・個人を特定する情報は収集しません）。</div>
-  <div>カメラ機材SN比診断 v1.2.11 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
+  <div>カメラ機材SN比診断 v1.2.12 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
   <div><button type="button" data-clog class="underline text-[color:var(--brass2)]">📜 更新履歴</button></div>
 </footer>
 <div id="clogModal" class="clog-ov hidden" role="dialog" aria-modal="true" aria-labelledby="clogTitle">
@@ -2285,6 +2287,8 @@ function normalizeMeta(r) {
   d.theme = META_THEMES.includes(r.theme) ? r.theme : 'none';
   if (r.fx && typeof r.fx === 'object') { d.fx = {}; Object.keys(r.fx).forEach(k => { if (/^[a-z0-9_]{1,30}$/.test(k)) d.fx[k] = Number(r.fx[k]) || Date.now(); }); }
   d.nightAlways = !!r.nightAlways; d.init = !!r.init;
+  if (r.fogOff) d.fogOff = true;
+  if (Array.isArray(r.yakuOff)) d.yakuOff = r.yakuOff.filter(k => typeof k === 'string' && /^[a-z]{1,12}$/.test(k));   // 札の種類ごとの表示OFF（読み込み直しても残す）   // 湿度の曇りを「終了」した（防湿庫の住人が5本未満になるまで）
   return d;
 }
 function loadMeta() { try { return normalizeMeta(JSON.parse(localStorage.getItem(META_KEY) || 'null')); } catch (e) { return defaultMeta(); } }
@@ -3759,7 +3763,7 @@ function buildShareText(m) {
   const [g] = gradeOf(m.total);
   const yk = !feat('fuda') ? null   // 花札解放前は役名（煽りを含む）を出さない
     : m.confiscated ? `🔴 全役没収（ライカにより本来${m.confiscated.length}役）` : m.yaku.length ? m.yaku.map(y => y.name).join('／') : 'なし（ノーゲーム）';
-  return `【カメラ機材SN比診断 v1.2.11】
+  return `【カメラ機材SN比診断 v1.2.12】
 タイプ：${m.type.name}
 総合スコア：${Math.round(m.total)}点（${g}ランク）
 実質L/B比：${f2(m.eff)}（名目 ${f2(m.ratio)}）
@@ -3856,7 +3860,7 @@ function loadDbScript(src, gvar) {
   });
 }
 function loadLensDb() {
-  if (!lensDbLoading) lensDbLoading = loadDbScript('lenses.js?v=v1.2.11', '__LENSDB').then(d => {
+  if (!lensDbLoading) lensDbLoading = loadDbScript('lenses.js?v=v1.2.12', '__LENSDB').then(d => {
     LENSDB = d.rows.map(r => { const o = {}; LENSDB_COLS.forEach((k, i) => o[k] = r[i]); const raw = `${o.name} ${o.brand}`.toLowerCase(); o.key = normQ(`${o.name} ${o.brand} ${makerJa(o.brand)} ${short(LENS_MOUNTS, o.mount)} ${LENS_KANA.filter(([en]) => raw.includes(en)).map(([, ja]) => ja).join(' ')}`); return o; });
   }).catch(() => { lensDbFail = true; LENSDB = []; }).finally(() => { renderLensDb(); renderLensCand(); document.querySelectorAll('.dbn-lens').forEach(e => e.textContent = dbCount(LENSDB, 1750)); });
   return lensDbLoading;
@@ -3932,7 +3936,7 @@ const BODYDB_COLS = ['name', 'brand', 'mount', 'grade', 'system', 'sensor', 'fil
 const BODY_KANA = [['instax', 'チェキ インスタックス'], ['iphone', 'アイフォン'], ['pixel', 'ピクセル'], ['galaxy', 'ギャラクシー'], ['gopro', 'ゴープロ'], ['coolpix', 'クールピクス'], ['powershot', 'パワーショット'], ['lumix', 'ルミックス'], ['eos', 'イオス'], ['gfx', 'ジーエフエックス'], ['osmo', 'オズモ'], ['mavic', 'マビック ドローン'], ['xiaomi', 'シャオミ']];
 const BRAND_KANA = {canon: 'canon キヤノン キャノン', nikon: 'nikon ニコン', sony: 'sony ソニー', fuji: 'fujifilm 富士 フジ', om: 'om system omシステム オーエム オリンパス', olympus: 'olympus オリンパス', pana: 'panasonic lumix パナソニック ルミックス', pentax: 'pentax ricoh ペンタックス リコー', leica: 'leica ライカ', sigma: 'sigma シグマ', hassel: 'hasselblad ハッセル'};
 function loadBodyDb() {
-  if (!bodyDbLoading) bodyDbLoading = loadDbScript('bodies.js?v=v1.2.11', '__BODYDB').then(d => {
+  if (!bodyDbLoading) bodyDbLoading = loadDbScript('bodies.js?v=v1.2.12', '__BODYDB').then(d => {
     BODYDB = d.rows.map(r => { const o = {}; BODYDB_COLS.forEach((k, i) => o[k] = r[i]); const raw = o.name.toLowerCase(); o.key = normQ(`${o.name} ${short(BRANDS, o.brand)} ${BRAND_KANA[o.brand] || ''} ${mountOf(o) ? short(LENS_MOUNTS, o.mount) : ''} ${BODY_KANA.filter(([en]) => raw.includes(en)).map(([, ja]) => ja).join(' ')}`); return o; });
   }).catch(() => { bodyDbFail = true; BODYDB = []; }).finally(() => { renderBodyDb(); renderBodyCand(); document.querySelectorAll('.dbn-body').forEach(e => e.textContent = dbCount(BODYDB, 850)); });
   return bodyDbLoading;
@@ -5461,10 +5465,14 @@ function setFog(on, enter) {
     fogResize(); fogPaint(0.2); c.classList.add('on');
     SFX.fogTimer = setInterval(() => fogPaint(0.012), 900);      // 拭いてもじわじわ曇る
     if (!hy) { hy = document.createElement('div'); hy.className = 'sfx-hygro'; document.body.appendChild(hy); }
-    hy.innerHTML = `💧 湿度<b>40%</b>RH｜防湿庫モード <span class="opacity-70">（なぞると拭けます）</span>`;
+    hy.innerHTML = `💧 湿度<b>40%</b>RH｜防湿庫モード <span class="opacity-70">（なぞると拭けます）</span><button type="button" class="hy-x" data-hyx="1" title="曇りを止めます。防湿庫の住人が5本未満になったあと、また5本以上になると再び曇ります">✕ 終了</button>`;
     if (enter) { sePlay.hum(); toast('💧 防湿庫の住人が5本以上。画面が湿度40%で曇ってきました'); }
   } else { c.classList.remove('on'); if (hy) hy.remove(); }
 }
+document.addEventListener('click', e => {   // 湿度表示の「終了」：曇りを止め、条件から外れるまで出さない
+  if (!e.target.closest('[data-hyx]')) return;
+  META.fogOff = true; saveMeta(); setFog(false); toast('💧 曇りを止めました。防湿庫の住人が5本未満になってから、また5本以上になると再び曇ります');
+});
 document.addEventListener('pointermove', e => {
   if (!SFX.fogOn) return;
   const g = $('sfxFog').getContext('2d');
@@ -5579,7 +5587,8 @@ function specialFx(m) {
   if (now.loan && !SFX.invTimer) { SFX.invTimer = setInterval(() => sendInvoice(compute()), 75000); setTimeout(() => sendInvoice(m), SFX.init ? 900 : 6000); }
   if (!now.loan && SFX.invTimer) { clearInterval(SFX.invTimer); SFX.invTimer = null; const v = document.querySelector('.invoice'); if (v) v.remove(); }
   // 湿度
-  setFog(now.fog, enter('fog'));
+  if (!now.fog && META.fogOff) { delete META.fogOff; saveMeta(); }   // 条件から外れたら「終了」を解除（また5本以上になったら曇る）
+  setFog(now.fog && !META.fogOff, enter('fog') && !META.fogOff);
   // ボディ増殖
   if (enter('multiply')) setTimeout(() => bodyMultiplyFx(m), 300);
   // 表彰式
@@ -6024,6 +6033,10 @@ function grFx(b) {
 }
 /* 更新履歴。t: new=追加 chg=変更 fix=修正 secret=伏字のイベント・役。本文の〔…〕は伏字になる（中の文字は表示しない） */
 const CHANGELOG = [
+  {v: 'v1.2.12', d: '2026-12-16', items: [
+    ['fix', '役の札の表示ON/OFFが、ページを読み直すと元に戻っていた不具合を修正'],
+    ['secret', '〔画面が曇る演出〕に「終了」ボタンを付けました'],
+  ]},
   {v: 'v1.2.11', d: '2026-12-16', items: [
     ['secret', 'メーカーにまつわる〔新しい役〕を5つ追加'],
     ['secret', '〔フィルムカメラ〕を登録すると起きるイベントを追加'],
@@ -7419,7 +7432,7 @@ function renderCollection() {
   </div>
   <div class="cv-paper">
     <h1>機材台帳 — 手持ちリスト</h1>
-    <div class="cv-sub">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 現在${firstYm ? `　／　記録の始まり：${ymJa(firstYm)}` : ''}　／　カメラ機材SN比診断 v1.2.11</div>
+    <div class="cv-sub">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 現在${firstYm ? `　／　記録の始まり：${ymJa(firstYm)}` : ''}　／　カメラ機材SN比診断 v1.2.12</div>
     <div class="cv-stats">
       <div class="cv-stat"><span>現役ボディ</span><b>${sum(curB, it => qtyOf(it))}台</b><span>${f1(sum(curB, it => it.price))}万円</span></div>
       <div class="cv-stat"><span>現役レンズ</span><b>${curL.length}本</b><span>${f1(sum(curL, it => it.price))}万円</span></div>
