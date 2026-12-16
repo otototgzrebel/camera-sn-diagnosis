@@ -4,6 +4,9 @@
 
 **▶ アプリを開く：https://otototgzrebel.github.io/camera-sn-diagnosis/**
 
+**🛠 みんなでつくる機材データベース：https://otototgzrebel.github.io/camera-sn-diagnosis/db.html**
+— 機種一覧で調べがつかなかった画素数・センサー・発売時の価格などを、出典つきで教えてください（GitHub の Issue で送信。管理者が確かめるまでは「仮」）。
+
 - 入力データはお使いのブラウザ内（localStorage）にのみ保存され、外部サーバーには送信されません。
 - 辛口モード／やさしいモードの切り替えあり。
 - 過去最深の沼深度で「沼の階層」が解放されるアンロック要素、役図鑑つき。

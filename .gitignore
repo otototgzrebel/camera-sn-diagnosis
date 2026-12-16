@@ -1,7 +1,8 @@
-# 公開するのは index.html・lenses.js・bodies.js と README のみ。原本・型番DBの元データ・プロンプトは手元管理
+# 公開するのは index.html・db.html（機材DBページの入口）・lenses.js・bodies.js と README のみ。原本・型番DBの元データ・プロンプトは手元管理
 *
 !.gitignore
 !index.html
 !lenses.js
 !README.md
 !bodies.js
+!db.html

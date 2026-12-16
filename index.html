@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>カメラ機材SN比診断 v1.2.18 — 実質L/B比＆機材役カルテ</title>
+<title>カメラ機材SN比診断 v1.2.19 — 実質L/B比＆機材役カルテ</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -501,6 +501,29 @@
 @keyframes dzOchi { 0% { opacity: 0; } 12% { opacity: 1; } 100% { opacity: 1; } }
 @keyframes dzSweep { to { transform: translateX(100%); } }
 
+/* ===== みんなでつくる機材DB（?view=db） ===== */
+body.view-db > *:not(#dbView):not(#dbFill):not(#toastBox):not(script) { display: none !important; }
+#dbView .dbv-paper { max-width: 980px; margin: 20px auto; padding: 24px 22px; background: var(--panel, #15171c); border: 1px solid #ffffff1a; border-radius: 14px; }
+#dbView h1 { font-size: 22px; font-weight: 800; letter-spacing: .06em; }
+#dbView .dbv-lead { font-size: 12.5px; line-height: 1.8; color: var(--mute); margin: 10px 0 14px; }
+#dbView .dbv-lead b { color: var(--brass2); }
+#dbView .dbv-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+#dbView .dbv-chip, #dbView .dbv-btn { border: 1px solid #ffffff2a; border-radius: 999px; padding: 4px 12px; font-size: 12px; background: #ffffff0a; }
+#dbView .dbv-chip.on { background: var(--brass, #c9a227); color: #111; border-color: transparent; font-weight: 700; }
+#dbView .dbv-chip b { margin-left: 4px; }
+#dbView .dbv-btn { border-radius: 8px; white-space: nowrap; color: var(--brass2); }
+#dbView .dbv-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+#dbView .dbv-filter input, #dbView .dbv-filter select { flex: 1 1 200px; }
+#dbView input, #dbView select, #dbFill input, #dbFill select { background: #0d0f13; color: #eee; border: 1px solid #ffffff2a; border-radius: 8px; padding: 6px 10px; font-size: 13px; }
+#dbView .dbv-kari { font-size: 11.5px; color: var(--mute); margin: 4px 0 8px; }
+#dbView .dbv-count { font-size: 11px; color: var(--mute); margin-bottom: 4px; }
+#dbView .dbv-rows { display: flex; flex-direction: column; gap: 4px; }
+#dbView .dbv-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 10px; border-radius: 8px; background: #ffffff08; }
+#dbView .dbv-name { font-size: 13.5px; font-weight: 700; }
+#dbView .dbv-known { font-size: 11px; color: var(--mute); }
+#dbView .dbv-kv { font-size: 11px; color: #f0a35a; margin-top: 2px; }
+#dbView .dbv-kv a { text-decoration: underline; opacity: .8; }
+#dbView .dbv-empty { font-size: 13px; color: var(--mute); padding: 20px 0; text-align: center; }
 /* ===== 手持ちリスト（?view=list）：紙のような明るいレイアウト・印刷対応 ===== */
 body.view-list > *:not(#collectionView) { display: none !important; }
 body.view-list { background: #ecebe6 !important; }
@@ -1160,6 +1183,7 @@ body.view-list { background: #ecebe6 !important; }
 </head>
 <body class="antialiased">
 <div id="collectionView" class="hidden"></div>
+<div id="dbView" class="hidden"></div>
 <div id="appRoot">
 <div class="redline"></div>
 
@@ -1167,7 +1191,7 @@ body.view-list { background: #ecebe6 !important; }
 <header class="max-w-7xl mx-auto px-4 pt-6 pb-4">
   <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
     <div>
-      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <button type="button" data-clog class="text-[color:var(--red2)] underline decoration-dotted underline-offset-2" title="更新履歴を見る">v1.2.18</button></div>
+      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <button type="button" data-clog class="text-[color:var(--red2)] underline decoration-dotted underline-offset-2" title="更新履歴を見る">v1.2.19</button></div>
       <h1 class="serif text-2xl md:text-4xl font-black leading-tight">
         カメラ機材<span class="text-[color:var(--red2)]">SN比</span>診断
       </h1>
@@ -1311,6 +1335,7 @@ body.view-list { background: #ecebe6 !important; }
         <button type="button" class="btn btn-ghost w-full !text-xs" data-addtab="acc" data-accjump="1">＋ アダプター・エクステンダーを追加</button>
         <div class="divider"></div>
         <a href="?view=list" class="btn btn-ghost w-full !text-xs">📋 手持ちリストを開く（印刷・購入履歴・保有チャート・JSON/CSV）</a>
+        <a href="?view=db" class="btn btn-ghost w-full !text-xs mt-1.5">🛠 みんなでつくる機材DB（わからない項目を教える）</a>
       </section>
     </div>
 
@@ -1513,7 +1538,7 @@ body.view-list { background: #ecebe6 !important; }
   <div class="redline max-w-xs mx-auto mb-4 opacity-60"></div>
   <div>※入力データはお使いのブラウザ内（localStorage）にのみ保存され、外部サーバーには送信されません。</div>
   <div>※アクセス数の集計に <a href="https://www.goatcounter.com/" target="_blank" rel="noopener" class="underline">GoatCounter</a> を使用しています（Cookieなし・個人を特定する情報は収集しません）。</div>
-  <div>カメラ機材SN比診断 v1.2.18 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
+  <div>カメラ機材SN比診断 v1.2.19 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
   <div><button type="button" data-clog class="underline text-[color:var(--brass2)]">📜 更新履歴</button></div>
 </footer>
 <div id="clogModal" class="clog-ov hidden" role="dialog" aria-modal="true" aria-labelledby="clogTitle">
@@ -1844,7 +1869,7 @@ const GRADES = [
 ];
 /* メーカー名の表示：日本のメーカーは日本語、海外メーカーは英語（型番リストの brand は英語のまま持つ） */
 const MAKER_JA = {Canon: 'キヤノン', Nikon: 'ニコン', Sony: 'ソニー', Fujifilm: '富士フイルム', Pentax: 'ペンタックス', Olympus: 'オリンパス', 'OM SYSTEM': 'OMシステム',
-  Panasonic: 'パナソニック', Sigma: 'シグマ', Tamron: 'タムロン', Tokina: 'トキナー', Kenko: 'ケンコー', Mamiya: 'マミヤ', Minolta: 'ミノルタ', Konica: 'コニカ',
+  Panasonic: 'パナソニック', Sigma: 'シグマ', Tamron: 'タムロン', Tokina: 'トキナー', Kenko: 'ケンコー', Mamiya: 'マミヤ', Minolta: 'ミノルタ', 'Konica Minolta': 'コニカミノルタ', Konica: 'コニカ',
   Bronica: 'ゼンザブロニカ', Kowa: 'コーワ', Topcon: 'トプコン', Miranda: 'ミランダ', Petri: 'ペトリ', Cosina: 'コシナ', Ricoh: 'リコー', Yashica: 'ヤシカ', Chinon: 'チノン',
   Soviet: 'ソ連製', 'East Germany': '東ドイツ製', 'Large Format': '大判レンズ', Cine: 'シネレンズ', Generic: '汎用'};
 const makerJa = b => MAKER_JA[b] || b || '';
@@ -3923,7 +3948,7 @@ function buildShareText(m) {
   const [g] = gradeOf(m.total);
   const yk = !feat('fuda') ? null   // 花札解放前は役名（煽りを含む）を出さない
     : m.confiscated ? `🔴 全役没収（ライカにより本来${m.confiscated.length}役）` : m.yaku.length ? m.yaku.map(y => y.name).join('／') : 'なし（ノーゲーム）';
-  return `【カメラ機材SN比診断 v1.2.18】
+  return `【カメラ機材SN比診断 v1.2.19】
 タイプ：${m.type.name}
 総合スコア：${Math.round(m.total)}点（${g}ランク）
 実質L/B比：${f2(m.eff)}（名目 ${f2(m.ratio)}）
@@ -4048,7 +4073,7 @@ function loadDbScript(src, gvar) {
   });
 }
 function loadLensDb() {
-  if (!lensDbLoading) lensDbLoading = loadDbScript('lenses.js?v=v1.2.18', '__LENSDB').then(d => {
+  if (!lensDbLoading) lensDbLoading = loadDbScript('lenses.js?v=v1.2.19', '__LENSDB').then(d => {
     LENSDB = d.rows.map(r => { const o = {}; LENSDB_COLS.forEach((k, i) => o[k] = r[i]); const raw = `${o.name} ${o.brand}`.toLowerCase(); o.key = normQ(`${o.name} ${o.brand} ${makerJa(o.brand)} ${short(LENS_MOUNTS, o.mount)} ${LENS_KANA.filter(([en]) => raw.includes(en)).map(([, ja]) => ja).join(' ')}`); return o; });
   }).catch(() => { lensDbFail = true; LENSDB = []; }).finally(() => { renderLensDb(); renderLensCand(); document.querySelectorAll('.dbn-lens').forEach(e => e.textContent = dbCount(LENSDB, 1750)); });
   return lensDbLoading;
@@ -4124,7 +4149,7 @@ const BODYDB_COLS = ['name', 'brand', 'mount', 'grade', 'system', 'sensor', 'fil
 const BODY_KANA = [['instax', 'チェキ インスタックス'], ['iphone', 'アイフォン'], ['pixel', 'ピクセル'], ['galaxy', 'ギャラクシー'], ['gopro', 'ゴープロ'], ['coolpix', 'クールピクス'], ['powershot', 'パワーショット'], ['lumix', 'ルミックス'], ['eos', 'イオス'], ['gfx', 'ジーエフエックス'], ['osmo', 'オズモ'], ['mavic', 'マビック ドローン'], ['xiaomi', 'シャオミ'], ['yi m1', 'シャオイー シャオミ xiaoyi']];
 const BRAND_KANA = {canon: 'canon キヤノン キャノン', nikon: 'nikon ニコン', sony: 'sony ソニー', fuji: 'fujifilm 富士 フジ', om: 'om system omシステム オーエム オリンパス', olympus: 'olympus オリンパス', pana: 'panasonic lumix パナソニック ルミックス', pentax: 'pentax ricoh ペンタックス リコー', leica: 'leica ライカ', sigma: 'sigma シグマ', hassel: 'hasselblad ハッセル'};
 function loadBodyDb() {
-  if (!bodyDbLoading) bodyDbLoading = loadDbScript('bodies.js?v=v1.2.18', '__BODYDB').then(d => {
+  if (!bodyDbLoading) bodyDbLoading = loadDbScript('bodies.js?v=v1.2.19', '__BODYDB').then(d => {
     BODYDB = d.rows.map(r => { const o = {}; BODYDB_COLS.forEach((k, i) => o[k] = r[i]); const raw = o.name.toLowerCase(); o.key = normQ(`${o.name} ${short(BRANDS, o.brand)} ${BRAND_KANA[o.brand] || ''} ${mountOf(o) ? short(LENS_MOUNTS, o.mount) : ''} ${BODY_KANA.filter(([en]) => raw.includes(en)).map(([, ja]) => ja).join(' ')}`); return o; });
   }).catch(() => { bodyDbFail = true; BODYDB = []; }).finally(() => { renderBodyDb(); renderBodyCand(); document.querySelectorAll('.dbn-body').forEach(e => e.textContent = dbCount(BODYDB, 850)); });
   return bodyDbLoading;
@@ -4330,7 +4355,7 @@ function renderForm(kind) {
     const optOpen = f.detail || brandOf(f) || (f.pixel && f.pixel !== 'std') || !f.pixel;
     const miss = bodyMissing(f);
     $(`${kind}Fields`).innerHTML = (showChips ? `<div class="text-[11px] text-[color:var(--brass2)]">${f.mode === 'manual' ? '✍ 一覧にないボディ：診断に必要な項目だけ選んでください' : '✎ 機種から入った値を直せます'}</div>`
-      + (miss.length ? `<div id="bodyAsk" class="tplbox text-[11px] text-[color:var(--red2)]">🔍 この機種の<b>${miss.join('・')}</b>は調べがつきませんでした。お手持ちの機種に合わせて選んでください（選ぶと追加できます）</div>` : '')
+      + (miss.length ? `<div id="bodyAsk" class="tplbox text-[11px] text-[color:var(--red2)]">🔍 この機種の<b>${miss.join('・')}</b>は調べがつきませんでした。お手持ちの機種に合わせて選んでください（選ぶと追加できます）<br>出典つきで確かめられる方は <a href="db.html" target="_blank" rel="noopener" class="underline text-[color:var(--brass2)]">🛠 みんなでつくる機材DB</a> で教えてください</div>` : '')
       + req.map(fd => fieldHTML(kind, f, fd)).join('')
       + `<details class="tplbox" ${optOpen ? 'open' : ''}><summary class="text-xs text-[color:var(--brass2)] cursor-pointer select-none">任意：メーカー・マウント・画素数・センサーの種類（役が増えます）</summary>
         <div class="space-y-3 mt-2">${opt.map(fd => fieldHTML(kind, f, fd)).join('')}${lei}</div></details>` : '');
@@ -4742,9 +4767,11 @@ function submitForm(kind) {
     }
   }
   if (newLeica) { state.leicaGone = false; state.leicaHits = 0; }   // ライカを登録するたびに、赤い丸が復活する
+  const contrib = contribCandidate(kind, f, data, typed, prev);
   resetForm(kind);
   if (debugOpen) unlockAll(name);
   renderAll();
+  if (contrib) offerContrib(contrib);
   if (debugOpen) return;
   const condeAfter = compactUnits(state.bodies);
   if (condeAfter > condeBefore && !(newLeica) && compactEventFx(condeBefore, condeAfter)) return;   // コンデジ台数の節目イベント（花火など）
@@ -6329,6 +6356,11 @@ function grFx(b) {
 }
 /* 更新履歴。t: new=追加 chg=変更 fix=修正 secret=伏字のイベント・役。本文の〔…〕は伏字になる（中の文字は表示しない） */
 const CHANGELOG = [
+  {v: 'v1.2.19', d: '2026-12-16', items: [
+    ['new', 'ミノルタ／コニカミノルタのαマウント（AF）純正レンズを91本追加：単焦点・G・High Speed APO・STF・ソフトフォーカス・レフレックス・xi／パワーズーム・(D)・DT まで、New／II の世代違いも'],
+    ['new', '「みんなでつくる機材データベース」ページ（db.html）を追加：一覧で調べがつかなかった画素数・センサー・発売時の価格などを、出典つきで教えてもらえます。管理者が確かめるまでは「仮」です'],
+    ['new', '一覧にない機材を手打ちで追加したときや、調べがつかなかった項目を自分で選んだときに、その情報を機材DBに送るか聞くように（送るかどうかは毎回ご本人が決めます）'],
+  ]},
   {v: 'v1.2.18', d: '2026-12-16', items: [
     ['new', 'ニコンのマニュアルフォーカスレンズを約240本追加：オートニッコール（Ai以前）・ニューニッコール・Ai・Ai-S・シリーズE・PC-Nikkor・魚眼・マイクロ・レフレックス、Sマウント（レンジファインダー用）のニッコール。「オートニッコール」「ニューニッコール」のカタカナでも探せます'],
     ['new', 'おもしろレンズ工房（ぎょぎょっと20・ぐぐっとマクロ・ふわっとソフト・どどっと400）を追加'],
@@ -6711,7 +6743,7 @@ function catchUpFx(m) {
   clearTimeout(catchUpTimer);
   const wait = Math.max(2600, catchUpLast + CATCHUP_GAP - Date.now());
   catchUpTimer = setTimeout(() => {
-    if (new URLSearchParams(location.search).get('view') === 'list') return;
+    if (new URLSearchParams(location.search).get('view')) return;
     const cm = compute(), seen = (META && META.fx) || {};
     const x = CATCHUP_FX.find(e => !seen[e.id] && e.test(cm));
     if (!x) return;
@@ -7747,9 +7779,9 @@ const DBREQ_TOK = [{v:'', l:'なし'}, {v:'macro', l:'マクロ'}, {v:'fisheye',
 const PX_MP = {low: 16, std: 24, high: 45, ultra: 100};
 const selHTML = (id, opts, cur) => `<select id="${id}" class="w-full">${opts.map(o => `<option value="${esc(o.v)}" ${String(o.v) === String(cur) ? 'selected' : ''}>${esc(o.l)}</option>`).join('')}</select>`;
 const fld = (label, html) => `<label class="block"><span class="text-[11px] text-[color:var(--mute)]">${label}</span>${html}</label>`;
-function openDbReq(kind) {
-  const f = forms[kind], old = $('dbReq'); if (old) old.remove();
-  const q = (kind === 'body' ? bodyQ : lensQ) || $(`${kind}Name`).value || '';
+function openDbReq(kind, snap) {
+  const f = snap ? snap.f : forms[kind], old = $('dbReq'); if (old) old.remove();
+  const q = snap ? snap.name : (kind === 'body' ? bodyQ : lensQ) || $(`${kind}Name`).value || '';
   const mounts = [{v: 'none', l: 'マウントなし（レンズ一体型）'}, ...LENS_MOUNTS.filter(o => o.v !== 'none').map(o => ({v: o.v, l: short(LENS_MOUNTS, o.v)}))];
   const body = kind === 'body' ? `
       ${fld('メーカー', selHTML('rqBrand', BRANDS.filter(b => b.v !== 'none').map(b => ({v: b.v, l: short(BRANDS, b.v)})), f.brand !== 'none' ? f.brand : 'canon'))}
@@ -7801,10 +7833,83 @@ function sendDbReq(kind) {
 }
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-dbreq],[data-dbreqsend],[data-dbreqclose]'); if (!t) return;
-  if (t.dataset.dbreq) openDbReq(t.dataset.dbreq);
+  if (t.dataset.dbreq) openDbReq(t.dataset.dbreq);   // （data-dbreq は検索欄の下のリンク。追加後の誘いは offerContrib から）
   else if (t.dataset.dbreqsend) sendDbReq(t.dataset.dbreqsend);
   else { const m = $('dbReq'); if (m) m.remove(); }
 });
+
+/* ================= 機材DBへの「仮」の情報提供：SN比の入力のついでに（送るかどうかは毎回本人が決める。勝手には送らない） =================
+   ① 一覧にない機材を手打ちで追加した → 一覧への追加リクエスト（[DB追加]）
+   ② 一覧の機種で、調べがつかなかった項目を自分で選んだ → 機材DBへの補完（[DB補完]・origin:'input'＝持ち主の申告） */
+const CONTRIB_SEEN_KEY = 'cameraSN_contribSeen';
+const contribSeen = () => { try { return JSON.parse(localStorage.getItem(CONTRIB_SEEN_KEY)) || {}; } catch (_) { return {}; } };
+const contribMark = k => { try { const s = contribSeen(); s[k] = 1; localStorage.setItem(CONTRIB_SEEN_KEY, JSON.stringify(s)); } catch (_) {} };
+function contribCandidate(kind, f, data, typed, prev) {
+  if (f.mode !== 'db') {
+    if (!typed || (prev && prev.name === typed)) return null;   // 名前を打った新しい機材だけ（自動の名前・名前を変えない編集は誘わない）
+    const k = `add\u0001${kind}\u0001${normQ(typed)}`;
+    return contribSeen()[k] ? null : {type: 'add', kind, key: k, name: typed, f: Object.assign({}, f)};
+  }
+  if (kind !== 'body' || !f.model || !BODYDB) return null;
+  const o = BODYDB.find(x => x.name === f.model); if (!o || o.film) return null;
+  const items = [];
+  if (!o.pixel && data.pixel) items.push({field: 'pixel', cls: data.pixel});
+  if (!o.sensor && data.sensor) items.push({field: 'sensor', value: data.sensor});
+  if (!o.st && data.st && data.st !== 'none') items.push({field: 'st', value: data.st});
+  if (!o.cfa && data.cfa && data.cfa !== 'none' && !isFoveonBody({model: o.name})) items.push({field: 'cfa', value: data.cfa});
+  const k = `fill\u0001${o.name}\u0001${items.map(x => x.field).join(',')}`;
+  return items.length && !contribSeen()[k] ? {type: 'fill', kind, key: k, name: o.name, items} : null;
+}
+const FILL_LABEL = {pixel: '画素数', sensor: 'センサーサイズ', st: 'センサーの構造', cfa: 'センサーの色の配列', ref: '発売時の価格'};
+function offerContrib(c, tries = 0) {
+  if (document.querySelector(FX_OVERLAYS) || $('dbReq') || $('dbFill')) { if (tries < 40) setTimeout(() => offerContrib(c, tries + 1), 1500); return; }   // 演出が終わってから
+  const old = $('contribAsk'); if (old) old.remove();
+  const el = document.createElement('div'); el.id = 'contribAsk';
+  el.className = 'fixed z-[7000] bottom-3 right-3 left-3 sm:left-auto sm:w-[380px] panel p-3 space-y-2 text-[12px]';
+  el.innerHTML = (c.type === 'add'
+    ? `<div>📮 「<b>${esc(c.name)}</b>」は一覧にない${c.kind === 'body' ? '機種' : 'レンズ'}でした。一覧への追加をリクエストしますか？</div>`
+    : `<div>📮 「<b>${esc(c.name)}</b>」の<b>${c.items.map(x => FILL_LABEL[x.field]).join('・')}</b>は、一覧で調べがつかなかった項目です。あなたが選んだ値を、機材DBに「仮」として送りますか？</div>`)
+    + `<div class="text-[11px] text-[color:var(--mute)]">GitHub の Issue で送ります（アカウントが必要・内容は公開）。管理者が確かめるまでは「仮」で、ほかの人の診断には使われません。</div>
+    <div class="flex gap-2"><button type="button" class="btn btn-brass flex-1 !text-xs !py-1.5" data-cb="send">送る内容を見る</button><button type="button" class="btn btn-ghost !text-xs !py-1.5" data-cb="no">今回はいい</button></div>`;
+  document.body.appendChild(el);
+  el.addEventListener('click', e => {
+    const b = e.target.closest('[data-cb]'); if (!b) return;
+    contribMark(c.key); el.remove();
+    if (b.dataset.cb === 'send') c.type === 'add' ? openDbReq(c.kind, {f: c.f, name: c.name}) : openFillInput(c);
+  });
+}
+function openFillInput(c) {
+  const old = $('dbFill'); if (old) old.remove();
+  const row = x => x.field === 'pixel'
+    ? fld(`画素数（選んだクラス：${esc(short(PIXELS, x.cls))}）— わかればMPで（例：24.2）`, `<input id="fiMp" type="number" min="0.1" max="999" step="0.01" placeholder="空欄なら、クラスだけ送ります">`)
+    : `<div class="tplbox !py-1.5">${esc(FILL_LABEL[x.field])}：<b>${esc(x.field === 'sensor' ? short(SENSORS, x.value) : x.field === 'st' ? short(SENSOR_ST, x.value) : short(SENSOR_CFA, x.value))}</b></div>`;
+  const el = document.createElement('div'); el.id = 'dbFill';
+  el.className = 'fixed inset-0 z-[8000] flex items-center justify-center bg-black/70 p-3';
+  el.innerHTML = `<div class="panel p-4 w-full max-w-md max-h-[92vh] overflow-y-auto space-y-2.5">
+    <div class="panel-title">📮 機材DBに「仮」として送る</div>
+    <div class="text-sm"><b>${esc(c.name)}</b></div>
+    ${c.items.map(row).join('')}
+    ${fld('出典のURL（任意：仕様ページなど。あると早く確定できます）', `<input id="fiSrc" type="url" maxlength="300" placeholder="https://">`)}
+    ${fld('メモ（任意：「自分の個体の表示で確認」など）', `<input id="fiNote" type="text" maxlength="200">`)}
+    <div class="flex gap-2 pt-1"><button type="button" class="btn btn-brass flex-1" id="fiSend">GitHub で送信する ↗</button><button type="button" class="btn btn-ghost" id="fiClose">やめる</button></div></div>`;
+  document.body.appendChild(el);
+  $('fiClose').onclick = () => el.remove();
+  $('fiSend').onclick = () => {
+    const src = $('fiSrc').value.trim();
+    if (src && !/^https?:\/\/\S+\.\S+/.test(src)) { toast('出典のURLは https:// から入れてください（なければ空欄で）'); return; }
+    const fills = c.items.map(x => {
+      if (x.field !== 'pixel') return {field: x.field, value: x.value};
+      const mp = Number($('fiMp').value); return mp > 0 && mp < 1000 ? {field: 'pixel', value: mp, cls: x.cls} : {field: 'pixel', value: null, cls: x.cls};
+    });
+    const q = {kind: 'fill', origin: 'input', target: 'body', name: c.name, fills, src: src.slice(0, 300), note: $('fiNote').value.trim().slice(0, 200)};
+    const lines = fills.map(x => `- ${FILL_LABEL[x.field]}: ${fillValText(Object.assign({}, x, {kind: 'fill'})) || '（形が不正）'}`).join('\n');
+    const title = `${FILL_TITLE} ボディ: ${c.name} の${fills.map(x => FILL_LABEL[x.field]).join('・')}（持ち主の申告）`.slice(0, 120);
+    const text = `SN比診断の入力で、持ち主が選んだ値です（一覧で調べがつかなかった項目）。\n\n- 名前: ${c.name}\n${lines}\n- 出典: ${q.src || '（なし：持ち主の申告）'}\n- メモ: ${q.note || '（なし）'}\n\n<!-- 管理者用データ（編集しないでください） -->\n\`\`\`json\n${JSON.stringify(q)}\n\`\`\`\n`;
+    window.open(`https://github.com/${DBREQ_REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    el.remove();
+    toast('GitHub のページで「Submit new issue」を押すと送信されます（確定までは「仮」です）');
+  };
+}
 
 /* ================= 手持ちリスト（?view=list）：印刷・購入履歴・保有チャート・JSON/CSV ================= */
 const VIEW = new URLSearchParams(location.search).get('view');
@@ -7860,7 +7965,7 @@ function renderCollection() {
   </div>
   <div class="cv-paper">
     <h1>機材台帳 — 手持ちリスト</h1>
-    <div class="cv-sub">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 現在${firstYm ? `　／　記録の始まり：${ymJa(firstYm)}` : ''}　／　カメラ機材SN比診断 v1.2.18</div>
+    <div class="cv-sub">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 現在${firstYm ? `　／　記録の始まり：${ymJa(firstYm)}` : ''}　／　カメラ機材SN比診断 v1.2.19</div>
     <div class="cv-stats">
       <div class="cv-stat"><span>現役ボディ</span><b>${sum(curB, it => qtyOf(it))}台</b><span>${f1(sum(curB, it => it.price))}万円</span></div>
       <div class="cv-stat"><span>現役レンズ</span><b>${curL.length}本</b><span>${f1(sum(curL, it => it.price))}万円</span></div>
@@ -7968,11 +8073,163 @@ function initCollection() {
   window.addEventListener('storage', e => { if (e.key === STORAGE_KEY) { state = load(); renderCollection(); } });
 }
 // 別タブ（手持ちリスト）で日付を入れたら、診断ページにも反映
-if (VIEW !== 'list') window.addEventListener('pageshow', e => { if (e.persisted) { state = load(); renderAll(true); } });
-if (VIEW !== 'list') window.addEventListener('storage', e => { if (e.key === STORAGE_KEY) { state = load(); renderAll(true); } });
+if (!VIEW) window.addEventListener('pageshow', e => { if (e.persisted) { state = load(); renderAll(true); } });
+if (!VIEW) window.addEventListener('storage', e => { if (e.key === STORAGE_KEY) { state = load(); renderAll(true); } });
+
+/* ================= みんなでつくる機材DB（?view=db）：調べがつかなかった項目を埋めてもらう。
+   送られた値は GitHub の Issue「[DB補完]」として届き、管理者が確定するまでは「仮」。確定は管理者の手元で requests.py fill（gh のログインで本人確認） ================= */
+const FILL_TITLE = '[DB補完]';
+const FILL_FIELDS = {
+  body: [
+    {k: 'pixel', l: '画素数', miss: o => o.film === '' && !o.pixel},
+    {k: 'sensor', l: 'センサーサイズ', miss: o => o.film === '' && !o.sensor},
+    {k: 'st', l: 'センサーの構造', miss: o => o.film === '' && !o.st && o.system !== 'compact'},
+    {k: 'ref', l: '発売時の価格', miss: o => !o.ref && o.film === ''},
+  ],
+  lens: [
+    {k: 'ref', l: '発売時の価格', miss: o => !o.ref},
+  ],
+};
+const FILL_REFK = [{v: '直販', l: 'メーカー直販サイトの発売時価格'}, {v: '予想', l: '発表時の店頭予想価格'}, {v: '定価', l: 'メーカー希望小売価格'}];
+const DBV = {kind: 'body', field: 'pixel', brand: '', q: '', shown: 60, rows: {body: [], lens: []}, kari: {}, kariState: 'loading'};
+const fillKey = (kind, name, field) => `${kind}\u0001${name}\u0001${field}`;
+/* 届いている値を、項目ごとに検査して表示用の文字にする（Issue の中身は誰でも書けるので、決まった形以外は捨てる） */
+function fillValText(q) {
+  const v = q.value;
+  if (q.field === 'pixel') return typeof v === 'number' && v > 0 && v < 1000 ? `${v}MP` : PIXELS.some(o => o.v === q.cls) ? `${short(PIXELS, q.cls)}（MPは不明）` : '';
+  if (q.field === 'cfa') return SENSOR_CFA.some(o => o.v === v && v !== 'none') ? short(SENSOR_CFA, v) : '';
+  if (q.field === 'sensor') return SENSORS.some(o => o.v === v) ? short(SENSORS, v) : '';
+  if (q.field === 'st') return SENSOR_ST.some(o => o.v === v && v !== 'none') ? short(SENSOR_ST, v) : '';
+  if (q.field === 'ref') return typeof v === 'number' && v > 0 && v < 10000 ? `${v}万円${/^(19|20)\d\d$/.test(String(q.year)) ? `（${q.year}年）` : ''}` : '';
+  return '';
+}
+async function loadKari() {
+  try {
+    const qs = encodeURIComponent(`repo:${DBREQ_REPO} is:issue is:open "${FILL_TITLE}" in:title`);
+    const r = await fetch(`https://api.github.com/search/issues?q=${qs}&per_page=100`, {headers: {Accept: 'application/vnd.github+json'}});
+    if (!r.ok) throw new Error(r.status);
+    const d = await r.json(); const out = {};
+    (d.items || []).forEach(it => {
+      const m = /```json\s*(\{[\s\S]*?\})\s*```/.exec(it.body || ''); if (!m) return;
+      let q; try { q = JSON.parse(m[1]); } catch (_) { return; }
+      if (q.kind !== 'fill' || !['body', 'lens'].includes(q.target) || typeof q.name !== 'string') return;
+      const who = q.origin === 'input' ? (q.src ? '持ち主・出典あり' : '持ち主の申告') : '出典あり';
+      (Array.isArray(q.fills) ? q.fills : [q]).slice(0, 6).forEach(x => {
+        if (!x || typeof x.field !== 'string') return;
+        const tx = fillValText(Object.assign({}, x, {year: x.year ?? q.year})); if (!tx) return;
+        const k = fillKey(q.target, q.name, x.field); (out[k] = out[k] || []).push({tx, who, n: it.number});
+      });
+    });
+    DBV.kari = out; DBV.kariState = 'ok';
+  } catch (_) { DBV.kariState = 'fail'; }
+  renderDbView();
+}
+function initDbView() {
+  document.body.classList.add('view-db');
+  $('dbView').classList.remove('hidden');
+  document.title = 'みんなでつくる機材DB — カメラ機材SN比診断';
+  $('dbView').innerHTML = `<div class="dbv-paper"><div class="text-sm">読み込み中…</div></div>`;
+  Promise.all([loadDbScript('bodies.js?v=v1.2.19', '__BODYDB'), loadDbScript('lenses.js?v=v1.2.19', '__LENSDB')]).then(([b, l]) => {
+    const rows = (d, cols) => d.rows.map(r => { const o = {}; cols.forEach((k, i) => o[k] = r[i]); return o; });
+    DBV.rows.body = rows(b, b.cols || BODYDB_COLS); DBV.rows.lens = rows(l, l.cols || LENSDB_COLS);
+    renderDbView(); loadKari();
+  }).catch(() => { $('dbView').innerHTML = `<div class="dbv-paper">一覧データを読み込めませんでした。時間をおいて開き直してください。</div>`; });
+  $('dbView').addEventListener('click', e => {
+    const t = e.target.closest('[data-dbv]'); if (!t) return;
+    const [act, a, b] = t.dataset.dbv.split('|');
+    if (act === 'kind') { DBV.kind = a; DBV.field = FILL_FIELDS[a][0].k; DBV.brand = ''; DBV.shown = 60; renderDbView(); }
+    if (act === 'field') { DBV.field = a; DBV.shown = 60; renderDbView(); }
+    if (act === 'more') { DBV.shown += 60; renderDbView(); }
+    if (act === 'fill') openFill(DBV.kind, Number(a), b);
+    if (act === 'back') location.href = location.pathname;
+  });
+  $('dbView').addEventListener('input', e => {
+    if (e.target.id === 'dbvQ') { DBV.q = e.target.value; DBV.shown = 60; renderDbList(); }
+  });
+  $('dbView').addEventListener('change', e => {
+    if (e.target.id === 'dbvBrand') { DBV.brand = e.target.value; DBV.shown = 60; renderDbList(); }
+  });
+}
+const dbvBrandOf = (kind, o) => kind === 'body' ? short(BRANDS, o.brand) || o.brand : (o.brand || 'その他');
+function dbvTargets() {
+  const kind = DBV.kind, fd = FILL_FIELDS[kind].find(x => x.k === DBV.field);
+  const toks = normQ(DBV.q || '').split(/\s+/).filter(Boolean);
+  return DBV.rows[kind].map((o, i) => ({o, i})).filter(({o}) => fd.miss(o)
+    && (!DBV.brand || dbvBrandOf(kind, o) === DBV.brand)
+    && toks.every(t => normQ(o.name).includes(t)));
+}
+function renderDbView() {
+  const kind = DBV.kind, fields = FILL_FIELDS[kind];
+  const cnt = fd => DBV.rows[kind].filter(fd.miss).length;
+  const brands = [...new Set(DBV.rows[kind].filter(o => fields.find(x => x.k === DBV.field).miss(o)).map(o => dbvBrandOf(kind, o)))].sort((a, b) => a.localeCompare(b, 'ja'));
+  const kariN = Object.values(DBV.kari).reduce((s, a) => s + a.length, 0);
+  $('dbView').innerHTML = `<div class="dbv-paper">
+    <div class="flex flex-wrap items-center justify-between gap-2"><h1>みんなでつくる機材データベース</h1><button type="button" class="dbv-btn" data-dbv="back">← 診断に戻る</button></div>
+    <p class="dbv-lead">一覧には、調べても確かめられなかった項目が残っています。知っている人は、<b>出典（メーカーの仕様ページ・発表記事など）</b>と一緒に教えてください。<br>
+      送られた値は、管理者が出典を確かめて<b>確定するまでは「仮」</b>です。診断や機種の一覧には使われません。送信は GitHub の Issue で行います（GitHub アカウントが必要・内容は公開されます。個人情報は書かないでください）。<br>※ 診断で機材を入力したときにも、一覧にない機材や、調べがつかなかった項目を選んだ人には「送りますか？」とお聞きしています（「持ち主の申告」として届きます）。</p>
+    <div class="dbv-tabs">${[['body', '📷 ボディ'], ['lens', '🔍 レンズ']].map(([v, l]) => `<button type="button" class="dbv-chip ${kind === v ? 'on' : ''}" data-dbv="kind|${v}">${l}</button>`).join('')}</div>
+    <div class="dbv-tabs">${fields.map(fd => `<button type="button" class="dbv-chip ${DBV.field === fd.k ? 'on' : ''}" data-dbv="field|${fd.k}">${esc(fd.l)}がわからない <b>${cnt(fd)}</b></button>`).join('')}</div>
+    <div class="dbv-filter"><input id="dbvQ" type="search" placeholder="名前で絞り込む" value="${esc(DBV.q)}">
+      <select id="dbvBrand"><option value="">すべてのメーカー</option>${brands.map(b => `<option ${b === DBV.brand ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select></div>
+    <div class="dbv-kari">${DBV.kariState === 'loading' ? '届いている「仮」の値を確認中…' : DBV.kariState === 'fail' ? '⚠ 届いている「仮」の値を読み込めませんでした（GitHub の混雑。しばらくして開き直すと表示されます）' : `いま届いている「仮」の値：${kariN}件（管理者の確認待ち）`}</div>
+    <div id="dbvList"></div></div>`;
+  renderDbList();
+}
+function renderDbList() {
+  const kind = DBV.kind, fd = FILL_FIELDS[kind].find(x => x.k === DBV.field);
+  const hits = dbvTargets(), list = hits.slice(0, DBV.shown);
+  const known = o => kind === 'body'
+    ? [dbvBrandOf(kind, o), short(SYSTEMS, o.system), o.sensor ? short(SENSORS, o.sensor) : '', o.pixel ? short(PIXELS, o.pixel) : '', o.st ? short(SENSOR_ST, o.st) : '', o.ref ? `${o.ref}万円` : ''].filter(Boolean).join('・')
+    : [dbvBrandOf(kind, o), short(LENS_MOUNTS, o.mount), short(TYPES, o.type)].filter(Boolean).join('・');
+  $('dbvList').innerHTML = !hits.length ? `<div class="dbv-empty">この項目がわからない${kind === 'body' ? '機種' : 'レンズ'}は、条件に合うものがありません。</div>`
+    : `<div class="dbv-count">${hits.length}件</div><div class="dbv-rows">${list.map(({o, i}) => {
+      const kari = DBV.kari[fillKey(kind, o.name, fd.k)] || [];
+      return `<div class="dbv-row"><div class="min-w-0"><div class="dbv-name">${esc(o.name)}</div><div class="dbv-known">${esc(known(o))}</div>
+        ${kari.length ? `<div class="dbv-kv">仮：${kari.map(k => `<span>${esc(k.tx)}（${esc(k.who)}） <a href="https://github.com/${DBREQ_REPO}/issues/${k.n}" target="_blank" rel="noopener">#${k.n}</a></span>`).join(' ')}</div>` : ''}</div>
+        <button type="button" class="dbv-btn" data-dbv="fill|${i}|${fd.k}">＋ ${esc(fd.l)}を教える</button></div>`; }).join('')}</div>
+      ${hits.length > list.length ? `<button type="button" class="dbv-btn w-full mt-2" data-dbv="more">もっと見る（残り${hits.length - list.length}件）</button>` : ''}`;
+}
+function openFill(kind, idx, field) {
+  const o = DBV.rows[kind][idx]; if (!o) return;
+  const fd = FILL_FIELDS[kind].find(x => x.k === field); const old = $('dbFill'); if (old) old.remove();
+  const input = field === 'pixel' ? fld('有効画素数（MP。例：24.2）', `<input id="flVal" type="number" min="0.1" max="999" step="0.01">`)
+    : field === 'sensor' ? fld('センサーサイズ', selHTML('flVal', SENSORS.map(x => ({v: x.v, l: x.l})), ''))
+    : field === 'st' ? fld('センサーの構造', selHTML('flVal', SENSOR_ST.filter(x => x.v !== 'none'), 'bsi'))
+    : `<div class="grid grid-cols-2 gap-2">${fld('発売時の価格（万円・税込）', `<input id="flVal" type="number" min="0.1" max="9999" step="0.01">`)}${fld('発売年', `<input id="flYear" type="number" min="1900" max="2100" step="1">`)}</div>
+       ${fld('価格の種類', selHTML('flRefk', FILL_REFK, '直販'))}`;
+  const el = document.createElement('div'); el.id = 'dbFill';
+  el.className = 'fixed inset-0 z-[8000] flex items-center justify-center bg-black/70 p-3';
+  el.innerHTML = `<div class="panel p-4 w-full max-w-md max-h-[92vh] overflow-y-auto space-y-2.5">
+    <div class="panel-title">📮 ${esc(fd.l)}を教える</div>
+    <div class="text-sm"><b>${esc(o.name)}</b></div>
+    ${input}
+    ${fld('出典のURL（必須：メーカーの仕様ページ・発表記事など）', `<input id="flSrc" type="url" maxlength="300" placeholder="https://">`)}
+    ${fld('メモ（任意）', `<input id="flNote" type="text" maxlength="200">`)}
+    <div class="text-[11px] text-[color:var(--mute)]">管理者が出典を確かめて確定するまでは「仮」の値です。GitHub の Issue として公開されます。</div>
+    <div class="flex gap-2 pt-1"><button type="button" class="btn btn-brass flex-1" id="flSend">GitHub で送信する ↗</button><button type="button" class="btn btn-ghost" id="flClose">やめる</button></div></div>`;
+  document.body.appendChild(el);
+  $('flClose').onclick = () => el.remove();
+  $('flSend').onclick = () => {
+    const raw = $('flVal').value.trim(), src = $('flSrc').value.trim();
+    let value = raw, year;
+    if (field === 'pixel' || field === 'ref') { value = Number(raw); if (!(value > 0)) { toast(`${fd.l}を数字で入れてください`); return; } }
+    if (field === 'ref') { year = Number($('flYear').value); if (!(year >= 1900 && year <= 2100)) { toast('発売年を入れてください'); return; } }
+    if (!/^https?:\/\/\S+\.\S+/.test(src)) { toast('出典のURLを入れてください（https:// から）'); $('flSrc').focus(); return; }
+    const q = {kind: 'fill', target: kind, name: o.name, field, value, src: src.slice(0, 300), note: $('flNote').value.trim().slice(0, 200)};
+    if (field === 'ref') { q.year = year; q.refk = $('flRefk').value; }
+    const tx = fillValText(q); if (!tx) { toast('値の形が正しくありません'); return; }
+    const title = `${FILL_TITLE} ${kind === 'body' ? 'ボディ' : 'レンズ'}: ${o.name} の${fd.l}`.slice(0, 120);
+    const text = `一覧で調べがつかなかった項目の情報です。\n\n- 名前: ${o.name}\n- 項目: ${fd.l}\n- 値: ${tx}\n- 出典: ${q.src}\n- メモ: ${q.note || '（なし）'}\n\n<!-- 管理者用データ（編集しないでください） -->\n\`\`\`json\n${JSON.stringify(q)}\n\`\`\`\n`;
+    window.open(`https://github.com/${DBREQ_REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    el.remove();
+    toast('GitHub のページで「Submit new issue」を押すと送信されます（確定までは「仮」です）');
+  };
+  $('flVal').focus();
+}
 
 /* ================= 起動 ================= */
 if (VIEW === 'list') { initCollection(); return; }
+if (VIEW === 'db') { initDbView(); return; }
 renderAll(true);
 renderSlots();
 renderFxReplay();
