@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>カメラ機材SN比診断 v1.2.7 — 実質L/B比＆機材役カルテ</title>
+<title>カメラ機材SN比診断 v1.2.8 — 実質L/B比＆機材役カルテ</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -136,6 +136,36 @@
 .ks-ov .ks-q { position: relative; margin-top: 18px; font-size: clamp(22px, 5.4vw, 38px); font-weight: 900; color: #ffe1ea; text-shadow: 0 0 14px #ff1e4b; opacity: 0; animation: dzTxt 5.5s ease 1.4s forwards; }
 .ks-ov .ks-note { position: relative; margin-top: 6px; font-size: 12px; color: #ffb3c4; opacity: 0; animation: dzTxt 5s ease 1.9s forwards; }
 .ks-ov .ks-sub { position: relative; max-width: min(92vw, 540px); margin-top: 14px; font-size: 13.5px; line-height: 1.9; color: #f3d9df; opacity: 0; animation: dzTxt 4.6s ease 2.7s forwards; }
+/* ===== 撒き餌イベント：沼にレンズがばらまかれ、カメラがパクんと咥えていく ===== */
+.mk-ov { position: fixed; inset: 0; z-index: 9000; pointer-events: none; overflow: hidden; text-align: center;
+  background: linear-gradient(180deg, rgba(8,20,24,.94) 0%, rgba(10,32,30,.96) 58%, rgba(14,46,34,.98) 100%); animation: dzTxt 7.4s ease forwards; }
+.mk-ov .mk-pond { position: absolute; left: 0; right: 0; bottom: 0; height: 36%; background: radial-gradient(ellipse at 50% 0%, rgba(60,120,90,.55), rgba(20,50,36,.9) 70%);
+  border-top: 2px solid rgba(140,220,170,.35); }
+.mk-ov .mk-pond::before { content: ''; position: absolute; left: -10%; right: -10%; top: -8px; height: 16px; border-radius: 50%; border-top: 2px solid rgba(170,240,200,.3); animation: mkWave 2.4s ease-in-out infinite alternate; }
+.mk-ov .mk-l { position: absolute; width: clamp(38px, 9vw, 64px); transform: translate(-50%, -70vh) rotate(-200deg); animation: mkDrop .75s cubic-bezier(.4,0,.7,1.3) forwards; }
+.mk-ov .mk-l small { display: block; font: 700 9px/1.2 sans-serif; color: #cfe; margin-top: 2px; }
+.mk-ov .mk-rip { position: absolute; width: clamp(60px, 14vw, 110px); height: 18px; margin-left: calc(clamp(60px, 14vw, 110px) / -2); border: 2px solid rgba(180,250,210,.6); border-radius: 50%; opacity: 0; animation: mkRip 1.2s ease-out forwards; }
+.mk-ov .mk-eat { animation: mkDrop .75s cubic-bezier(.4,0,.7,1.3) forwards, mkGone .15s ease 2.62s forwards; }
+.mk-ov .mk-cam { position: absolute; left: 50%; bottom: 17%; width: clamp(130px, 30vw, 220px); transform: translateX(-260%); animation: mkCamIn .9s cubic-bezier(.3,1.3,.5,1) 1.55s forwards, mkCamOut .9s ease-in 3.05s forwards; }
+.mk-ov .mk-jaw { transform-box: fill-box; transform-origin: 0% 0%; animation: mkOpen .35s ease 2.1s forwards, mkChomp .14s ease-in 2.55s forwards; }
+.mk-ov .mk-paku { position: absolute; left: 50%; bottom: 40%; transform: translateX(-50%) scale(.2); font: 900 clamp(34px, 9vw, 72px)/1 "Arial Black", sans-serif; color: #fff; opacity: 0;
+  text-shadow: 0 0 18px rgba(255,120,170,.9), 3px 3px 0 #e0457b; animation: mkPaku .9s cubic-bezier(.2,1.8,.4,1) 2.6s forwards; }
+.mk-ov .mk-title { position: absolute; left: 50%; top: 9%; transform: translateX(-50%) scale(.6); width: min(92vw, 560px); opacity: 0; animation: mkTitle .6s cubic-bezier(.2,1.6,.4,1) 3.5s forwards; }
+.mk-ov .mk-rib { display: inline-block; font-size: 12px; letter-spacing: .3em; color: #3a2400; background: linear-gradient(90deg, #f6d36b, #fff1b8, #f6d36b); padding: 3px 14px; border-radius: 3px; }
+.mk-ov .mk-name { margin-top: 10px; font-size: clamp(22px, 5.6vw, 40px); font-weight: 900; color: #ffd1e3; text-shadow: 0 0 16px rgba(255,90,150,.8), 0 2px 0 #7a1840; }
+.mk-ov .mk-sub { margin: 12px auto 0; max-width: min(92vw, 520px); font-size: 13px; line-height: 1.85; color: #e8fff2; opacity: 0; animation: dzTxt 1s ease 4.1s forwards; }
+.mk-ov .mk-heart { position: absolute; font-size: 22px; opacity: 0; animation: mkHeart 2.2s ease-out forwards; }
+@keyframes mkDrop { to { transform: translate(-50%, 0) rotate(0); } }
+@keyframes mkRip { 0% { opacity: .9; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.4); } }
+@keyframes mkGone { to { opacity: 0; transform: translate(-50%, 0) scale(.1); } }
+@keyframes mkCamIn { to { transform: translateX(-108%); } }
+@keyframes mkCamOut { from { transform: translateX(-108%); } 30% { transform: translateX(-108%) translateY(-14px) rotate(-6deg); } to { transform: translateX(220%) rotate(4deg); } }
+@keyframes mkOpen { to { transform: rotate(32deg); } }
+@keyframes mkChomp { from { transform: rotate(32deg); } to { transform: rotate(0); } }
+@keyframes mkPaku { 0% { opacity: 0; transform: translateX(-50%) scale(.2); } 60% { opacity: 1; transform: translateX(-50%) scale(1.15); } 100% { opacity: 1; transform: translateX(-50%) scale(1); } }
+@keyframes mkTitle { to { opacity: 1; transform: translateX(-50%) scale(1); } }
+@keyframes mkHeart { 0% { opacity: 0; transform: translateY(0) scale(.4); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-120px) scale(1.2); } }
+@keyframes mkWave { to { transform: translateX(6%); } }
 @keyframes ksIn { to { transform: scale(1) rotate(0); } }
 @keyframes ksHead { from { rotate: -4deg; } to { rotate: 4deg; } }
 @keyframes ksTongue { from { transform: scaleY(1); } to { transform: scaleY(1.35); } }
@@ -917,7 +947,7 @@ body.view-list { background: #ecebe6 !important; }
 <header class="max-w-7xl mx-auto px-4 pt-6 pb-4">
   <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
     <div>
-      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <button type="button" data-clog class="text-[color:var(--red2)] underline decoration-dotted underline-offset-2" title="更新履歴を見る">v1.2.7</button></div>
+      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <button type="button" data-clog class="text-[color:var(--red2)] underline decoration-dotted underline-offset-2" title="更新履歴を見る">v1.2.8</button></div>
       <h1 class="serif text-2xl md:text-4xl font-black leading-tight">
         カメラ機材<span class="text-[color:var(--red2)]">SN比</span>診断
       </h1>
@@ -1263,7 +1293,7 @@ body.view-list { background: #ecebe6 !important; }
   <div class="redline max-w-xs mx-auto mb-4 opacity-60"></div>
   <div>※入力データはお使いのブラウザ内（localStorage）にのみ保存され、外部サーバーには送信されません。</div>
   <div>※アクセス数の集計に <a href="https://www.goatcounter.com/" target="_blank" rel="noopener" class="underline">GoatCounter</a> を使用しています（Cookieなし・個人を特定する情報は収集しません）。</div>
-  <div>カメラ機材SN比診断 v1.2.7 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
+  <div>カメラ機材SN比診断 v1.2.8 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
   <div><button type="button" data-clog class="underline text-[color:var(--brass2)]">📜 更新履歴</button></div>
 </footer>
 <div id="clogModal" class="clog-ov hidden" role="dialog" aria-modal="true" aria-labelledby="clogTitle">
@@ -1599,6 +1629,7 @@ const legendOf = b => { if (!b || (b.brand && b.brand !== 'nikon' && b.brand !==
 const isLegendSlr = b => !!legendOf(b);
 const isNikonZBody = b => !!b && b.brand === 'nikon' && b.mount === 'nikon_z';
 /* キヤノン EOS R3。発売時の公式キャッチコピーは「無双。」 */
+const isMakieLens = l => l.type === 'prime' && !['tele', 'super'].includes(FOCAL_GROUP[l.focal]) && (l.grade === 'kit' || (l.price > 0 && l.price <= 3));   // 撒き餌：安い単焦点（撒き餌グレード or 3万円以下）。RF600mm F11 などの超望遠は除く
 const isKissBody = b => /EOS\s?Kiss/i.test(`${b.model || ''} ${b.name || ''}`);   // EOS Kiss（フィルムもデジタルも）
 const isR3Body = b => /EOS\s?R3(?![0-9A-Za-z])/.test(`${b.model || ''} ${b.name || ''}`);
 /* RICOH GR（フィルムのGR1・GR21、GR DIGITAL、GR II〜GR IV など）。GRのファンは濃いので、特別扱い */
@@ -2538,6 +2569,11 @@ const YAKU = [
    },
    h:'', g:''},
   /* ===== フィルム機が増えて、安いものばかり ===== */
+  {id:'makie_zako', name:'撒き餌で釣られたざーこざーこ💛', yomi:'しょうごうじゅよ', em:'釣', kind:'tane', kl:'称号', frame:'gold', ribbon:'称号授与', pri:46,
+   desc:'安い単焦点（撒き餌・3万円以下）を持っている',
+   test: m => m.cur.some(isMakieLens),
+   h:'称号『撒き餌で釣られたざーこざーこ💛』を授与。「安いのに明るい！ボケる！」と喜んだその瞬間、メーカーの釣り針はもう刺さっています。次は「F1.4なら…」「GMなら…」。撒き餌は餌、本命はその先の高いレンズ。釣られたのはあなたです。ざーこ💛',
+   g:'称号『撒き餌で釣られたざーこざーこ💛』を授与。安くて明るい単焦点は、写真がいちばん楽しくなる1本。ここから広がる世界を楽しんでください。'},
   {id:'junk_box', name:'ジャンク箱漁り', yomi:'しょうごうじゅよ', em:'箱', kind:'tane', kl:'称号', frame:'gold', ribbon:'称号授与', pri:47,
    desc:'フィルム機が2台以上（ボディの半分以上）で、どれも3万円以下',
    test: isJunkBox,
@@ -3393,61 +3429,196 @@ function buildKarte(m) {
   return out.join('');
 }
 
+/* 天啓：日替わりのお告げ（その日のうちは同じものが出る）。コシナもその中のひとつ */
+function tenkeiOf(m, [cosinaHave, cosinaBuy]) {
+  const pool = [
+    m.cur.some(isCosina) ? cosinaHave : cosinaBuy,
+    T('カメラを置いて、今日は散歩しろ。……いや、やっぱり持っていけ。置いていった日に限って、いい光が来る。', '今日は気楽な散歩写真の日。1枚だけ撮って帰るのも立派な一日です。'),
+    T('防湿庫の湿度計に話しかけろ。「40%」と答えたら、すべては順調だ。答えなかったら、それも順調だ。', '防湿庫の湿度計をのぞいてみましょう。40%前後なら、機材たちは元気です。'),
+    T('ボディを逆さに構えて1日過ごせ。世界の見え方が変わる。主に首が痛くなる。', 'いつもと違う構え方・高さで撮ってみると、見慣れた景色が新鮮に見えます。'),
+    T('次の満月の夜、50mmで月を撮れ。小さい。それが謙虚さだ。', '満月の夜に、手持ちのレンズで月を撮ってみては。小さくても、それはそれで味があります。'),
+    T('レンズキャップを1つ失くせ。失くしたキャップの数だけ、人は強くなる。', 'レンズキャップは予備をひとつ。失くしても笑って済ませられます。'),
+    T('買おうとしているレンズの重さぶん、米を担いで1日歩け。それでも欲しければ買え。', '気になるレンズは、重さも含めて一度レンタルで試してみると安心です。'),
+    T('今日撮る写真はすべてモノクロで見ろ。色を失って初めて、光が見える。……たぶん。', '一日だけモノクロで撮ってみると、光と影の見え方が変わります。'),
+    T('カメラバッグの中身を全部床に並べて撮れ。それがあなたの自画像だ。たいてい、レンズ拭きが3枚出てくる。', '機材を並べて記念撮影してみては。持ち物を見直すきっかけにもなります。'),
+    T('24mmと85mmで迷ったら、50mmを買え。50mmで迷ったら、もう持っているはずだ。確認しろ。', '画角で迷ったら、手持ちの50mm（またはズームの50mm域）で一日歩いてみましょう。'),
+    T('ストラップを派手な色に替えよ。運気とSN比が上がる（根拠はない）。', 'ストラップを好きな色に替えると、持ち出す回数が増えるかもしれません。'),
+    T('シャッター音を口で言いながら撮れ。「カシャッ」。周囲の視線が、そのままレフ板になる。', '撮る楽しさを声に出すくらいの気持ちで。今日はたくさんシャッターを切りましょう。'),
+    T('中古屋の青い箱を3回覗け。4回目は覗くな。戻れなくなる。', '中古屋さんのジャンクコーナーは、眺めるだけでも楽しい場所です。ほどほどに。'),
+    T('いちばん安いレンズで、いちばん大事な人を撮れ。写真の価値は、値札の外にある。', '手持ちのいちばん気軽なレンズで、身近な人を撮ってみましょう。きっと良い一枚になります。'),
+    T('ファインダーを覗く前に、肉眼で10秒見ろ。たいてい、肉眼のほうが画素数が多い。', '撮る前に、少しだけ肉眼で景色を眺めてみると、構図が決まりやすくなります。'),
+  ];
+  if (m.nCab >= 2) pool.push(T('防湿庫のいちばん奥のレンズを、今日のエースにせよ。彼はずっと待っていた。', '防湿庫で眠っているレンズを、今日は連れ出してあげましょう。'));
+  if (m.N === 0) pool.push(T('ボディキャップで撮れ。それがピンホールへの第一歩であり、レンズ沼への最後の抵抗だ。', 'まずは1本目のレンズから。どんな写りか、楽しみですね。'));
+  if (m.nb >= 3) pool.push(T('ボディを全部並べて、どれが一番かわいいか決めろ。決められないなら、全部持って出かけろ。肩が壊れる。', 'ボディを並べて眺める時間も、カメラの楽しみのひとつです。'));
+  if ((m.leicaItems || []).length || [...m.bodies, ...m.cur].some(x => x.leica)) pool.push(T('赤い丸を拝め。……拝んだら、撮りに行け。拝むためのカメラではない。', 'ライカは持ち出してこそ。今日は散歩に連れていきましょう。'));
+  const d = new Date(), key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+  let h = 0; for (const c of key) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  h = Math.imul(h ^ (h >>> 13), 2654435761) >>> 0;   // 日ごとに順番どおりにならないよう混ぜる
+  return pool[h % pool.length];
+}
+/* ===== 処方箋（買う・売る・持ち出す）：候補をいくつも挙げて点数をつけ、いちばん効くものを出す。理由と次点も添える ===== */
+const RX_ZOOMS = new Set(['wide_zoom', 'std_zoom', 'mid_zoom', 'tele', 'super_zoom']);
+const rxMountName = x => { const o = x && mountOf(x) && MOUNT_BY[x.mount]; return o ? (o.s || o.l) : ''; };
+const rxFor = b => { const n = rxMountName(b); return n ? `（${n}用）` : ''; };
+const rxU = (cur, drop) => { const rest = cur.filter(l => l !== drop); return rest.length ? sum(rest, l => rankW(l.rank)) / rest.length : 0; };
+const rxPct = u => `${Math.round(u * 100)}%`;
+function rxPick(cands) {   // 点数の高い順。同じ「話題」は1つだけ
+  const seen = new Set(), out = [];
+  cands.filter(c => c && c.sc > 0).sort((a, b) => b.sc - a.sc).forEach(c => { if (!seen.has(c.topic)) { seen.add(c.topic); out.push(c); } });
+  return out;
+}
+function rxSeason() {
+  const mo = new Date().getMonth();
+  if (mo === 11 || mo <= 1) return T('冬はイルミネーションと雪。寒さでバッテリーが減るので予備を懐に。', '冬はイルミネーションや雪景色が旬。予備バッテリーはポケットで温めて。');
+  if (mo <= 4) return T('春は桜と新緑。同じ桜を撮る群衆の、半歩外側に立て。', '春は桜と新緑が旬。人の少ない朝がおすすめです。');
+  if (mo <= 7) return T('夏は紫陽花・花火・入道雲。熱中症とレンズの結露に注意。', '夏は紫陽花・花火・夏空が旬。水分補給を忘れずに。');
+  return T('秋は紅葉と夕焼け。日没が早いぶん、ゴールデンアワーが近い。', '秋は紅葉と夕焼けが旬。夕方の光がいちばんきれいな季節です。');
+}
+function rxTheme(l) {
+  const g = FOCAL_GROUP[l.focal];
+  if (l.type === 'macro') return T('道端の花と虫。しゃがんだ回数だけ上手くなる。', '道端の花や小物に、ぐっと寄って撮る日に。');
+  if (l.type === 'fisheye') return T('いつもの交差点を、地球ごと撮れ。', 'いつもの景色を魚眼で丸ごと。見慣れた街が別世界になります。');
+  if (l.type === 'old') return T('逆光に向けろ。フレアとゴーストは、オールドレンズの給料だ。', '逆光で撮ると、オールドレンズならではの柔らかい光が出ます。');
+  if (l.type === 'super_zoom') return T('旅。1本で全部撮るつもりで行け。交換の手間がないぶん、シャッターを切れ。', '旅のお供に。1本で広角から望遠まで楽しめます。');
+  if (g === 'wide' || l.type === 'wide_zoom') return T('建物と空。広角は「引く」レンズではない、「寄る」レンズだ。', '建物や空を広く。手前のものに寄ると広角らしさが出ます。');
+  if (g === 'tele' || g === 'super' || l.type === 'tele') return T('野鳥・電車・運動会。遠くのものを引き寄せ、背景を圧縮しろ。', '野鳥や電車、スポーツなど、遠くのものを引き寄せて。');
+  if (g === 'mid' || l.type === 'mid_zoom') return T('人。家族か友人を1人連れ出せ。風景で中望遠を言い訳にするな。', '人を撮る日に。家族や友人のさりげない表情を。');
+  return T('街スナップ。ズームは足で。50歩歩いたら1枚撮れ。', '街歩きスナップに。気になったものを気軽に1枚ずつ。');
+}
+
+function rxBuy(m) {
+  const cur = m.cur, main = m.mainBody, Y = id => m.yakuIds.has(id);
+  const onMain = main && !isIntegrated(main) ? cur.filter(l => lensHasBody(l, [main])) : cur;
+  const g = k => onMain.some(l => FOCAL_GROUP[l.focal] === k);
+  const fastPrime = onMain.some(l => (l.type === 'prime' || l.type === 'macro') && l.grade === 'pro');
+  const aps = main && SENSOR_CLASS[main.sensor] === 'aps', mft = main && SENSOR_CLASS[main.sensor] === 'mft';
+  const fifty = aps ? '換算50mm＝APS-Cなら33〜35mm' : mft ? '換算50mm＝MFTなら25mm' : '50mm';
+  const thirtyfive = aps ? '換算35mm＝APS-Cなら23mm' : mft ? '換算35mm＝MFTなら17mm' : '35mm';
+  const f = rxFor(main), mn = main ? `「${main.name}」` : '';
+  const prices = cur.map(valOf).filter(p => p > 0).sort((a, b) => a - b), med = prices.length ? prices[prices.length >> 1] : 0;
+  const bud = med ? T(`（あなたの買い物の中央値は${f1(med)}万円。その1.5倍までなら「いつもの範囲」です）`, `（いつものお買い物の目安：${f1(med)}万円前後）`) : '';
+  const C = [];
+  const add = (topic, sc, s, h, gtxt, why) => C.push({topic, sc, s, v: T(h, gtxt), why});
+  if (m.nb === 0 && m.N > 0) {
+    const mc = {}; cur.forEach(l => { const k = mountOf(l); if (k) mc[k] = (mc[k] || 0) + 1; });
+    const top = Object.keys(mc).sort((a, b) => mc[b] - mc[a])[0], tn = top ? rxMountName({mount: top}) : '';
+    add('body', 100, 'ボディ', `ボディ${tn ? `（${tn}）` : ''}。レンズを付ける胴体がありません。生首鑑賞はそろそろ卒業を。`, `まずはボディを1台${tn ? `（${tn}）` : ''}。手持ちのレンズが息を吹き返します。`,
+      `レンズ${m.N}本・${f1(m.Ltotal)}万円ぶんが、どれも写真を撮れない状態です。${tn ? `いちばん多いのは${tn}のレンズ（${mc[top]}本）。` : ''}`);
+  }
+  if (m.N === 0 && m.nb > 0) {
+    if (m.bodies.every(isIntegrated)) add('none0', 90, '撮影', 'なし。レンズ一体型だけで完結しているなら、それは悟りです。買うのは交通費だけでいい。', 'レンズ一体型のカメラで十分楽しめます。まずはたくさん撮りましょう。', 'レンズ交換式のボディがないので、交換レンズは不要です。');
+    else add('std', 100, '標準ズーム', `標準ズーム1本${f}。話はそれからです。`, `まずは標準ズームを1本${f}。一番出番の多い画角から始めましょう。`, `${mn}に付けるレンズがまだありません。`);
+  }
+  if (m.nb > 0 && m.orphans.length) {
+    const o = [...m.orphans].sort((a, b) => valOf(b) - valOf(a)), on = rxMountName(o[0]);
+    add('orphan', 70 + Math.min(20, sum(o, valOf)), `${on || 'そのマウント'}のボディ`, `${on ? `${on}の` : ''}ボディ（中古で十分）。「${o[0].name}」${o.length > 1 ? `ほか${o.length - 1}本` : ''}は、手持ちのどのボディにもアダプターでも付きません。買うか、売るか、二択です。`,
+      `「${o[0].name}」を付けられるボディ${on ? `（${on}）` : ''}を1台。中古でも十分です。`, `生首（付くボディがないレンズ）が${o.length}本・${f1(sum(o, valOf))}万円ぶんあります。`);
+  }
+  if (m.N >= 7 && m.U < 0.4) add('nothing', 95, '撮影旅行', 'なし。買う前に防湿庫を開けろ。今月の機材予算は全額「撮影旅行費」に振り替えです。', '今は新しいレンズより、手持ちを使い込む時期かも。撮影旅行がおすすめです。', `${m.N}本のうち、ちゃんと働いているのは稼働率${rxPct(m.U)}ぶん。足りないのは機材ではなく出番です。`);
+  else if (m.nCab >= 3) add('nothing', 80, '撮影旅行', `なし。防湿庫の住人が${m.nCab}本。新入りを迎える前に、住人に家賃（出番）を払わせろ。`, `防湿庫で眠っているレンズが${m.nCab}本あります。まずは彼らに出番を。`, '眠っている機材が多いうちは、何を買っても同じ運命をたどりがちです。');
+  if (main && !isIntegrated(main) && m.ratio >= 3 && onMain.filter(isPro).length >= 2 && (main.grade === 'entry' || main.pixel === 'low' || valOf(main) < 8))
+    add('bodyup', 76, 'ボディの更新', `ボディの更新${f}。${mn}が、高級レンズ${onMain.filter(isPro).length}本の足を引っ張っています。レンズは一生、ボディは消耗品。今が替えどきです。`,
+      `ボディの買い替え${f}を検討しても。いいレンズの力を、さらに引き出せます。`, `レンズ${f1(m.Ltotal)}万円に対して、ボディは${f1(m.B)}万円（名目L/B比${f1(m.ratio)}）。このバランスなら、伸びしろはボディ側にあります。`);
+  if (Y('dobu')) add('hires', 78, '大口径レンズ', `高画素機に見合う大口径レンズ（F1.4〜F2.8）を最低1本${f}。今のままだと画素の大半が便利ズームの甘さを記録しているだけです。`, `高画素機の解像力を活かせる、明るい高性能レンズを1本${f}。写りの違いに驚くはずです。`, '高画素ボディに、撒き餌・便利ズーム中心の組み合わせです。');
+  if (m.type.key === 'school') add('school', 72, '休日用の単焦点', `仕事道具とは別に、休日の自分のための明るい単焦点（${thirtyfive} or ${fifty}）を1本。現場の1本では撮れない写真が待っています。`, `お休みの日用に、軽くて明るい単焦点を1本。撮る楽しさがまた一つ増えます。`, '仕事・行事向けの構成に見えます。');
+  if (Y('alpha_shock')) add('af', 68, 'AFレンズ', '現行AFボディ＋AF単焦点を1本（まずはレンタルでも可）。瞳AFが一発で合う衝撃を浴びてから、改めてMFに帰ってきてください。', '最新のAFレンズを一度レンタルしてみては。MFの良さを再確認するきっかけにもなります。', 'MF・オールド中心の構成です。');
+  if (Y('maker_hate')) add('pure', 66, '純正レンズ', `純正の標準ズームか単焦点を1本${f}。ボディ設計者が想定した「基準の写り」を知らずに個性派を語るのは早すぎます。`, `純正レンズを1本${f}。ボディ本来の基準の写りを知ると、手持ちの個性派レンズもより楽しめます。`, 'サードパーティ・他社製が中心です。');
+  if (Y('mft_dakyo')) add('mft', 64, 'MFTのマクロ', 'MFT用のマクロか、F2.8通しの標準ズーム。どちらも嫌ならフルサイズへ帰りましょう。', 'MFT用のマクロレンズかF2.8標準ズームを1本。MFTの魅力が一段と引き立ちます。', 'MFTの強み（小ささ・寄れる）を活かせていない構成です。');
+  if (Y('yutosei')) add('fast', 62, '大口径単焦点', `大口径単焦点を1本${f}。大三元というチュートリアルはクリア済み、ここからが本編です。`, `明るい単焦点を1本${f}。ズームでは出せない空気感が手に入ります。`, '大三元ズームがそろっています。');
+  else if (m.N && !fastPrime) {
+    const has50 = onMain.some(l => l.focal === 'f50'), pick = has50 ? thirtyfive : fifty;
+    add('fast', onMain.some(isPro) ? 52 : 60, '大口径単焦点', `大口径単焦点（${pick}、F1.4〜F1.8クラス）を1本${f}。${onMain.some(isPro) ? 'ズームの高級レンズはあっても、ボケと暗所は単焦点の領分です。' : '撒き餌・便利ズームから卒業する最短ルートです。'}`,
+      `明るい単焦点（${pick}）を1本${f}。写真の雰囲気がガラッと変わります。`, `${mn || '手持ち'}に付く明るい単焦点がありません。${has50 ? '50mmはあるので、次は35mmで。' : ''}`);
+  }
+  if (m.N && m.ratio < 1) add('ratio', 58, 'ボディ超えのレンズ', `ボディ超えのレンズを。あと約${f1(m.B - m.Ltotal)}万円分レンズに回せば名目L/B比1.0に到達します。`, `あと約${f1(m.B - m.Ltotal)}万円ほどレンズに投資すると、L/B比1.0のバランス型になります。`, `ボディ${f1(m.B)}万円に対してレンズ${f1(m.Ltotal)}万円。写りを決めるのは、たいていレンズ側です。`);
+  if (Y('ssd')) add('ssd', 45, 'SSD', 'レンズではなく4TB以上のSSD。あなたのPCが一番悲鳴を上げています。', '大容量SSD。超高画素データの管理が快適になります。', '超高画素のデータは、1枚で100MBを超えることもあります。');
+  if (m.N) {
+    const sz = onMain.some(l => l.type === 'super_zoom');
+    if (!g('wide')) add('wide', 55, '広角', `広角を1本${f}。風景も室内も撮れない構成で「何でも撮れます」と言うのはやめましょう。`, `広角レンズを1本${f}。風景や室内で世界が広がります。`, `${mn || '手持ち'}に付くレンズに、28mmより広い画角がありません。`);
+    if (!g('tele') && !g('super')) add('tele', sz ? 30 : 50, '望遠', `望遠を1本${f}。${sz ? '便利ズームの望遠端は「届く」だけ。写るのは本物の望遠です。' : '被写体に近づけない構成は、撮りたいものから逃げている証拠です。'}`, `望遠レンズを1本${f}。スポーツや野鳥、圧縮効果の世界が楽しめます。`, sz ? '望遠域は高倍率ズームだけでまかなっています。' : '100mmより長い画角がありません。');
+    if (!g('mid')) add('mid', 40, '中望遠', `中望遠（85mm前後）を1本${f}。ポートレートを撮らない人生でも、持っておくと人に頼まれます。`, `中望遠（85mm前後）があると、人物撮影がぐっと楽しくなります。`, '85〜135mmあたりが空いています。');
+    if (m.N >= 4 && !cur.some(l => l.type === 'macro')) add('macro', 32, 'マクロ', `マクロを1本${f}。世界の解像度を上げるいちばん安い方法は、寄ることです。`, `マクロレンズを1本${f}。身近なものが、まったく違って見えます。`, `レンズ${m.N}本あって、マクロだけがいません。`);
+    if (m.nb === 1 && main && !isIntegrated(main) && m.working.length >= 3 && g('wide') && (g('tele') || g('super')))
+      add('2nd', 28, '2台目のボディ', `2台目のボディ（${rxMountName(main) || '同じマウント'}・中古で可）。働き者のレンズが${m.working.length}本いるのに、付けられるのは常に1本だけ。交換している間にシャッターチャンスは逃げます。`,
+        `同じマウントのサブボディを1台。広角と望遠を付けっぱなしにできて便利です。`, 'ボディ1台に、よく使うレンズが何本もあります。');
+  }
+  add('enough', 1, '遠征', 'もう十分。次に買うべきは機材ではなく遠征の交通費です。', '構成は完成形。次は撮影の旅に投資しましょう。', '画角も明るさもそろっています。');
+  const ps = rxPick(C), top = ps[0], alt = ps.find((c, i) => i > 0 && c.topic !== 'enough');
+  return {v: top.v + (['nothing', 'enough', 'none0', 'ssd', 'body', 'bodyup', 'orphan', '2nd'].includes(top.topic) ? '' : bud), why: top.why, alt: alt ? alt.s : ''};
+}
+
+function rxSell(m) {
+  const cur = m.cur, Y = id => m.yakuIds.has(id), C = [];
+  const mainLensSet = new Set(m.mainBody && !isIntegrated(m.mainBody) ? cur.filter(l => lensHasBody(l, [m.mainBody])) : cur);
+  const onlyOnMain = l => mainLensSet.has(l) && mainLensSet.size === 1;
+  const effL = l => { const u0 = rxPct(m.U), u1 = rxPct(rxU(cur, l)); return u0 === u1 ? '' : T(`売れば稼働率は${u0}→${u1}。`, `整理すると稼働率は${u0}→${u1}になります。`); };
+  const cheap = x => valOf(x) < 1.5;
+  const add = (topic, sc, x, h, gtxt, why) => C.push({topic, sc, s: `「${x.name}」`, v: T(h, gtxt), why});
+  cur.forEach(l => {
+    if (l.rank === 'ace' || onlyOnMain(l) || l.buy === 'junk') return;
+    const orphan = m.orphans.includes(l), p = valOf(l);
+    const grp = FOCAL_GROUP[l.focal], sole = !orphan && !cur.some(o => o !== l && FOCAL_GROUP[o.focal] === grp && lensHasBody(o, m.bodies));
+    const soleNote = sole ? T(`ただし${short(FOCALS, l.focal)}はこれ1本きり。売るなら、その画角を捨てる覚悟で。`, `${short(FOCALS, l.focal)}はこの1本だけなので、売る前に出番を作るのも手です。`) : '';
+    const k = sole ? 0.6 : 1;
+    if (orphan) add('l:' + l.id, 40 + p, l, `「${l.name}」（${f1(p)}万円）。付けられるボディが手元にありません。飾り物にするには高すぎる。${effL(l)}`, `「${l.name}」は今のボディに付かないので、譲るかボディを迎えるか検討を。`, '手持ちのどのボディにも、アダプターでも付かないレンズです。');
+    else if (l.rank === 'cabinet') add('l:' + l.id, ((cheap(l) ? 3 : 30) + p) * k, l, cheap(l) ? `「${l.name}」……と言いたいが、売っても数千円。売るより、誰かに譲るか、明日持ち出せ。` : `「${l.name}」（${f1(p)}万円）。防湿庫歴が長いなら、今日が一番高く売れる日です。${effL(l)}`,
+      `「${l.name}」の出番を作るか、次の人に譲るか検討してもいいかもしれません。`, `防湿庫の住人です。${l.buy === 'new' && p >= 10 ? '新品で買った高いレンズほど、寝かせるほど値が下がります。' : ''}${soleNote}`);
+    else if (l.rank === 'bench' && m.nBench >= 2) add('l:' + l.id, (12 + p * 0.3) * k, l, `「${l.name}」。控えが${m.nBench}本いるチームは弱い。安い控えから放出を。${effL(l)}`, `控えのレンズが${m.nBench}本あります。「${l.name}」から整理を検討しても。`, '控え（たまにしか使わない）のレンズが複数あります。');
+  });
+  ['f50', 'f35', 'f85', 'f135'].forEach(fc => { const same = cur.filter(l => l.focal === fc && l.type !== 'macro'); if (same.length < 3) return;
+    const l = [...same].sort((a, b) => RANK_ORDER[b.rank] - RANK_ORDER[a.rank] || valOf(a) - valOf(b))[0]; if (l.rank === 'ace') return;
+    add('l:' + l.id, 26 + valOf(l) * 0.3, l, `「${l.name}」。${short(FOCALS, fc)}が${same.length}本。描写の違いを語れるなら残せ、語れないなら一番出番の少ないこの1本から。`, `同じ画角が${same.length}本あるので、「${l.name}」を整理候補にしても。`, `${short(FOCALS, fc)}のレンズが${same.length}本あります。`); });
+  cur.filter(l => l.grade === 'kit' && l.rank !== 'ace').forEach(l => {
+    const up = cur.find(o => o !== l && isPro(o) && (o.focal === l.focal || (RX_ZOOMS.has(l.type) && o.type === l.type)));
+    if (up) add('l:' + l.id, 22 + valOf(l) * 0.5, l, `「${l.name}」。同じ役どころに「${up.name}」がいるのに撒き餌を残すのは未練です。`, `「${l.name}」は「${up.name}」と役どころが重なるので、整理候補かもしれません。`, `上位の「${up.name}」と、画角・役割が重なっています。${cheap(l) ? '下取りの足しは少ないので、軽さ用に残す手もあります。' : ''}`);
+  });
+  if (m.nb >= 2) {
+    const bs = [...m.bodies].filter(b => b !== m.mainBody).sort((a, b) => RANK_ORDER[b.rank] - RANK_ORDER[a.rank] || valOf(a) - valOf(b));
+    bs.forEach(b => {
+      const idle = b.rank === 'cabinet' || b.rank === 'bench', fitsNone = !isIntegrated(b) && mountOf(b) && !cur.some(l => lensHasBody(l, [b]));
+      const sameMount = mountOf(b) && m.bodies.some(o => o !== b && o.mount === b.mount && RANK_ORDER[o.rank] <= RANK_ORDER[b.rank]);
+      let sc = (idle ? 20 : 0) + (fitsNone ? 25 : 0) + (sameMount ? 8 : 0) + (Y('zoushoku') ? 10 : 0) + valOf(b) * 0.4;
+      if (b.grade === 'film' || b.leica) sc *= 0.4;   // フィルム機とライカは「売るより持て」寄り
+      if (sc < 15 || b.buy === 'junk') return;
+      C.push({topic: 'b:' + b.id, sc, s: `ボディ「${b.name}」`, v: T(`ボディ「${b.name}」（${f1(valOf(b))}万円）。${fitsNone ? '付けるレンズが1本もない。' : sameMount ? `同じマウントに、もっと使っているボディがいる。` : ''}手は2本、ボディは${m.nb}台。算数が合いません。`, `ボディ「${b.name}」の整理を検討しても良いかもしれません。`),
+        why: fitsNone ? 'このボディに付くレンズが手持ちにありません。' : sameMount ? `${rxMountName(b)}のボディが複数あり、こちらは出番が少なめです。` : `ボディが${m.nb}台あります。`});
+    });
+  }
+  const ps = rxPick(C);
+  if (!ps.length) return {v: T('なし。売るものがない構成は健全の証。…と言いつつ、新製品が出たら話は別でしょう。', '手放す必要のある機材はありません。健全な構成です。'), why: m.N ? 'エース以外も、それぞれ出番があります。' : '', alt: ''};
+  return {v: ps[0].v, why: ps[0].why, alt: ps[1] ? ps[1].s : '', target: ps[0].topic};
+}
+
+function rxCarry(m, sellTopic) {
+  const cur = m.cur, bodies = m.bodies;
+  if (!cur.length && !bodies.length) return {v: T('持ち出すものがありません。', '最初の1本を迎えたら、まずは近所の散歩から。'), why: ''};
+  if (!cur.length) { const b = m.mainBody; return {v: T(`「${b.name}」を首から下げて、とにかく外へ。`, `「${b.name}」を持って、近所を一周してみましょう。`), why: rxSeason()}; }
+  const usable = cur.filter(l => lensHasBody(l, bodies));
+  const idle = usable.filter(l => l.rank === 'bench' || l.rank === 'cabinet').sort((a, b) => (b.rank === 'cabinet') - (a.rank === 'cabinet') || valOf(b) - valOf(a));
+  const pickBody = l => { const fit = bodies.filter(b => lensHasBody(l, [b])).sort((a, b) => (RANK_ORDER[b.rank] >= 2) - (RANK_ORDER[a.rank] >= 2) || RANK_ORDER[a.rank] - RANK_ORDER[b.rank]); return fit[0] || null; };
+  let lead, why;
+  if (idle.length) { lead = idle[0]; why = `${lead.rank === 'cabinet' ? '防湿庫の住人' : '控え'}の中でいちばん高いレンズです（${f1(valOf(lead))}万円）。`; }
+  else if (m.aces.length) { lead = [...m.aces].sort((a, b) => valOf(b) - valOf(a))[0]; why = 'エースはもう働いています。次は「行き先」を変える番です。'; }
+  else { lead = [...usable.length ? usable : cur].sort((a, b) => valOf(b) - valOf(a))[0]; why = 'エースがまだいません。今日いちばん楽しかった1本が、明日のエースです。'; }
+  const body = lensHasBody(lead, bodies) ? pickBody(lead) : null;
+  const sub = usable.filter(l => l !== lead && FOCAL_GROUP[l.focal] !== FOCAL_GROUP[lead.focal] && lensHasBody(l, body ? [body] : bodies))
+    .sort((a, b) => RANK_ORDER[a.rank] - RANK_ORDER[b.rank] || valOf(a) - valOf(b))[0];
+  const bodyTxt = body ? T(`ボディは「${body.name}」${RANK_ORDER[body.rank] >= 2 ? '（こっちも寝ていた）' : ''}。`, `ボディは「${body.name}」で。`) : '';
+  const subTxt = sub && m.N >= 3 ? T(`保険は「${sub.name}」1本だけ。それ以上持つと、また交換に逃げる。`, `サブに「${sub.name}」を1本だけ。`) : '';
+  const last = sellTopic === 'l:' + lead.id;
+  const head = idle.length ? (last ? T(`「${lead.name}」。売る前の最後のチャンスだ。次の週末はこの1本縛りで。撮れたら残せ、撮れなかったら売れ。`, `「${lead.name}」で一度お出かけを。楽しかったら残し、そうでなければ次の人へ。`) : T(`「${lead.name}」。次の週末はこの1本縛りで。`, `次のお出かけは「${lead.name}」で。`)) : m.aces.length ? T(`エースの「${lead.name}」を、行ったことのない場所へ。`, `エースの「${lead.name}」と、行ったことのない場所へ。`) : T(`「${lead.name}」。まずこれをエースに指名して連れ出せ。`, `「${lead.name}」を、まずは「エース」として持ち出してみましょう。`);
+  const orphanNote = !lensHasBody(lead, bodies) ? T('（ただし付くボディがない。先にそっちをどうにかしろ）', '（付けられるボディがないので、まずはボディかアダプターを）') : '';
+  return {v: `${head}${orphanNote}${bodyTxt}${subTxt} ${T('お題：', 'テーマ：')}${rxTheme(lead)}`, why: `${why} ${rxSeason()}`};
+}
+
 function buildRx(m) {
   const rx = [];
-  const cur = m.cur;
-  const hasG = g => cur.some(l => FOCAL_GROUP[l.focal] === g);
-  const hasProMain = cur.some(l => isPro(l) && (l.type === 'std_zoom' || l.type === 'prime'));
-  const Y = id => m.yakuIds.has(id);
-  // 買うべき
-  let buy;
-  if (m.nb === 0 && m.N > 0) buy = T('ボディ。レンズを付ける胴体がありません。生首鑑賞はそろそろ卒業を。', 'まずはボディを1台。手持ちのレンズが息を吹き返します。');
-  else if (m.N === 0) buy = T('標準ズーム1本。話はそれからです。', 'まずは標準ズームを1本。一番出番の多い画角から始めましょう。');
-  else if (Y('dobu')) buy = T('高画素機に見合う大口径レンズ（F1.4〜F2.8）を最低1本。今のままだと画素の大半が便利ズームの甘さを記録しているだけです。', '高画素機の解像力を活かせる、明るい高性能レンズを1本。写りの違いに驚くはずです。');
-  else if (m.type.key === 'school') buy = T('仕事道具とは別に、休日の自分のための明るい単焦点（35mm or 50mm）を1本。現場の1本では撮れない写真が待っています。', 'お休みの日用に、軽くて明るい単焦点を1本。撮る楽しさがまた一つ増えます。');
-  else if (Y('alpha_shock')) buy = T('現行AFボディ＋AF単焦点を1本（まずはレンタルでも可）。瞳AFが一発で合う衝撃を浴びてから、改めてMFに帰ってきてください。', '最新のAFレンズを一度レンタルしてみては。MFの良さを再確認するきっかけにもなります。');
-  else if (Y('maker_hate')) buy = T('純正の標準ズームか単焦点を1本。ボディ設計者が想定した「基準の写り」を知らずに個性派を語るのは早すぎます。', '純正レンズを1本。ボディ本来の基準の写りを知ると、手持ちの個性派レンズもより楽しめます。');
-  else if (Y('mft_dakyo')) buy = T('MFT用のマクロか、F2.8通しの標準ズーム。どちらも嫌ならフルサイズへ帰りましょう。', 'MFT用のマクロレンズかF2.8標準ズームを1本。MFTの魅力が一段と引き立ちます。');
-  else if (m.N >= 7 && m.U < 0.4) buy = T('なし。買う前に防湿庫を開けろ。今月の機材予算は全額「撮影旅行費」に振り替えです。', '今は新しいレンズより、手持ちを使い込む時期かも。撮影旅行がおすすめです。');
-  else if (Y('yutosei')) buy = T('大口径単焦点を1本。大三元というチュートリアルはクリア済み、ここからが本編です。', '明るい単焦点を1本。ズームでは出せない空気感が手に入ります。');
-  else if (!hasProMain) buy = T('大口径単焦点（35mm or 50mm、F1.4〜F1.8クラス）を1本。撒き餌・便利ズームから卒業する最短ルートです。', '明るい単焦点（35mmや50mm）を1本。写真の雰囲気がガラッと変わります。');
-  else if (m.ratio < 1) buy = T(`ボディ超えのレンズを。あと約${f1(m.B - m.Ltotal)}万円分レンズに回せば名目L/B比1.0に到達します。`, `あと約${f1(m.B - m.Ltotal)}万円ほどレンズに投資すると、L/B比1.0のバランス型になります。`);
-  else if (Y('ssd')) buy = T('レンズではなく4TB以上のSSD。あなたのPCが一番悲鳴を上げています。', '大容量SSD。超高画素データの管理が快適になります。');
-  else if (!hasG('wide')) buy = T('広角を1本。風景も室内も撮れない構成で「何でも撮れます」と言うのはやめましょう。', '広角レンズを1本。風景や室内で世界が広がります。');
-  else if (!hasG('tele')) buy = T('望遠を1本。被写体に近づけない構成は、撮りたいものから逃げている証拠です。', '望遠レンズを1本。スポーツや野鳥、圧縮効果の世界が楽しめます。');
-  else if (!hasG('mid')) buy = T('中望遠（85mm前後）を1本。ポートレートを撮らない人生でも、持っておくと人に頼まれます。', '中望遠（85mm前後）があると、人物撮影がぐっと楽しくなります。');
-  else buy = T('もう十分。次に買うべきは機材ではなく遠征の交通費です。', '構成は完成形。次は撮影の旅に投資しましょう。');
-  if (feat('gag') && m.cur.some(isCosina)) rx.push({icon:'🛐', k:'天啓', v: T('すでにコシナを持っている。レンズの悩みは解決済みだ。ボディとお金の悩みは……コシナにもどうにもならない。以下の処方箋は参考です。', 'コシナのレンズをお持ちです。レンズの悩みはもう解決しています。以下はそれ以外の参考です。')});
-  else if (feat('gag')) rx.push({icon:'🛐', k:'天啓', v: T('コシナを買うんだ。コシナを選べば全てが解決する。', 'まずはコシナのレンズを1本どうでしょう。きっと悩みが解決します。')});
-  rx.push({icon:'🛒', k:'次に買うべき', v: buy});
-
-  // 売るべき
-  let sell;
-  const cab = [...cur.filter(l => l.rank === 'cabinet').map(x => ({x, n:'レンズ'})), ...m.bodies.filter(b => b.rank === 'cabinet').map(x => ({x, n:'ボディ'}))]
-    .sort((a, b) => b.x.price - a.x.price);
-  const dupKit = cur.filter(l => l.grade === 'kit' && cur.some(o => o !== l && isPro(o) && o.focal === l.focal));
-  const sameFocal = ['f50', 'f35', 'f85', 'f135'].find(f => focalCount(m, f) >= 3);
-  if (cab.length) sell = T(`${cab[0].n}「${cab[0].x.name}」（${f1(cab[0].x.price)}万円）。防湿庫歴が長いなら、今日が一番高く売れる日です。`, `${cab[0].n}「${cab[0].x.name}」の出番を作るか、次の人に譲るか検討してみては。`);
-  else if (Y('zoushoku')) { const b = [...m.bodies].sort((a, c) => RANK_ORDER[c.rank] - RANK_ORDER[a.rank] || a.price - c.price)[0];
-    sell = T(`ボディ「${b.name}」。手は2本、ボディは${m.nb}台。算数が合いません。`, `ボディ「${b.name}」の整理を検討しても良いかもしれません。`); }
-  else if (sameFocal) { const l = cur.filter(x => x.focal === sameFocal).sort((a, b) => RANK_ORDER[b.rank] - RANK_ORDER[a.rank] || a.price - b.price)[0];
-    sell = T(`「${l.name}」。${short(FOCALS, sameFocal)}は3本も要りません。一番出番の少ない1本から放出を。`, `同じ画角が複数あるので、「${l.name}」を整理候補にしても。`); }
-  else if (dupKit.length) sell = T(`「${dupKit[0].name}」。同じ焦点距離に高級レンズがあるのに撒き餌を残すのは未練です。`, `「${dupKit[0].name}」は同じ画角の上位レンズがあるので、整理候補かもしれません。`);
-  else if (m.nBench >= 2) { const b = cur.filter(l => l.rank === 'bench').sort((a, c) => a.price - c.price)[0];
-    sell = T(`「${b.name}」。控えが複数いるチームは弱い。一番安い控えから放出を。`, `控えのレンズが複数あります。「${b.name}」から整理を検討しても。`); }
-  else sell = T('なし。売るものがない構成は健全の証。…と言いつつ、新製品が出たら話は別でしょう。', '手放す必要のある機材はありません。健全な構成です。');
-  rx.push({icon:'💴', k:'売るべき', v: sell});
-
-  // 持ち出すべき
-  let carry;
-  const idle = cur.filter(l => l.rank === 'bench' || l.rank === 'cabinet').sort((a, b) => b.price - a.price);
-  if (idle.length) carry = T(`「${idle[0].name}」（${f1(idle[0].price)}万円）。次の週末はこの1本縛りで。高いレンズほど防湿庫で腐らせる罪は重い。`, `次のお出かけは「${idle[0].name}」1本で。きっと新しい発見があります。`);
-  else if (m.aces.length) carry = T(`「${m.aces[0].name}」をもっと遠くへ。エースを近所の散歩だけで消耗させるな。`, `エースの「${m.aces[0].name}」と、行ったことのない場所へ。`);
-  else if (m.N) carry = T('エース不在。まず誰か1本をエースに指名しなさい。', 'まずは一番好きな1本を「エース」として持ち出してみましょう。');
-  else carry = T('持ち出すものがありません。', '最初の1本を迎えたら、まずは近所の散歩から。');
-  const idleBody = m.bodies.filter(b => b.rank === 'cabinet' || b.rank === 'bench').sort((a, b) => b.price - a.price)[0];
-  if (idleBody) carry += T(` ついでにボディ「${idleBody.name}」も首から下げて。`, ` ボディ「${idleBody.name}」も一緒にどうぞ。`);
-  rx.push({icon:'🎒', k:'持ち出すべき', v: carry});
+  if (feat('gag')) rx.push({icon:'🛐', k:'天啓', v: tenkeiOf(m, [T('すでにコシナを持っている。レンズの悩みは解決済みだ。ボディとお金の悩みは……コシナにもどうにもならない。以下の処方箋は参考です。', 'コシナのレンズをお持ちです。レンズの悩みはもう解決しています。以下はそれ以外の参考です。'), T('コシナを買うんだ。コシナを選べば全てが解決する。', 'まずはコシナのレンズを1本どうでしょう。きっと悩みが解決します。')])});
+  const b = rxBuy(m), s = rxSell(m), c = rxCarry(m, s.target);
+  rx.push({icon:'🛒', k:'次に買うべき', v: b.v, why: b.why, alt: b.alt});
+  rx.push({icon:'💴', k:'売るべき', v: s.v, why: s.why, alt: s.alt});
+  rx.push({icon:'🎒', k:'持ち出すべき', v: c.v, why: c.why});
   return rx;
 }
 
@@ -3455,7 +3626,7 @@ function buildShareText(m) {
   const [g] = gradeOf(m.total);
   const yk = !feat('fuda') ? null   // 花札解放前は役名（煽りを含む）を出さない
     : m.confiscated ? `🔴 全役没収（ライカにより本来${m.confiscated.length}役）` : m.yaku.length ? m.yaku.map(y => y.name).join('／') : 'なし（ノーゲーム）';
-  return `【カメラ機材SN比診断 v1.2.7】
+  return `【カメラ機材SN比診断 v1.2.8】
 タイプ：${m.type.name}
 総合スコア：${Math.round(m.total)}点（${g}ランク）
 実質L/B比：${f2(m.eff)}（名目 ${f2(m.ratio)}）
@@ -3552,7 +3723,7 @@ function loadDbScript(src, gvar) {
   });
 }
 function loadLensDb() {
-  if (!lensDbLoading) lensDbLoading = loadDbScript('lenses.js?v=v1.2.7', '__LENSDB').then(d => {
+  if (!lensDbLoading) lensDbLoading = loadDbScript('lenses.js?v=v1.2.8', '__LENSDB').then(d => {
     LENSDB = d.rows.map(r => { const o = {}; LENSDB_COLS.forEach((k, i) => o[k] = r[i]); const raw = `${o.name} ${o.brand}`.toLowerCase(); o.key = normQ(`${o.name} ${o.brand} ${makerJa(o.brand)} ${short(LENS_MOUNTS, o.mount)} ${LENS_KANA.filter(([en]) => raw.includes(en)).map(([, ja]) => ja).join(' ')}`); return o; });
   }).catch(() => { lensDbFail = true; LENSDB = []; }).finally(() => { renderLensDb(); renderLensCand(); document.querySelectorAll('.dbn-lens').forEach(e => e.textContent = dbCount(LENSDB, 1750)); });
   return lensDbLoading;
@@ -3628,7 +3799,7 @@ const BODYDB_COLS = ['name', 'brand', 'mount', 'grade', 'system', 'sensor', 'fil
 const BODY_KANA = [['instax', 'チェキ インスタックス'], ['iphone', 'アイフォン'], ['pixel', 'ピクセル'], ['galaxy', 'ギャラクシー'], ['gopro', 'ゴープロ'], ['coolpix', 'クールピクス'], ['powershot', 'パワーショット'], ['lumix', 'ルミックス'], ['eos', 'イオス'], ['gfx', 'ジーエフエックス'], ['osmo', 'オズモ'], ['mavic', 'マビック ドローン'], ['xiaomi', 'シャオミ']];
 const BRAND_KANA = {canon: 'canon キヤノン キャノン', nikon: 'nikon ニコン', sony: 'sony ソニー', fuji: 'fujifilm 富士 フジ', om: 'om system omシステム オーエム オリンパス', olympus: 'olympus オリンパス', pana: 'panasonic lumix パナソニック ルミックス', pentax: 'pentax ricoh ペンタックス リコー', leica: 'leica ライカ', sigma: 'sigma シグマ', hassel: 'hasselblad ハッセル'};
 function loadBodyDb() {
-  if (!bodyDbLoading) bodyDbLoading = loadDbScript('bodies.js?v=v1.2.7', '__BODYDB').then(d => {
+  if (!bodyDbLoading) bodyDbLoading = loadDbScript('bodies.js?v=v1.2.8', '__BODYDB').then(d => {
     BODYDB = d.rows.map(r => { const o = {}; BODYDB_COLS.forEach((k, i) => o[k] = r[i]); const raw = o.name.toLowerCase(); o.key = normQ(`${o.name} ${short(BRANDS, o.brand)} ${BRAND_KANA[o.brand] || ''} ${mountOf(o) ? short(LENS_MOUNTS, o.mount) : ''} ${BODY_KANA.filter(([en]) => raw.includes(en)).map(([, ja]) => ja).join(' ')}`); return o; });
   }).catch(() => { bodyDbFail = true; BODYDB = []; }).finally(() => { renderBodyDb(); renderBodyCand(); document.querySelectorAll('.dbn-body').forEach(e => e.textContent = dbCount(BODYDB, 850)); });
   return bodyDbLoading;
@@ -4065,7 +4236,7 @@ function renderResults(m) {
   $('depthPanel').innerHTML = depthPanelHTML(m);
   $('karte').innerHTML = buildKarte(m);
   $('rx').innerHTML = buildRx(m).map(r => `<div class="rx rounded-r-lg px-3 py-2">
-    <div class="text-xs font-bold text-[color:var(--brass2)]">${r.icon} ${r.k}</div><div class="text-sm mt-0.5">${esc(r.v)}</div></div>`).join('');
+    <div class="text-xs font-bold text-[color:var(--brass2)]">${r.icon} ${r.k}</div><div class="text-sm mt-0.5">${esc(r.v)}</div>${r.why ? `<div class="text-[11px] mt-1 text-[color:var(--mute)]">💭 ${esc(r.why)}</div>` : ''}${r.alt ? `<div class="text-[11px] text-[color:var(--mute)]">↪ 次点：${esc(r.alt)}</div>` : ''}</div>`).join('');
 
   renderProverbs(m);
   $('shareText').textContent = buildShareText(m);
@@ -4196,6 +4367,7 @@ function submitForm(kind) {
   const newGR = kind === 'body' && isGRBody(data) && !(prev && isGRBody(prev));
   const newR3 = kind === 'body' && isR3Body(data) && !(prev && isR3Body(prev));
   const newKiss = kind === 'body' && isKissBody(data) && !(prev && isKissBody(prev));
+  const newMakie = kind === 'lens' && isMakieLens(data) && !(prev && isMakieLens(prev));
   const newLegend = kind === 'body' && isLegendSlr(data) && !(prev && isLegendSlr(prev));
   const newDz = kind === 'body' ? designerOf(data) : null, prevDz = prev && kind === 'body' ? designerOf(prev) : null;
   const kBefore = kind === 'lens' ? state.lenses.filter(l => l.rank !== 'sold' && l.id !== f.editingId && isKLens(l)).length : 0;
@@ -4239,6 +4411,7 @@ function submitForm(kind) {
   else if (newGR && feat('fx')) setTimeout(() => grFx(data), 300);
   else if (newR3 && feat('fx')) setTimeout(() => musouFx(data), 300);
   else if (newKiss && feat('fx')) setTimeout(() => kissFx(data), 300);
+  else if (newMakie && feat('fx')) setTimeout(() => makieFx(data), 300);
   else if (newLegend && feat('fx')) setTimeout(() => omoiKoshiFx(data), 300);
   else if (newDz && newDz !== prevDz && feat('fx')) {   // ほかの演出（表彰状など）が終わってから、急にオシャレになる
     const go = () => (sfxBusy() || document.querySelector('.award, .dz-ov')) ? setTimeout(go, 700) : (designerFx(newDz, data.model || data.name), newK01 && setTimeout(k01Fx, 6000));
@@ -4669,6 +4842,11 @@ function seNoise({dur = 0.03, peak = 0.6, at = 0, freq = 3000, q = 1.2, type = '
 }
 const sePlay = {
   /* ギャギャーン：歪んだパワーコード2発（E5 → 伸ばしのE5） */
+  bait() {   // ぽちゃん×5 → パクッ → きゅるん
+    [0.45, 0.6, 0.75, 0.9, 1.05].forEach((t, i) => { seTone({f: 900 - i * 60, f2: 180, dur: 0.16, type: 'sine', peak: 0.28, at: t}); seNoise({dur: 0.06, peak: 0.18, at: t + 0.02, freq: 1400, q: 0.8}); });
+    seNoise({dur: 0.05, peak: 0.5, at: 2.58, freq: 2400, q: 1.5}); seTone({f: 220, f2: 90, dur: 0.12, type: 'square', peak: 0.22, at: 2.58, lp: 1200});
+    [1318, 1568, 2093].forEach((f, i) => seTone({f, dur: 0.12, type: 'triangle', peak: 0.2, at: 3.5 + i * 0.09}));
+  },
   guitar() { const c = seCtx(); if (!c) return;
     const ws = c.createWaveShaper(), k = 60, n = 1024, cv = new Float32Array(n);
     for (let i = 0; i < n; i++) { const x = i * 2 / n - 1; cv[i] = (3 + k) * x * 20 * Math.PI / 180 / (Math.PI + k * Math.abs(x)); }
@@ -5493,6 +5671,35 @@ function omoiKoshiFx(b) {
   setTimeout(() => o.remove(), 10700);
   logEvent(`ニコンの名機「${nm}」→ 褒めていいのか判定保留`, '⚖️');
 }
+function makieFx(l) {
+  const nm = l ? (l.model || l.name || '撒き餌レンズ') : '撒き餌レンズ';
+  const o = document.createElement('div'); o.className = 'mk-ov';
+  const lensSvg = '<svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="#1b1b1b" stroke="#9aa" stroke-width="3"/><circle cx="30" cy="30" r="18" fill="#0c2a44" stroke="#456" stroke-width="2"/><circle cx="30" cy="30" r="10" fill="#1f5f8f"/><ellipse cx="24" cy="23" rx="5" ry="3" fill="#cfeaff" opacity=".8"/></svg>';
+  const labels = ['50/1.8', '35/1.8', '50/1.8', '40/2.8', '28/2.8'], xs = [14, 32, 50, 68, 86], ys = [21, 25, 23, 26, 20];
+  const lenses = xs.map((x, i) => `<div class="mk-l${i === 2 ? ' mk-eat' : ''}" style="left:${x}%;bottom:${ys[i]}%;animation-delay:${0.3 + i * 0.15}s${i === 2 ? `,2.62s` : ''}">${lensSvg}<small>${labels[i]}</small></div>
+    <div class="mk-rip" style="left:${x}%;bottom:${ys[i] - 2}%;animation-delay:${1.0 + i * 0.15}s"></div>`).join('');
+  const hearts = [[38, 46, 3.6], [58, 50, 3.75], [47, 56, 3.9], [64, 42, 4.05]].map(([x, y, d]) => `<div class="mk-heart" style="left:${x}%;top:${y}%;animation-delay:${d}s">💛</div>`).join('');
+  o.innerHTML = `<div class="mk-pond"></div>${lenses}
+    <svg class="mk-cam" viewBox="0 0 170 100" aria-hidden="true">
+      <rect x="40" y="6" width="34" height="18" rx="3" fill="#3a3a3a" stroke="#111" stroke-width="2"/>
+      <rect x="8" y="20" width="92" height="62" rx="10" fill="#2a2a2a" stroke="#111" stroke-width="3"/>
+      <rect x="14" y="28" width="16" height="46" rx="6" fill="#1a1a1a"/>
+      <circle cx="58" cy="44" r="9" fill="#fff"/><circle cx="61" cy="45" r="4.5" fill="#111"/><circle cx="62.5" cy="43" r="1.5" fill="#fff"/>
+      <ellipse cx="48" cy="62" rx="6" ry="3" fill="#ff8fb3" opacity=".7"/>
+      <path d="M98 32 H160 Q166 32 166 40 V52 H98Z" fill="#444" stroke="#111" stroke-width="3"/>
+      <path d="M106 52 l5 7 l5 -7 M122 52 l5 7 l5 -7 M138 52 l5 7 l5 -7 M152 52 l5 7 l5 -7" fill="#fff" stroke="#111" stroke-width="1"/>
+      <g class="mk-jaw"><path d="M98 52 H166 V62 Q166 72 158 72 H98Z" fill="#3a3a3a" stroke="#111" stroke-width="3"/>
+        <path d="M108 52 l5 -6 l5 6 M124 52 l5 -6 l5 6 M140 52 l5 -6 l5 6" fill="#fff" stroke="#111" stroke-width="1"/></g>
+    </svg>
+    <div class="mk-paku">パクッ</div>${hearts}
+    <div class="mk-title"><span class="mk-rib">称 号 獲 得</span>
+      <div class="mk-name">撒き餌で釣られた<br>ざーこざーこ💛</div>
+      <div class="mk-sub">${esc(nm)}<br>${esc(T('安くて明るい単焦点。ボケた！明るい！楽しい！……はい、釣れました。それはメーカーが沼に撒いた餌です。次は「もっと明るいの」「もっと高いの」が欲しくなる。ざーこ💛', '安くて明るい単焦点は、レンズ沼へのいちばん楽しい入口です。ボケの楽しさを知ったら、もう戻れませんね。ようこそ！'))}</div></div>`;
+  document.body.appendChild(o);
+  sePlay.bait();
+  setTimeout(() => o.remove(), 7800);
+  logEvent(`撒き餌レンズ「${nm}」を登録 → パクッ。称号「撒き餌で釣られたざーこざーこ💛」`, '🎣');
+}
 function kissFx(b) {
   const nm = b ? (b.model || b.name || 'EOS Kiss') : 'EOS Kiss';
   const o = document.createElement('div'); o.className = 'ks-ov';
@@ -5552,6 +5759,12 @@ function grFx(b) {
 }
 /* 更新履歴。t: new=追加 chg=変更 fix=修正 secret=伏字のイベント・役。本文の〔…〕は伏字になる（中の文字は表示しない） */
 const CHANGELOG = [
+  {v: 'v1.2.8', d: '2026-12-16', items: [
+    ['chg', '「次の一手・処方箋」の買うべき・売るべき・持ち出すべきを作り直し。いくつもの候補から一番効くものを選び、理由（💭）と次点も出します。ボディに付くレンズ・センサーサイズ・季節も考えます'],
+    ['chg', '〔天啓〕が日替わりに'],
+    ['secret', '〔とある望遠レンズのイベント〕の対象を広げました'],
+    ['secret', '〔とあるレンズ〕を登録すると起きるイベントと、〔称号〕を追加'],
+  ]},
   {v: 'v1.2.7', d: '2026-12-16', items: [
     ['chg', '演出は最後まで流れたら止まって待つように。クリック（タップ）で閉じます（放っておいても約25秒で閉じます）'],
     ['secret', '〔とある望遠レンズのイベント〕の条件を見直し、出る機材を絞りました'],
@@ -5831,6 +6044,7 @@ const CATCHUP_FX = [
   {id: 'gr',          test: m => m.everBodies.some(isGRBody), run: m => grFx(firstOf(m.everBodies, isGRBody))},
   {id: 'musou',       test: m => m.everBodies.some(isR3Body), run: m => musouFx(firstOf(m.everBodies, isR3Body))},
   {id: 'kiss',        test: m => m.everBodies.some(isKissBody), run: m => kissFx(firstOf(m.everBodies, isKissBody))},
+  {id: 'makie',       test: m => m.everLenses.some(isMakieLens), run: m => makieFx(firstOf(m.everLenses, isMakieLens))},
   {id: 'omoikoshi',   test: m => m.everBodies.some(isLegendSlr), run: m => omoiKoshiFx(firstOf(m.everBodies, isLegendSlr))},
   {id: 'koikoi',      test: m => m.yaku.some(y => y.id === 'goko_prime'), run: m => koikoiFx(m)},
   {id: 'bread',       test: m => m.yaku.some(y => y.id === 'pan_no_kazu'), run: () => { for (let i = 0; i < 12; i++) setTimeout(spawnBread, i * 110); }},
@@ -5852,8 +6066,8 @@ const FX_UNLOCK = Object.assign(Object.fromEntries(CATCHUP_FX.map(e => [e.id, e.
   levelup: () => levelOf(META.maxDepth) > 0,
   gedatsu: () => gedatsuN(META.maxDepth) >= 1,
 });
-const FX_OVERLAYS = '.ks-ov, .ok-ov, .ms-ov, .gr-ov, .award, .dz-ov, .ash-ov, .fm-ov, .hk-ov, .rn-ov, .fj-ov, .cp-ov, .nf-ov, .at-ov, .tc-ov, .gt-ov, .invoice.in';
-const FX_HOLD_SEL = '.ks-ov, .ok-ov, .ms-ov, .gr-ov, .dz-ov, .ash-ov, .fm-ov, .hk-ov, .rn-ov, .fj-ov, .cp-ov, .nf-ov, .at-ov, .tc-ov, .gt-ov';
+const FX_OVERLAYS = '.mk-ov, .ks-ov, .ok-ov, .ms-ov, .gr-ov, .award, .dz-ov, .ash-ov, .fm-ov, .hk-ov, .rn-ov, .fj-ov, .cp-ov, .nf-ov, .at-ov, .tc-ov, .gt-ov, .invoice.in';
+const FX_HOLD_SEL = '.mk-ov, .ks-ov, .ok-ov, .ms-ov, .gr-ov, .dz-ov, .ash-ov, .fm-ov, .hk-ov, .rn-ov, .fj-ov, .cp-ov, .nf-ov, .at-ov, .tc-ov, .gt-ov';
 const FX_HOLD_MS = 25000;   // 演出が終わってからも、この時間は出したまま（ふつうはクリックで閉じる）
 function fxHold(o) {
   if (o.__held) return; o.__held = true;
@@ -6194,10 +6408,14 @@ $('bonusReset').addEventListener('click', () => {
 /* 望遠・超望遠ズーム × 大口径・高級（F2.8級）を選んだ瞬間に発動。3投して的に当てるとスコア加算 */
 const EBI = {active: false, throws: 0, gained: 0, tx: 0, raf: null, t0: 0};
 const EBI_THROWS = 3;
-/* エビフライの条件：望遠端が500mm以上で、F4より明るい（型番・名前の「○○mm F4」から読む）。70-200mm F2.8 や 150-600mm では出ない */
+/* エビフライの条件：望遠端が500mm以上でF4以上の明るさ、または600mm以上の単焦点でF8以上の明るさ（型番・名前の「○○mm F4」から読む）。70-200mm F2.8 や 150-600mm では出ない */
 const ebiSpec = f => { const r = /(\d{2,4})(?:\s*-\s*(\d{2,4}))?\s*mm\s*(?:F|f\/?)\s*(\d+(?:\.\d+)?)/.exec(`${f.model || ''} ${f.name || ''}`);
   return r ? {mm: Number(r[2] || r[1]), f: Number(r[3])} : null; };
-const isEbiCombo = f => { const sp = ebiSpec(f); return !!sp && sp.mm >= 500 && sp.f <= 4; };   // 500mm以上・F4以上の明るさ（いわゆる大砲）
+const isEbiCombo = f => { const sp = ebiSpec(f); if (!sp) return false;
+  if (sp.mm >= 500 && sp.f <= 4) return true;   // 500mm以上・F4以上の明るさ（いわゆる大砲）
+  const zoom = /\d\s*-\s*\d+\s*mm/.test(`${f.model || ''} ${f.name || ''}`), mirror = /ミラー|mirror|Rubinar|レフレックス|Reflex/i.test(`${f.model || ''} ${f.name || ''}`);
+  return !zoom && !mirror && sp.mm >= 600 && sp.f <= 8;   // 600mm以上の単焦点・F8以上の明るさ（F11の軽量超望遠とミラーレンズは除く）
+};
 /* シグマ APO 200-500mm F2.8 / 400-1000mm F5.6 EX DG（15.7kg・262万5千円）：沼の深さに関係なく、必ずエビフライが飛んでくる */
 const isEbiKing = f => /200-500mm F2\.8/.test(`${f.model || ''} ${f.name || ''}`);
 function startEbi(king, lens) {
@@ -6212,7 +6430,7 @@ function startEbi(king, lens) {
     <button type="button" id="ebiQuit" class="ebi-quit">やめる ✕</button>`;
   ov.classList.add('show');
   sePlay.buzzer();
-  logEvent(`${king ? 'シグマ APO 200-500mm F2.8' : '500mm以上 × F4以上の大砲'}を検出 → 特殊イベント「うるせえ！エビフライぶつけんぞ${king ? '' : ' Lite（小エビ版）'}」発動`, '🍤');
+  logEvent(`${king ? 'シグマ APO 200-500mm F2.8' : '超望遠の大砲'}を検出 → 特殊イベント「うるせえ！エビフライぶつけんぞ${king ? '' : ' Lite（小エビ版）'}」発動`, '🍤');
   EBI.t0 = performance.now();
   const move = now => {
     if (!EBI.active) return;
@@ -6527,6 +6745,7 @@ cosinaFx = fxRec('cosina', cosinaFx);
 grFx = fxRec('gr', grFx);
 musouFx = fxRec('musou', musouFx);
 kissFx = fxRec('kiss', kissFx);
+makieFx = fxRec('makie', makieFx);
 omoiKoshiFx = fxRec('omoikoshi', omoiKoshiFx);
 k01Fx = fxRec('k01', k01Fx);
 alphaShockFx = fxRec('alpha', alphaShockFx);
@@ -6570,6 +6789,7 @@ const FX_REPLAY = [
   {id: 'gr', em: '📷', l: 'GRist認定', run: () => grFx(firstOf(compute().bodies, isGRBody))},
   {id: 'musou', em: '⚔️', l: '無双。（EOS R3）', run: () => musouFx(firstOf(compute().bodies, isR3Body))},
   {id: 'kiss', em: '🎸', l: 'ママはKissが上手だぜ（EOS Kiss）', run: () => kissFx(firstOf(compute().everBodies, isKissBody))},
+  {id: 'makie', em: '🎣', l: '撒き餌で釣られた（安い単焦点）', run: () => makieFx(firstOf(compute().everLenses, isMakieLens))},
   {id: 'omoikoshi', em: '⚖️', l: '重い腰の名機（D850など）', run: () => omoiKoshiFx(firstOf(compute().bodies, isLegendSlr))},
   {id: 'k01', em: '📦', l: 'PENTAX K-01', run: () => k01Fx()},
   {id: 'alpha', em: 'α', l: 'αショック（ソニー）', run: () => alphaShockFx(state.bodies.find(b => b.rank !== 'sold' && isAlphaBody(b)) || null)},
@@ -6914,7 +7134,7 @@ function renderCollection() {
   </div>
   <div class="cv-paper">
     <h1>機材台帳 — 手持ちリスト</h1>
-    <div class="cv-sub">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 現在${firstYm ? `　／　記録の始まり：${ymJa(firstYm)}` : ''}　／　カメラ機材SN比診断 v1.2.7</div>
+    <div class="cv-sub">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 現在${firstYm ? `　／　記録の始まり：${ymJa(firstYm)}` : ''}　／　カメラ機材SN比診断 v1.2.8</div>
     <div class="cv-stats">
       <div class="cv-stat"><span>現役ボディ</span><b>${sum(curB, it => qtyOf(it))}台</b><span>${f1(sum(curB, it => it.price))}万円</span></div>
       <div class="cv-stat"><span>現役レンズ</span><b>${curL.length}本</b><span>${f1(sum(curL, it => it.price))}万円</span></div>
