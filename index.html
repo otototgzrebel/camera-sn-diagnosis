@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>カメラ機材SN比診断 v1.2.15 — 実質L/B比＆機材役カルテ</title>
+<title>カメラ機材SN比診断 v1.2.16 — 実質L/B比＆機材役カルテ</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1117,7 +1117,7 @@ body.view-list { background: #ecebe6 !important; }
 <header class="max-w-7xl mx-auto px-4 pt-6 pb-4">
   <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
     <div>
-      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <button type="button" data-clog class="text-[color:var(--red2)] underline decoration-dotted underline-offset-2" title="更新履歴を見る">v1.2.15</button></div>
+      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <button type="button" data-clog class="text-[color:var(--red2)] underline decoration-dotted underline-offset-2" title="更新履歴を見る">v1.2.16</button></div>
       <h1 class="serif text-2xl md:text-4xl font-black leading-tight">
         カメラ機材<span class="text-[color:var(--red2)]">SN比</span>診断
       </h1>
@@ -1463,7 +1463,7 @@ body.view-list { background: #ecebe6 !important; }
   <div class="redline max-w-xs mx-auto mb-4 opacity-60"></div>
   <div>※入力データはお使いのブラウザ内（localStorage）にのみ保存され、外部サーバーには送信されません。</div>
   <div>※アクセス数の集計に <a href="https://www.goatcounter.com/" target="_blank" rel="noopener" class="underline">GoatCounter</a> を使用しています（Cookieなし・個人を特定する情報は収集しません）。</div>
-  <div>カメラ機材SN比診断 v1.2.15 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
+  <div>カメラ機材SN比診断 v1.2.16 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
   <div><button type="button" data-clog class="underline text-[color:var(--brass2)]">📜 更新履歴</button></div>
 </footer>
 <div id="clogModal" class="clog-ov hidden" role="dialog" aria-modal="true" aria-labelledby="clogTitle">
@@ -2028,7 +2028,7 @@ const LENS_MOUNTS = [
   {v:'om',       g:'om', m:['om', 'olympus'], l:'OMマウント（フィルム）', s:'OM', dead:1},
   {v:'penf',     g:'om', m:['om', 'olympus'], l:'ペンF（ハーフ判一眼）', s:'ペンF', dead:1},
   {v:'ft',       g:'om', m:['om', 'olympus', 'pana', 'sigma', 'leica'], l:'フォーサーズ', s:'フォーサーズ', dead:1},
-  {v:'mft',      g:'om', m:['om', 'olympus', 'pana'], l:'マイクロフォーサーズ', s:'MFT'},
+  {v:'mft',      g:'om', m:['om', 'olympus', 'pana', 'yi'], l:'マイクロフォーサーズ', s:'MFT'},
   // ペンタックス
   {v:'pk',       g:'pentax', m:['pentax', 'chinon'], l:'ペンタックスK', s:'Kマウント'},
   {v:'pq',       g:'pentax', m:['pentax'], l:'ペンタックスQ', s:'Qマウント', dead:1},
@@ -2189,7 +2189,7 @@ const LEDGER = {
       {k:'mount', label:'マウント（任意）', opts:LENS_MOUNTS,
        tagFn: it => mountOf(it) ? short(LENS_MOUNTS, it.mount) : ''},
       {k:'maker', label:'メーカー区分', opts:MAKERS, cls:'brass',
-       optsFn: f => MAKERS.map(m => Object.assign({}, m, {icon: makerBadge(m.v, f.mount)})),
+       optsFn: f => MAKERS.map(m => Object.assign({}, m, {icon: makerBadge(m.v, f.mount, f)})),
        noteFn: f => f.maker === 'cosina' ? 'コシナを選んだ。これで全てが解決する。' : ''},
       buyField,
     ],
@@ -3848,7 +3848,7 @@ function buildShareText(m) {
   const [g] = gradeOf(m.total);
   const yk = !feat('fuda') ? null   // 花札解放前は役名（煽りを含む）を出さない
     : m.confiscated ? `🔴 全役没収（ライカにより本来${m.confiscated.length}役）` : m.yaku.length ? m.yaku.map(y => y.name).join('／') : 'なし（ノーゲーム）';
-  return `【カメラ機材SN比診断 v1.2.15】
+  return `【カメラ機材SN比診断 v1.2.16】
 タイプ：${m.type.name}
 総合スコア：${Math.round(m.total)}点（${g}ランク）
 実質L/B比：${f2(m.eff)}（名目 ${f2(m.ratio)}）
@@ -3881,10 +3881,38 @@ function brandBadge(key) {
   return `<span class="bico${round ? ' round' : ''}" style="background:${bg};color:${fg || '#fff'}" aria-hidden="true">${esc(t)}</span>`;
 }
 /* レンズのメーカー区分：純正はマウントの持ち主（キヤノンRFならキヤノン）のバッジ、社外は「3rd」、コシナはコシナ */
-function makerBadge(v, mount) {
+/* 純正レンズの作り手。MFT・Lマウントのように複数社が使うマウントでは、型番・名前 → 手持ちボディの順で判定し、分からなければ空（先頭の会社に決め打ちしない） */
+const PURE_NAME_RX = [
+  ['pana', /LUMIX|Panasonic|パナソニック|ルミックス|LEICA DG/i],   // LEICA DG はパナソニック製
+  ['yi', /XIAOYI|\bYI\b/],
+  ['sigma', /SIGMA|シグマ/i],
+  ['om', /OM SYSTEM/i],
+  ['olympus', /OLYMPUS|オリンパス/i],
+  ['zuiko', /ZUIKO|ズイコー/i],
+  ['leica', /LEICA|Leica|ライカ|SUMMI|ELMAR|NOCTILUX/],
+];
+function pureMakerOf(l, bodies) {
+  const own = (MOUNT_BY[l && l.mount] || {}).m || [];
+  if (own.length <= 1) return own[0] || '';
+  const nm = `${l.model || ''} ${l.name || ''}`;
+  const bs = (bodies || state.bodies || []).filter(b => b.rank !== 'sold' && own.includes(b.brand));
+  const hit = PURE_NAME_RX.find(([k, rx]) => (k === 'zuiko' || own.includes(k)) && rx.test(nm));
+  if (hit && hit[0] !== 'zuiko') return hit[0];
+  if (hit) {   // ZUIKO：MFTで OM SYSTEM のボディがあれば OM、オリンパスのボディがあればオリンパス
+    if (l.mount === 'mft' && bs.some(b => b.brand === 'om')) return 'om';
+    if (bs.some(b => b.brand === 'olympus') || !own.includes('om')) return own.includes('olympus') ? 'olympus' : own[0];
+    return l.mount === 'mft' ? 'om' : 'olympus';
+  }
+  const low = nm.toLowerCase();
+  const byName = own.find(k => { const b = BRAND_BY[k]; return b && [b.s, String(b.l || '').split('（')[0]].some(n => n && n.length >= 3 && low.includes(n.toLowerCase())); });
+  if (byName) return byName;
+  const bb = [...new Set(bs.map(b => b.brand))];
+  return bb.length === 1 ? bb[0] : '';
+}
+function makerBadge(v, mount, f) {
   if (v === 'cosina') return brandBadge('bessa');
   if (v === 'third') return `<span class="bico" style="background:#4a4a4a;color:#fff" aria-hidden="true">3rd</span>`;
-  const owner = mount && mount !== 'none' && ((MOUNT_BY[mount] || {}).m || [])[0];
+  const owner = mount && mount !== 'none' && pureMakerOf({mount, model: f && f.model, name: f && f.name});
   return owner ? brandBadge(owner) : `<span class="bico" style="background:#a8842c;color:#1a1408" aria-hidden="true">純</span>`;
 }
 function chipsHTML(opts, current, group, extraCls = '') {
@@ -3945,7 +3973,7 @@ function loadDbScript(src, gvar) {
   });
 }
 function loadLensDb() {
-  if (!lensDbLoading) lensDbLoading = loadDbScript('lenses.js?v=v1.2.15', '__LENSDB').then(d => {
+  if (!lensDbLoading) lensDbLoading = loadDbScript('lenses.js?v=v1.2.16', '__LENSDB').then(d => {
     LENSDB = d.rows.map(r => { const o = {}; LENSDB_COLS.forEach((k, i) => o[k] = r[i]); const raw = `${o.name} ${o.brand}`.toLowerCase(); o.key = normQ(`${o.name} ${o.brand} ${makerJa(o.brand)} ${short(LENS_MOUNTS, o.mount)} ${LENS_KANA.filter(([en]) => raw.includes(en)).map(([, ja]) => ja).join(' ')}`); return o; });
   }).catch(() => { lensDbFail = true; LENSDB = []; }).finally(() => { renderLensDb(); renderLensCand(); document.querySelectorAll('.dbn-lens').forEach(e => e.textContent = dbCount(LENSDB, 1750)); });
   return lensDbLoading;
@@ -4021,7 +4049,7 @@ const BODYDB_COLS = ['name', 'brand', 'mount', 'grade', 'system', 'sensor', 'fil
 const BODY_KANA = [['instax', 'チェキ インスタックス'], ['iphone', 'アイフォン'], ['pixel', 'ピクセル'], ['galaxy', 'ギャラクシー'], ['gopro', 'ゴープロ'], ['coolpix', 'クールピクス'], ['powershot', 'パワーショット'], ['lumix', 'ルミックス'], ['eos', 'イオス'], ['gfx', 'ジーエフエックス'], ['osmo', 'オズモ'], ['mavic', 'マビック ドローン'], ['xiaomi', 'シャオミ'], ['yi m1', 'シャオイー シャオミ xiaoyi']];
 const BRAND_KANA = {canon: 'canon キヤノン キャノン', nikon: 'nikon ニコン', sony: 'sony ソニー', fuji: 'fujifilm 富士 フジ', om: 'om system omシステム オーエム オリンパス', olympus: 'olympus オリンパス', pana: 'panasonic lumix パナソニック ルミックス', pentax: 'pentax ricoh ペンタックス リコー', leica: 'leica ライカ', sigma: 'sigma シグマ', hassel: 'hasselblad ハッセル'};
 function loadBodyDb() {
-  if (!bodyDbLoading) bodyDbLoading = loadDbScript('bodies.js?v=v1.2.15', '__BODYDB').then(d => {
+  if (!bodyDbLoading) bodyDbLoading = loadDbScript('bodies.js?v=v1.2.16', '__BODYDB').then(d => {
     BODYDB = d.rows.map(r => { const o = {}; BODYDB_COLS.forEach((k, i) => o[k] = r[i]); const raw = o.name.toLowerCase(); o.key = normQ(`${o.name} ${short(BRANDS, o.brand)} ${BRAND_KANA[o.brand] || ''} ${mountOf(o) ? short(LENS_MOUNTS, o.mount) : ''} ${BODY_KANA.filter(([en]) => raw.includes(en)).map(([, ja]) => ja).join(' ')}`); return o; });
   }).catch(() => { bodyDbFail = true; BODYDB = []; }).finally(() => { renderBodyDb(); renderBodyCand(); document.querySelectorAll('.dbn-body').forEach(e => e.textContent = dbCount(BODYDB, 850)); });
   return bodyDbLoading;
@@ -5857,7 +5885,7 @@ function alphaShockFx(b, n) {
 function sangenFx(set, big) {
   fxMark(big ? 'sangen_pro' : 'sangen_std');
   const ls = set ? set.lenses : [];
-  const mt = set && set.mount !== 'none' ? set.mount : null, owner = mt && ((MOUNT_BY[mt] || {}).m || [])[0];
+  const mt = set && set.mount !== 'none' ? set.mount : null, owners = mt ? [...new Set(ls.map(l => l.maker === 'pure' ? pureMakerOf(l) : ''))] : [], owner = owners.length === 1 ? owners[0] : '';
   const head = mt ? `${owner ? short(BRANDS, owner) + ' ' : ''}${short(LENS_MOUNTS, mt)}` : '';
   const lines = [...new Set(ls.map(l => l.line).filter(v => v && v !== 'none'))];
   const lineTxt = lines.length === 1 && ls.every(l => l.line === lines[0]) ? short(LINES, lines[0]) : '';   // 3本とも同じ高級ラインのときだけ
@@ -6160,6 +6188,10 @@ function grFx(b) {
 }
 /* 更新履歴。t: new=追加 chg=変更 fix=修正 secret=伏字のイベント・役。本文の〔…〕は伏字になる（中の文字は表示しない） */
 const CHANGELOG = [
+  {v: 'v1.2.16', d: '2026-12-16', items: [
+    ['new', 'パナソニックのボディを拡充：GH1〜GH3、G2〜G99II、GX1〜GX8、GF1〜GF9、GM1・GM5 など27機種'],
+    ['fix', 'マイクロフォーサーズやLマウントの純正レンズが、作り手に関係なく「OM」などの決まった会社の純正として表示されていたのを修正（レンズ名と手持ちのボディから判定）'],
+  ]},
   {v: 'v1.2.15', d: '2026-12-16', items: [
     ['new', 'ボディの機種リストを拡充：富士フイルムのデジタル一眼レフ（FinePix S1 Pro〜S5 Pro・IS Pro）、フジカの一眼レフ（M42・フジカX）、Xマウント機（X-H1・X-T10・X-E1〜X-E2S・X-A系・X-M1・X-T30 III・X-T6 など）'],
     ['new', 'オリンパス PEN を拡充：E-P2〜E-P5、E-PL1〜E-PL9、E-PM1・E-PM2、フィルムのペン（初代・EE・EES・FV）'],
@@ -7670,7 +7702,7 @@ function renderCollection() {
   </div>
   <div class="cv-paper">
     <h1>機材台帳 — 手持ちリスト</h1>
-    <div class="cv-sub">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 現在${firstYm ? `　／　記録の始まり：${ymJa(firstYm)}` : ''}　／　カメラ機材SN比診断 v1.2.15</div>
+    <div class="cv-sub">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 現在${firstYm ? `　／　記録の始まり：${ymJa(firstYm)}` : ''}　／　カメラ機材SN比診断 v1.2.16</div>
     <div class="cv-stats">
       <div class="cv-stat"><span>現役ボディ</span><b>${sum(curB, it => qtyOf(it))}台</b><span>${f1(sum(curB, it => it.price))}万円</span></div>
       <div class="cv-stat"><span>現役レンズ</span><b>${curL.length}本</b><span>${f1(sum(curL, it => it.price))}万円</span></div>
