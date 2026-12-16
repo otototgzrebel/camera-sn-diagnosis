@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>カメラ機材SN比診断 v1.2.9 — 実質L/B比＆機材役カルテ</title>
+<title>カメラ機材SN比診断 v1.2.10 — 実質L/B比＆機材役カルテ</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -125,6 +125,54 @@
 .ms-ov .ms-cam { position: relative; margin-top: 10px; font: 800 clamp(14px, 3vw, 20px)/1 "Helvetica Neue", Arial, sans-serif; letter-spacing: .5em; opacity: 0; animation: dzTxt 6s ease 1.5s forwards; }
 .ms-ov .ms-q { position: relative; margin-top: 30px; font-size: clamp(15px, 3.2vw, 21px); font-weight: 800; opacity: 0; animation: dzTxt 5s ease 2.8s forwards; }
 .ms-ov .ms-sub { position: relative; max-width: min(92vw, 560px); margin-top: 12px; font-size: 13.5px; line-height: 1.9; color: #f0d6d6; opacity: 0; animation: dzTxt 4.5s ease 4s forwards; }
+/* ===== LUMIX：陰謀論の撮影部隊（作戦ドラマ風のパロディ。文言・曲はオリジナル） ===== */
+.lt-ov { position: fixed; inset: 0; z-index: 9000; pointer-events: none; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 18px;
+  background: repeating-linear-gradient(45deg, rgba(0,0,0,.18) 0 14px, transparent 14px 28px), radial-gradient(circle at 50% 40%, rgba(58,64,36,.96), rgba(14,16,8,.98)); animation: dzTxt 10.6s ease forwards; }
+.lt-ov .lt-nar { max-width: min(92vw, 560px); font: 700 clamp(13px, 3.2vw, 16px)/1.9 "Courier New", ui-monospace, monospace; color: #e8e2c4; text-align: left; }
+.lt-ov .lt-nar span { opacity: 0; animation: fvFadeIn .5s ease forwards; }
+.lt-ov .lt-file { display: inline-block; margin-bottom: 8px; padding: 2px 10px; border: 2px solid #c8342c; color: #ff6a5e; font: 900 12px/1.4 "Courier New", monospace; letter-spacing: .3em; transform: rotate(-3deg); opacity: 0; animation: fvFadeIn .3s ease .1s forwards; }
+.lt-ov .lt-title { margin-top: 12px; font: 900 clamp(34px, 9vw, 72px)/1 Impact, "Arial Black", sans-serif; color: #f4efe0; letter-spacing: .04em; -webkit-text-stroke: 2px #1a1a10;
+  text-shadow: 4px 4px 0 #c8342c; opacity: 0; transform: scale(2.6) rotate(-4deg); animation: fvPop .5s cubic-bezier(.2,1.5,.4,1) 3.6s forwards; }
+.lt-ov .lt-title small { display: block; font-size: .32em; letter-spacing: .4em; color: #d8d0a8; -webkit-text-stroke: 0; text-shadow: none; margin-bottom: 6px; }
+.lt-ov .lt-team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px; max-width: min(94vw, 600px); }
+.lt-ov .lt-m { border: 2px solid #8a8a5a; background: rgba(20,22,12,.85); padding: 7px 9px; text-align: left; opacity: 0; transform: translateX(-30px); animation: ltIn .4s ease forwards; }
+.lt-ov .lt-m b { display: block; font: 900 13px/1.3 "Courier New", monospace; color: #ffd36a; letter-spacing: .05em; }
+.lt-ov .lt-m span { font-size: 11.5px; line-height: 1.6; color: #e6e0c6; }
+.lt-ov .lt-punch { margin-top: 16px; font-size: clamp(20px, 5.2vw, 34px); font-weight: 900; color: #fff; background: #c8342c; padding: 6px 16px; transform: rotate(-2deg) scale(.4); opacity: 0;
+  box-shadow: 4px 4px 0 #1a1a10; animation: ltPunch .45s cubic-bezier(.2,1.7,.4,1) 7.9s forwards; }
+.lt-ov .lt-sub { max-width: min(92vw, 540px); margin-top: 12px; font-size: 13px; line-height: 1.85; color: #e2dcc0; opacity: 0; animation: dzTxt 2.4s ease 8.6s forwards; }
+@keyframes ltIn { to { opacity: 1; transform: none; } }
+@keyframes ltPunch { to { opacity: 1; transform: rotate(-2deg) scale(1); } }
+/* ===== Foveon：3層センサーを拡大 → FFF きぼんぬ ===== */
+.fv-ov { position: fixed; inset: 0; z-index: 9000; pointer-events: none; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px;
+  background: radial-gradient(circle at 50% 40%, rgba(16,18,34,.94), rgba(0,0,0,.97)); animation: dzTxt 7.8s ease forwards; }
+.fv-ov .fv-zoom { position: absolute; left: 14px; top: 14px; font: 700 12px/1.4 ui-monospace, Menlo, monospace; color: #9fb4d8; letter-spacing: .08em; text-align: left; opacity: 0; animation: dzTxt 3s ease .2s forwards; }
+.fv-ov .fv-zoom b { color: #fff; font-size: 15px; }
+.fv-ov svg.fv-chip { width: min(78vw, 360px); overflow: visible; transform: scale(.22); animation: fvZoom 1.3s cubic-bezier(.5,0,.2,1) .3s forwards; }
+.fv-ov .fv-pkg { animation: fvFade .6s ease 1.5s forwards; }
+.fv-ov .fv-l { transform-box: view-box; }
+.fv-ov .fv-lb { transform: translateY(-12px); animation: fvB .8s cubic-bezier(.3,1.4,.5,1) 1.7s forwards; }
+.fv-ov .fv-lg { animation: fvG .8s ease 1.7s forwards; }
+.fv-ov .fv-lr { transform: translateY(12px); animation: fvR .8s cubic-bezier(.3,1.4,.5,1) 1.7s forwards; }
+.fv-ov .fv-ray { stroke-dasharray: 300; stroke-dashoffset: 300; animation: fvRay .45s ease-in forwards; }
+.fv-ov .fv-hit { opacity: 0; transform-box: fill-box; transform-origin: center; animation: fvHit .5s ease-out forwards; }
+.fv-ov .fv-tag { opacity: 0; animation: fvFadeIn .4s ease forwards; font: 800 13px/1 "Helvetica Neue", Arial, sans-serif; }
+.fv-ov .fv-q { position: relative; margin-top: 6px; font-size: clamp(16px, 3.8vw, 24px); font-weight: 900; color: #e8eeff; opacity: 0; animation: dzTxt 4.6s ease 3.2s forwards; }
+.fv-ov .fv-fff { position: relative; margin-top: 10px; font: 900 clamp(38px, 10vw, 84px)/1 Impact, "Arial Black", sans-serif; color: #fff; letter-spacing: .02em;
+  text-shadow: -4px 0 0 rgba(255,50,60,.85), 4px 0 0 rgba(60,110,255,.85), 0 3px 0 rgba(40,220,110,.75); opacity: 0; transform: scale(2.4); animation: fvPop .55s cubic-bezier(.2,1.5,.4,1) 4.1s forwards, fvJit .12s steps(2) 4.7s 6; }
+.fv-ov .fv-note { position: relative; margin-top: 8px; font-size: 12px; color: #aab8d8; opacity: 0; animation: dzTxt 3.4s ease 4.6s forwards; }
+.fv-ov .fv-sub { position: relative; max-width: min(92vw, 540px); margin-top: 12px; font-size: 13.5px; line-height: 1.9; color: #d8def0; opacity: 0; animation: dzTxt 3s ease 5.2s forwards; }
+@keyframes fvZoom { 0% { transform: scale(.22); } 100% { transform: scale(1); } }
+@keyframes fvFade { to { opacity: 0; } }
+@keyframes fvFadeIn { to { opacity: 1; } }
+@keyframes fvB { to { transform: translateY(-74px); } }
+@keyframes fvG { to { transform: translateY(0); } }
+@keyframes fvR { to { transform: translateY(74px); } }
+@keyframes fvRay { to { stroke-dashoffset: 0; } }
+@keyframes fvHit { 0% { opacity: 0; transform: scale(.2); } 40% { opacity: 1; transform: scale(1.6); } 100% { opacity: .9; transform: scale(1); } }
+@keyframes fvPop { to { opacity: 1; transform: scale(1); } }
+@keyframes fvJit { 50% { transform: translateX(2px) skewX(-4deg); } }
+@media (prefers-reduced-motion: reduce) { .fv-ov .fv-fff { animation: fvPop .01s 4.1s forwards; } }
 /* EOS Kiss：ロックな顔（オリジナルのフェイスペイント）＋ギター */
 .ks-ov { position: fixed; inset: 0; z-index: 9000; pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px;
   background: radial-gradient(circle at 50% 42%, rgba(60,0,10,.92), rgba(0,0,0,.96)); animation: dzTxt 7.4s ease forwards; }
@@ -964,7 +1012,7 @@ body.view-list { background: #ecebe6 !important; }
 <header class="max-w-7xl mx-auto px-4 pt-6 pb-4">
   <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
     <div>
-      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <button type="button" data-clog class="text-[color:var(--red2)] underline decoration-dotted underline-offset-2" title="更新履歴を見る">v1.2.9</button></div>
+      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <button type="button" data-clog class="text-[color:var(--red2)] underline decoration-dotted underline-offset-2" title="更新履歴を見る">v1.2.10</button></div>
       <h1 class="serif text-2xl md:text-4xl font-black leading-tight">
         カメラ機材<span class="text-[color:var(--red2)]">SN比</span>診断
       </h1>
@@ -1310,7 +1358,7 @@ body.view-list { background: #ecebe6 !important; }
   <div class="redline max-w-xs mx-auto mb-4 opacity-60"></div>
   <div>※入力データはお使いのブラウザ内（localStorage）にのみ保存され、外部サーバーには送信されません。</div>
   <div>※アクセス数の集計に <a href="https://www.goatcounter.com/" target="_blank" rel="noopener" class="underline">GoatCounter</a> を使用しています（Cookieなし・個人を特定する情報は収集しません）。</div>
-  <div>カメラ機材SN比診断 v1.2.9 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
+  <div>カメラ機材SN比診断 v1.2.10 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
   <div><button type="button" data-clog class="underline text-[color:var(--brass2)]">📜 更新履歴</button></div>
 </footer>
 <div id="clogModal" class="clog-ov hidden" role="dialog" aria-modal="true" aria-labelledby="clogTitle">
@@ -1647,6 +1695,11 @@ const isLegendSlr = b => !!legendOf(b);
 const isNikonZBody = b => !!b && b.brand === 'nikon' && b.mount === 'nikon_z';
 /* キヤノン EOS R3。発売時の公式キャッチコピーは「無双。」 */
 const isMakieLens = l => l.type === 'prime' && !['tele', 'super'].includes(FOCAL_GROUP[l.focal]) && (l.grade === 'kit' || (l.price > 0 && l.price <= 3));   // 撒き餌：安い単焦点（撒き餌グレード or 3万円以下）。RF600mm F11 などの超望遠は除く
+const isFoveonBody = b => { const t = `${b.model || ''} ${b.name || ''}`;   // Foveon（3層センサー）のシグマ機。fp・BFはベイヤーなので対象外
+  return b.grade !== 'film' && (b.brand === 'sigma' || /SIGMA|シグマ|Foveon/i.test(t)) && /Foveon|Merrill|Quattro|\bS[Dd]\s?\d|\b[Dd][Pp]\s?\d/.test(t); };
+const isLumixBody = b => b.brand === 'pana' || /LUMIX|ルミックス/i.test(`${b.model || ''} ${b.name || ''}`);   // パナソニックのLUMIX
+/* デバッグ用：カシオ QV-10 を100万円で登録すると全開放（階層・演出の再生一覧・役図鑑） */
+const isDebugBody = b => /QV-10(?![0-9A-Za-z])/i.test(`${b.model || ''} ${b.name || ''}`) && Number(b.price) === 100 && b.rank !== 'sold';
 const isKissBody = b => /EOS\s?Kiss/i.test(`${b.model || ''} ${b.name || ''}`);   // EOS Kiss（フィルムもデジタルも）
 const isR3Body = b => /EOS\s?R3(?![0-9A-Za-z])/.test(`${b.model || ''} ${b.name || ''}`);
 /* RICOH GR（フィルムのGR1・GR21、GR DIGITAL、GR II〜GR IV など）。GRのファンは濃いので、特別扱い */
@@ -3644,7 +3697,7 @@ function buildShareText(m) {
   const [g] = gradeOf(m.total);
   const yk = !feat('fuda') ? null   // 花札解放前は役名（煽りを含む）を出さない
     : m.confiscated ? `🔴 全役没収（ライカにより本来${m.confiscated.length}役）` : m.yaku.length ? m.yaku.map(y => y.name).join('／') : 'なし（ノーゲーム）';
-  return `【カメラ機材SN比診断 v1.2.9】
+  return `【カメラ機材SN比診断 v1.2.10】
 タイプ：${m.type.name}
 総合スコア：${Math.round(m.total)}点（${g}ランク）
 実質L/B比：${f2(m.eff)}（名目 ${f2(m.ratio)}）
@@ -3741,7 +3794,7 @@ function loadDbScript(src, gvar) {
   });
 }
 function loadLensDb() {
-  if (!lensDbLoading) lensDbLoading = loadDbScript('lenses.js?v=v1.2.9', '__LENSDB').then(d => {
+  if (!lensDbLoading) lensDbLoading = loadDbScript('lenses.js?v=v1.2.10', '__LENSDB').then(d => {
     LENSDB = d.rows.map(r => { const o = {}; LENSDB_COLS.forEach((k, i) => o[k] = r[i]); const raw = `${o.name} ${o.brand}`.toLowerCase(); o.key = normQ(`${o.name} ${o.brand} ${makerJa(o.brand)} ${short(LENS_MOUNTS, o.mount)} ${LENS_KANA.filter(([en]) => raw.includes(en)).map(([, ja]) => ja).join(' ')}`); return o; });
   }).catch(() => { lensDbFail = true; LENSDB = []; }).finally(() => { renderLensDb(); renderLensCand(); document.querySelectorAll('.dbn-lens').forEach(e => e.textContent = dbCount(LENSDB, 1750)); });
   return lensDbLoading;
@@ -3817,7 +3870,7 @@ const BODYDB_COLS = ['name', 'brand', 'mount', 'grade', 'system', 'sensor', 'fil
 const BODY_KANA = [['instax', 'チェキ インスタックス'], ['iphone', 'アイフォン'], ['pixel', 'ピクセル'], ['galaxy', 'ギャラクシー'], ['gopro', 'ゴープロ'], ['coolpix', 'クールピクス'], ['powershot', 'パワーショット'], ['lumix', 'ルミックス'], ['eos', 'イオス'], ['gfx', 'ジーエフエックス'], ['osmo', 'オズモ'], ['mavic', 'マビック ドローン'], ['xiaomi', 'シャオミ']];
 const BRAND_KANA = {canon: 'canon キヤノン キャノン', nikon: 'nikon ニコン', sony: 'sony ソニー', fuji: 'fujifilm 富士 フジ', om: 'om system omシステム オーエム オリンパス', olympus: 'olympus オリンパス', pana: 'panasonic lumix パナソニック ルミックス', pentax: 'pentax ricoh ペンタックス リコー', leica: 'leica ライカ', sigma: 'sigma シグマ', hassel: 'hasselblad ハッセル'};
 function loadBodyDb() {
-  if (!bodyDbLoading) bodyDbLoading = loadDbScript('bodies.js?v=v1.2.9', '__BODYDB').then(d => {
+  if (!bodyDbLoading) bodyDbLoading = loadDbScript('bodies.js?v=v1.2.10', '__BODYDB').then(d => {
     BODYDB = d.rows.map(r => { const o = {}; BODYDB_COLS.forEach((k, i) => o[k] = r[i]); const raw = o.name.toLowerCase(); o.key = normQ(`${o.name} ${short(BRANDS, o.brand)} ${BRAND_KANA[o.brand] || ''} ${mountOf(o) ? short(LENS_MOUNTS, o.mount) : ''} ${BODY_KANA.filter(([en]) => raw.includes(en)).map(([, ja]) => ja).join(' ')}`); return o; });
   }).catch(() => { bodyDbFail = true; BODYDB = []; }).finally(() => { renderBodyDb(); renderBodyCand(); document.querySelectorAll('.dbn-body').forEach(e => e.textContent = dbCount(BODYDB, 850)); });
   return bodyDbLoading;
@@ -4387,6 +4440,9 @@ function submitForm(kind) {
   const newGR = kind === 'body' && isGRBody(data) && !(prev && isGRBody(prev));
   const newR3 = kind === 'body' && isR3Body(data) && !(prev && isR3Body(prev));
   const newKiss = kind === 'body' && isKissBody(data) && !(prev && isKissBody(prev));
+  const newFoveon = kind === 'body' && isFoveonBody(data) && !(prev && isFoveonBody(prev));
+  const newLumix = kind === 'body' && isLumixBody(data) && !(prev && isLumixBody(prev));
+  const debugOpen = kind === 'body' && isDebugBody(data) && !(prev && isDebugBody(prev));
   const newMakie = kind === 'lens' && isMakieLens(data) && !(prev && isMakieLens(prev));
   const newLegend = kind === 'body' && isLegendSlr(data) && !(prev && isLegendSlr(prev));
   const newDz = kind === 'body' ? designerOf(data) : null, prevDz = prev && kind === 'body' ? designerOf(prev) : null;
@@ -4419,7 +4475,9 @@ function submitForm(kind) {
   }
   if (newLeica) { state.leicaGone = false; state.leicaHits = 0; }   // ライカを登録するたびに、赤い丸が復活する
   resetForm(kind);
+  if (debugOpen) unlockAll(name);
   renderAll();
+  if (debugOpen) return;
   const condeAfter = compactUnits(state.bodies);
   if (condeAfter > condeBefore && !(newLeica) && compactEventFx(condeBefore, condeAfter)) return;   // コンデジ台数の節目イベント（花火など）
   const nRus = state.lenses.filter(l => l.russian && l.rank !== 'sold').length;
@@ -4431,6 +4489,8 @@ function submitForm(kind) {
   else if (newGR && feat('fx')) setTimeout(() => grFx(data), 300);
   else if (newR3 && feat('fx')) setTimeout(() => musouFx(data), 300);
   else if (newKiss && feat('fx')) setTimeout(() => kissFx(data), 300);
+  else if (newFoveon && feat('fx')) setTimeout(() => foveonFx(data), 300);
+  else if (newLumix && feat('fx')) setTimeout(() => lumixFx(data), 300);
   else if (newMakie && feat('fx')) setTimeout(() => makieFx(data), 300);
   else if (newLegend && feat('fx')) setTimeout(() => omoiKoshiFx(data), 300);
   else if (newDz && newDz !== prevDz && feat('fx')) {   // ほかの演出（表彰状など）が終わってから、急にオシャレになる
@@ -4866,6 +4926,20 @@ const sePlay = {
     [0.45, 0.6, 0.75, 0.9, 1.05].forEach((t, i) => { seTone({f: 900 - i * 60, f2: 180, dur: 0.16, type: 'sine', peak: 0.28, at: t}); seNoise({dur: 0.06, peak: 0.18, at: t + 0.02, freq: 1400, q: 0.8}); });
     seNoise({dur: 0.05, peak: 0.5, at: 2.58, freq: 2400, q: 1.5}); seTone({f: 220, f2: 90, dur: 0.12, type: 'square', peak: 0.22, at: 2.58, lp: 1200});
     [1318, 1568, 2093].forEach((f, i) => seTone({f, dur: 0.12, type: 'triangle', peak: 0.2, at: 3.5 + i * 0.09}));
+  },
+  lumix() {   // スネアのロール → オリジナルの短いファンファーレ → オチでドン
+    for (let i = 0; i < 14; i++) seNoise({dur: 0.05, peak: 0.12 + i * 0.012, at: 3.0 + i * 0.045, freq: 1800, q: 0.7});
+    [[392, 3.62, 0.16], [523, 3.8, 0.16], [659, 3.98, 0.16], [784, 4.16, 0.5]].forEach(([f, at, dur]) => { seTone({f, dur, type: 'sawtooth', peak: 0.12, at, lp: 2400}); seTone({f: f / 2, dur, type: 'square', peak: 0.06, at, lp: 900}); });
+    [4.3, 4.9, 5.5, 6.1].forEach(at => seNoise({dur: 0.07, peak: 0.25, at, freq: 1500, q: 0.8}));
+    seTone({f: 110, f2: 55, dur: 0.4, type: 'sine', peak: 0.5, at: 7.9}); seNoise({dur: 0.15, peak: 0.4, at: 7.9, freq: 700, q: 0.6});
+    [[523, 8.05], [415, 8.25], [349, 8.5]].forEach(([f, at]) => seTone({f, dur: 0.22, type: 'triangle', peak: 0.18, at}));
+  },
+  foveon() {   // ぎゅいーんと拡大 → 青・緑・赤が順に着弾 → 3色の和音
+    seTone({f: 180, f2: 1400, dur: 1.1, type: 'sine', peak: 0.14, at: 0.3});
+    seNoise({dur: 0.5, peak: 0.08, at: 1.7, freq: 900, q: 0.6});
+    [[1318, 2.35], [988, 2.6], [659, 2.85]].forEach(([f, at]) => seTone({f, dur: 0.22, type: 'triangle', peak: 0.24, at}));
+    [659, 988, 1318].forEach((f, i) => seTone({f, dur: 1.4, type: 'triangle', peak: 0.16, at: 4.1 + i * 0.03}));
+    seNoise({dur: 0.08, peak: 0.35, at: 4.1, freq: 2600, q: 1.2});
   },
   guitar() { const c = seCtx(); if (!c) return;
     const ws = c.createWaveShaper(), k = 60, n = 1024, cv = new Float32Array(n);
@@ -5720,6 +5794,76 @@ function makieFx(l) {
   setTimeout(() => o.remove(), 7800);
   logEvent(`撒き餌レンズ「${nm}」を登録 → パクッ。称号「撒き餌で釣られたざーこざーこ💛」`, '🎣');
 }
+function unlockAll(name) {   // デバッグ用ボディ（QV-10を100万円）：最深500m・全演出を再生一覧へ・全役を図鑑へ。演出は流さない
+  const now = Date.now();
+  META.maxDepth = Math.max(META.maxDepth || 0, 500);
+  if (!META.fx) META.fx = {};
+  FX_REPLAY.forEach(x => { if (!META.fx[x.id]) META.fx[x.id] = now; });
+  YAKU.forEach(y => { if (!META.seen[y.id]) META.seen[y.id] = now; });
+  saveMeta();
+  logEvent(`デバッグ用ボディ「${name}」（100万円）を登録 → 全開放`, '🛠');
+  setTimeout(() => toast('🛠 デバッグ用ボディを検出：沼の階層・演出の再生・役図鑑をすべて開放しました（QV-10を消しても開放はそのまま）'), 300);
+}
+function lumixFx(b) {
+  const nm = b ? (b.model || b.name || 'LUMIX') : 'LUMIX';
+  const o = document.createElement('div'); o.className = 'lt-ov';
+  const nar = [
+    '写りは良い。値段は安い。',
+    'なのに、売れない。',
+    '性能のせいじゃない。三大メーカーの陰謀のせいだ——',
+    'と、SNSで本気で言い張る男たちがいた。',
+    '価格.comのレビュー欄を駆け抜け、陰謀に立ち向かう正体不明の撮影部隊。',
+  ];
+  const team = [
+    ['動画の鬼', '手ブレ補正は神。4K60pも余裕。静止画？ 撮ってるさ、たまにな。'],
+    ['遅れてきた男', 'コントラストAFで十年戦った。像面位相差AF？ ヒーローは遅れてやってくるもんだ。'],
+    ['同盟の策士', 'ライカ、シグマと手を組んだ。これで三大メーカーとも互角に渡り合える（はず）。'],
+    ['値段の男', 'この性能でこの値段。黙っていられないのは三大メーカーの方さ。'],
+  ];
+  o.innerHTML = `<div class="lt-file">極秘ファイル</div>
+    <div class="lt-nar">${nar.map((t, i) => `<span style="animation-delay:${0.25 + i * 0.62}s">${esc(t)}</span>`).join('<br>')}</div>
+    <div class="lt-title"><small>陰謀に挑む撮影部隊</small>特攻野郎 Ｌチーム</div>
+    <div class="lt-team">${team.map(([k, v], i) => `<div class="lt-m" style="animation-delay:${4.3 + i * 0.6}s"><b>▶ ${esc(k)}</b><span>${esc(v)}</span></div>`).join('')}</div>
+    <div class="lt-punch">でも修理代が高いのはカンベンな！</div>
+    <div class="lt-sub">${esc(nm)}<br>${esc(T('陰謀の証拠は見つかりませんでした。見つかったのは、静止画より長い動画の撮影時間と、思ったより高い修理見積もりだけです。', '写りも動画も本気の、頼れる一台です。陰謀に負けず、たくさん撮ってあげてください。'))}</div>`;
+  document.body.appendChild(o);
+  sePlay.lumix();
+  setTimeout(() => { const r = $('appRoot'); if (r) { r.classList.remove('shake'); void r.offsetWidth; r.classList.add('shake'); } }, 7950);
+  setTimeout(() => o.remove(), 10800);
+  logEvent(`「${nm}」を登録 → 特攻野郎 Lチーム`, '🪖');
+}
+function foveonFx(b) {
+  const nm = b ? (b.model || b.name || 'SIGMA') : 'SIGMA';
+  const o = document.createElement('div'); o.className = 'fv-ov';
+  /* 等角図の1層：上面＋左右の側面。格子線は画素のつもり */
+  const layer = (cls, top, l, r, lab, y) => `<g class="fv-l ${cls}">
+      <polygon points="-76,10 0,48 0,38 -76,0" fill="${l}"/><polygon points="76,10 0,48 0,38 76,0" fill="${r}"/>
+      <polygon points="0,-38 76,0 0,38 -76,0" fill="${top}" stroke="rgba(255,255,255,.55)" stroke-width="1"/>
+      <path d="M-38,-19 L38,19 M-57,-9.5 L19,28.5 M-19,-28.5 L57,9.5 M38,-19 L-38,19 M57,-9.5 L-19,28.5 M19,-28.5 L-57,9.5" stroke="rgba(255,255,255,.28)" stroke-width="1"/>
+    </g>`;
+  const ray = (x, y1, y2, c, at) => `<line class="fv-ray" x1="${x}" y1="-210" x2="${x}" y2="${y2}" stroke="${c}" stroke-width="4" stroke-linecap="round" style="animation-delay:${at}s;filter:drop-shadow(0 0 6px ${c})"/>
+      <circle class="fv-hit" cx="${x}" cy="${y2}" r="9" fill="${c}" style="animation-delay:${at + 0.42}s;filter:drop-shadow(0 0 10px ${c})"/>`;
+  o.innerHTML = `<div class="fv-zoom">センサーを拡大<br><b>×10,000</b></div>
+    <svg class="fv-chip" viewBox="-170 -220 340 360" aria-hidden="true">
+      <g class="fv-pkg"><polygon points="0,-66 132,0 0,66 -132,0" fill="#26262e" stroke="#c9a24a" stroke-width="3"/>
+        ${Array.from({length: 9}, (_, i) => `<line x1="${-128 + i * 14}" y1="${2 + i * 7}" x2="${-134 + i * 14}" y2="${8 + i * 7}" stroke="#e8c877" stroke-width="3"/><line x1="${128 - i * 14}" y1="${2 + i * 7}" x2="${134 - i * 14}" y2="${8 + i * 7}" stroke="#e8c877" stroke-width="3"/>`).join('')}</g>
+      ${layer('fv-lr', 'rgba(230,40,50,.92)', '#7a0f16', '#a3151e')}
+      ${layer('fv-lg', 'rgba(40,200,100,.9)', '#0c5a2c', '#13803f')}
+      ${layer('fv-lb', 'rgba(60,110,255,.9)', '#14286e', '#1d3aa0')}
+      ${ray(-26, -210, -74, '#6f9bff', 2.3)}${ray(0, -210, 0, '#4dff92', 2.55)}${ray(26, -210, 74, '#ff5a64', 2.8)}
+      <text class="fv-tag" x="92" y="-70" fill="#8fb0ff" style="animation-delay:2.7s">B 青：浅いところ</text>
+      <text class="fv-tag" x="92" y="4" fill="#6dffa6" style="animation-delay:2.95s">G 緑：まんなか</text>
+      <text class="fv-tag" x="92" y="78" fill="#ff8a90" style="animation-delay:3.2s">R 赤：いちばん奥</text>
+    </svg>
+    <div class="fv-q">1画素で、3色ぜんぶ。</div>
+    <div class="fv-fff">FFF きぼんぬ</div>
+    <div class="fv-note">（フルサイズFoveon、出してください）</div>
+    <div class="fv-sub">${esc(nm)}<br>${esc(T('1画素で3色すべてを受け止める、変態……いや唯一無二のセンサー。高感度は苦手、現像は重い、電池は溶ける。それでも晴れた日の解像は誰にも真似できない。フルサイズ版は来年出ます。去年も来年と聞きました。', '光の色を、深さで分けて1画素で3色とも記録する、唯一無二のセンサーです。晴れた日の描写は格別。フルサイズ版、楽しみに待ちましょう。'))}</div>`;
+  document.body.appendChild(o);
+  sePlay.foveon();
+  setTimeout(() => o.remove(), 7800);
+  logEvent(`「${nm}」を登録 → FFF きぼんぬ`, '🔺');
+}
 function kissFx(b) {
   const nm = b ? (b.model || b.name || 'EOS Kiss') : 'EOS Kiss';
   const o = document.createElement('div'); o.className = 'ks-ov';
@@ -5779,6 +5923,10 @@ function grFx(b) {
 }
 /* 更新履歴。t: new=追加 chg=変更 fix=修正 secret=伏字のイベント・役。本文の〔…〕は伏字になる（中の文字は表示しない） */
 const CHANGELOG = [
+  {v: 'v1.2.10', d: '2026-12-16', items: [
+    ['secret', '〔とあるボディ〕を登録すると起きるイベントを2つ追加'],
+    ['secret', '〔隠しコマンド〕を追加'],
+  ]},
   {v: 'v1.2.9', d: '2026-12-16', items: [
     ['secret', '〔ジャンクにまつわる札と称号〕を、青い箱にちなんだ青色に'],
   ]},
@@ -6067,6 +6215,8 @@ const CATCHUP_FX = [
   {id: 'gr',          test: m => m.everBodies.some(isGRBody), run: m => grFx(firstOf(m.everBodies, isGRBody))},
   {id: 'musou',       test: m => m.everBodies.some(isR3Body), run: m => musouFx(firstOf(m.everBodies, isR3Body))},
   {id: 'kiss',        test: m => m.everBodies.some(isKissBody), run: m => kissFx(firstOf(m.everBodies, isKissBody))},
+  {id: 'lumix',       test: m => m.everBodies.some(isLumixBody), run: m => lumixFx(firstOf(m.everBodies, isLumixBody))},
+  {id: 'foveon',      test: m => m.everBodies.some(isFoveonBody), run: m => foveonFx(firstOf(m.everBodies, isFoveonBody))},
   {id: 'makie',       test: m => m.everLenses.some(isMakieLens), run: m => makieFx(firstOf(m.everLenses, isMakieLens))},
   {id: 'omoikoshi',   test: m => m.everBodies.some(isLegendSlr), run: m => omoiKoshiFx(firstOf(m.everBodies, isLegendSlr))},
   {id: 'koikoi',      test: m => m.yaku.some(y => y.id === 'goko_prime'), run: m => koikoiFx(m)},
@@ -6089,8 +6239,8 @@ const FX_UNLOCK = Object.assign(Object.fromEntries(CATCHUP_FX.map(e => [e.id, e.
   levelup: () => levelOf(META.maxDepth) > 0,
   gedatsu: () => gedatsuN(META.maxDepth) >= 1,
 });
-const FX_OVERLAYS = '.mk-ov, .ks-ov, .ok-ov, .ms-ov, .gr-ov, .award, .dz-ov, .ash-ov, .fm-ov, .hk-ov, .rn-ov, .fj-ov, .cp-ov, .nf-ov, .at-ov, .tc-ov, .gt-ov, .invoice.in';
-const FX_HOLD_SEL = '.mk-ov, .ks-ov, .ok-ov, .ms-ov, .gr-ov, .dz-ov, .ash-ov, .fm-ov, .hk-ov, .rn-ov, .fj-ov, .cp-ov, .nf-ov, .at-ov, .tc-ov, .gt-ov';
+const FX_OVERLAYS = '.lt-ov, .fv-ov, .mk-ov, .ks-ov, .ok-ov, .ms-ov, .gr-ov, .award, .dz-ov, .ash-ov, .fm-ov, .hk-ov, .rn-ov, .fj-ov, .cp-ov, .nf-ov, .at-ov, .tc-ov, .gt-ov, .invoice.in';
+const FX_HOLD_SEL = '.lt-ov, .fv-ov, .mk-ov, .ks-ov, .ok-ov, .ms-ov, .gr-ov, .dz-ov, .ash-ov, .fm-ov, .hk-ov, .rn-ov, .fj-ov, .cp-ov, .nf-ov, .at-ov, .tc-ov, .gt-ov';
 const FX_HOLD_MS = 25000;   // 演出が終わってからも、この時間は出したまま（ふつうはクリックで閉じる）
 function fxHold(o) {
   if (o.__held) return; o.__held = true;
@@ -6768,6 +6918,8 @@ cosinaFx = fxRec('cosina', cosinaFx);
 grFx = fxRec('gr', grFx);
 musouFx = fxRec('musou', musouFx);
 kissFx = fxRec('kiss', kissFx);
+foveonFx = fxRec('foveon', foveonFx);
+lumixFx = fxRec('lumix', lumixFx);
 makieFx = fxRec('makie', makieFx);
 omoiKoshiFx = fxRec('omoikoshi', omoiKoshiFx);
 k01Fx = fxRec('k01', k01Fx);
@@ -6812,6 +6964,8 @@ const FX_REPLAY = [
   {id: 'gr', em: '📷', l: 'GRist認定', run: () => grFx(firstOf(compute().bodies, isGRBody))},
   {id: 'musou', em: '⚔️', l: '無双。（EOS R3）', run: () => musouFx(firstOf(compute().bodies, isR3Body))},
   {id: 'kiss', em: '🎸', l: 'ママはKissが上手だぜ（EOS Kiss）', run: () => kissFx(firstOf(compute().everBodies, isKissBody))},
+  {id: 'lumix', em: '🪖', l: '特攻野郎 Lチーム（パナソニックのLUMIX）', run: () => lumixFx(firstOf(compute().everBodies, isLumixBody))},
+  {id: 'foveon', em: '🔺', l: 'FFF きぼんぬ（シグマのFoveon機）', run: () => foveonFx(firstOf(compute().everBodies, isFoveonBody))},
   {id: 'makie', em: '🎣', l: '撒き餌で釣られた（安い単焦点）', run: () => makieFx(firstOf(compute().everLenses, isMakieLens))},
   {id: 'omoikoshi', em: '⚖️', l: '重い腰の名機（D850など）', run: () => omoiKoshiFx(firstOf(compute().bodies, isLegendSlr))},
   {id: 'k01', em: '📦', l: 'PENTAX K-01', run: () => k01Fx()},
@@ -7157,7 +7311,7 @@ function renderCollection() {
   </div>
   <div class="cv-paper">
     <h1>機材台帳 — 手持ちリスト</h1>
-    <div class="cv-sub">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 現在${firstYm ? `　／　記録の始まり：${ymJa(firstYm)}` : ''}　／　カメラ機材SN比診断 v1.2.9</div>
+    <div class="cv-sub">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 現在${firstYm ? `　／　記録の始まり：${ymJa(firstYm)}` : ''}　／　カメラ機材SN比診断 v1.2.10</div>
     <div class="cv-stats">
       <div class="cv-stat"><span>現役ボディ</span><b>${sum(curB, it => qtyOf(it))}台</b><span>${f1(sum(curB, it => it.price))}万円</span></div>
       <div class="cv-stat"><span>現役レンズ</span><b>${curL.length}本</b><span>${f1(sum(curL, it => it.price))}万円</span></div>
