@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>カメラ機材SN比診断 v1.2.10 — 実質L/B比＆機材役カルテ</title>
+<title>カメラ機材SN比診断 v1.2.11 — 実質L/B比＆機材役カルテ</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -125,6 +125,28 @@
 .ms-ov .ms-cam { position: relative; margin-top: 10px; font: 800 clamp(14px, 3vw, 20px)/1 "Helvetica Neue", Arial, sans-serif; letter-spacing: .5em; opacity: 0; animation: dzTxt 6s ease 1.5s forwards; }
 .ms-ov .ms-q { position: relative; margin-top: 30px; font-size: clamp(15px, 3.2vw, 21px); font-weight: 800; opacity: 0; animation: dzTxt 5s ease 2.8s forwards; }
 .ms-ov .ms-sub { position: relative; max-width: min(92vw, 560px); margin-top: 12px; font-size: 13.5px; line-height: 1.9; color: #f0d6d6; opacity: 0; animation: dzTxt 4.5s ease 4s forwards; }
+/* ===== サニー16：いい天気だ。晴れたらF16、シャッターは1/ISO ===== */
+.s16-ov { position: fixed; inset: 0; z-index: 9000; pointer-events: none; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 18px;
+  background: linear-gradient(180deg, rgba(64,150,230,.96) 0%, rgba(140,200,245,.96) 60%, rgba(250,236,190,.97) 100%); animation: dzTxt 9.4s ease forwards; color: #10243a; }
+.s16-ov .s16-sun { position: relative; width: min(34vw, 150px); aspect-ratio: 1; transform: translateY(40vh) scale(.6); animation: s16Rise 1.3s cubic-bezier(.2,.9,.3,1) .1s forwards; }
+.s16-ov .s16-sun svg { width: 100%; height: 100%; overflow: visible; }
+.s16-ov .s16-rays { transform-origin: 50% 50%; transform-box: fill-box; animation: s16Spin 14s linear infinite; }
+.s16-ov .s16-hi { margin-top: 8px; font-size: clamp(22px, 5.6vw, 36px); font-weight: 900; letter-spacing: .06em; opacity: 0; animation: dzTxt 8s ease 1.2s forwards; }
+.s16-ov .s16-title { margin-top: 6px; font: 900 clamp(40px, 11vw, 88px)/1 Impact, "Arial Black", sans-serif; color: #fff; letter-spacing: .04em; -webkit-text-stroke: 2px #e06a10;
+  text-shadow: 0 4px 0 #e06a10, 0 0 24px rgba(255,200,80,.8); opacity: 0; transform: scale(2.2) rotate(-6deg); animation: fvPop .5s cubic-bezier(.2,1.5,.4,1) 2.1s forwards; }
+.s16-ov .s16-rule { margin-top: 10px; display: inline-block; max-width: min(94vw, 600px); line-height: 1.6; background: rgba(255,255,255,.82); border: 2px solid #10243a; border-radius: 10px; padding: 6px 12px; font-weight: 800; font-size: clamp(13px, 3.4vw, 16px); opacity: 0; animation: dzTxt 6.8s ease 2.8s forwards; }
+.s16-ov .s16-rule b { color: #c2410c; font-size: 1.15em; }
+.s16-ov .s16-tbl { margin-top: 12px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; width: min(94vw, 600px); }
+.s16-ov .s16-c { background: #fffdf4; border: 2px solid #10243a; border-radius: 8px; padding: 6px 2px 5px; opacity: 0; transform: translateY(16px); animation: ltIn .35s ease forwards; }
+.s16-ov .s16-c svg { width: 34px; height: 34px; display: block; margin: 0 auto 2px; }
+.s16-ov .s16-c i { display: block; font-style: normal; font-size: 10px; line-height: 1.3; color: #3a4a5a; min-height: 2.6em; }
+.s16-ov .s16-c b { display: block; font: 900 15px/1.1 "Helvetica Neue", Arial, sans-serif; color: #10243a; }
+.s16-ov .s16-c.on { background: #ffd23c; box-shadow: 0 0 0 3px #fff, 0 0 18px rgba(255,190,40,.9); animation: ltIn .35s ease forwards, s16Pulse 1.2s ease-in-out 5.2s 3; }
+.s16-ov .s16-sub { max-width: min(92vw, 540px); margin-top: 12px; font-size: 13px; line-height: 1.85; color: #13283e; background: rgba(255,255,255,.6); border-radius: 10px; padding: 6px 12px; opacity: 0; animation: dzTxt 3.4s ease 6s forwards; }
+@media (max-width: 520px) { .s16-ov .s16-tbl { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@keyframes s16Rise { to { transform: none; } }
+@keyframes s16Spin { to { transform: rotate(360deg); } }
+@keyframes s16Pulse { 50% { transform: scale(1.08); } }
 /* ===== LUMIX：陰謀論の撮影部隊（作戦ドラマ風のパロディ。文言・曲はオリジナル） ===== */
 .lt-ov { position: fixed; inset: 0; z-index: 9000; pointer-events: none; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 18px;
   background: repeating-linear-gradient(45deg, rgba(0,0,0,.18) 0 14px, transparent 14px 28px), radial-gradient(circle at 50% 40%, rgba(58,64,36,.96), rgba(14,16,8,.98)); animation: dzTxt 10.6s ease forwards; }
@@ -1012,7 +1034,7 @@ body.view-list { background: #ecebe6 !important; }
 <header class="max-w-7xl mx-auto px-4 pt-6 pb-4">
   <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
     <div>
-      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <button type="button" data-clog class="text-[color:var(--red2)] underline decoration-dotted underline-offset-2" title="更新履歴を見る">v1.2.10</button></div>
+      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <button type="button" data-clog class="text-[color:var(--red2)] underline decoration-dotted underline-offset-2" title="更新履歴を見る">v1.2.11</button></div>
       <h1 class="serif text-2xl md:text-4xl font-black leading-tight">
         カメラ機材<span class="text-[color:var(--red2)]">SN比</span>診断
       </h1>
@@ -1358,7 +1380,7 @@ body.view-list { background: #ecebe6 !important; }
   <div class="redline max-w-xs mx-auto mb-4 opacity-60"></div>
   <div>※入力データはお使いのブラウザ内（localStorage）にのみ保存され、外部サーバーには送信されません。</div>
   <div>※アクセス数の集計に <a href="https://www.goatcounter.com/" target="_blank" rel="noopener" class="underline">GoatCounter</a> を使用しています（Cookieなし・個人を特定する情報は収集しません）。</div>
-  <div>カメラ機材SN比診断 v1.2.10 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
+  <div>カメラ機材SN比診断 v1.2.11 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
   <div><button type="button" data-clog class="underline text-[color:var(--brass2)]">📜 更新履歴</button></div>
 </footer>
 <div id="clogModal" class="clog-ov hidden" role="dialog" aria-modal="true" aria-labelledby="clogTitle">
@@ -1700,10 +1722,17 @@ const isFoveonBody = b => { const t = `${b.model || ''} ${b.name || ''}`;   // F
 const isLumixBody = b => b.brand === 'pana' || /LUMIX|ルミックス/i.test(`${b.model || ''} ${b.name || ''}`);   // パナソニックのLUMIX
 /* デバッグ用：カシオ QV-10 を100万円で登録すると全開放（階層・演出の再生一覧・役図鑑） */
 const isDebugBody = b => /QV-10(?![0-9A-Za-z])/i.test(`${b.model || ''} ${b.name || ''}`) && Number(b.price) === 100 && b.rank !== 'sold';
+const isFilmBody = b => b.grade === 'film';   // サニー16（フィルム機を登録したとき）
 const isKissBody = b => /EOS\s?Kiss/i.test(`${b.model || ''} ${b.name || ''}`);   // EOS Kiss（フィルムもデジタルも）
 const isR3Body = b => /EOS\s?R3(?![0-9A-Za-z])/.test(`${b.model || ''} ${b.name || ''}`);
 /* RICOH GR（フィルムのGR1・GR21、GR DIGITAL、GR II〜GR IV など）。GRのファンは濃いので、特別扱い */
 const isGRBody = b => (b.brand === 'pentax' || b.brand === 'none' || !b.brand) && /(^|[^A-Za-z])GR(?![A-Za-z])|GR\s?DIGITAL|GR1|GR21/.test(`${b.model || ''} ${b.name || ''}`);
+/* メーカーの部族札用：純正レンズのメーカー（マウントの系統）・シグマ製品の判定 */
+const pureLensOf = (m, g) => m.cur.filter(l => l.maker === 'pure' && (MOUNT_BY[l.mount] || {}).g === g);
+const brandBodies = (m, br) => m.bodies.filter(b => b.brand === br);
+const isSigmaLens = l => { const t = `${l.model || ''} ${l.name || ''}`;   // 型番に「SIGMA」が入らないものが多いので、Art／DG／DN／HSM／EX などの表記で見分ける（純正は除く）
+  return /SIGMA|シグマ/i.test(t) || (l.maker !== 'pure' && (l.line === 'Art' || /\bDG\b|\bHSM\b|\bDN\b|Contemporary|\bSports\b|\bEX\b|\bDC\b/.test(t))); };
+const sigmaItems = m => brandBodies(m, 'sigma').length + m.cur.filter(isSigmaLens).length + (m.accs || []).filter(a => a.brand === 'sigma').length;
 const isThird = l => l.maker === 'third' || l.maker === 'cosina';   // コシナもサードパーティ扱い（ただし全てを解決する）
 const isCosina = l => l.maker === 'cosina';
 /* コシナが解決できるのはレンズの悩みだけ。社外・MF・本数の悩みは、むしろコシナが原因 */
@@ -2944,8 +2973,41 @@ const YAKU = [
    test: m => bodyHas(m, b => b.brand === 'sony') && m.N >= 2 && m.cur.every(isThird),
    h:'GMの値札を見て、そっとシグマとタムロンのページを開いた。ソニーにとってあなたは、ボディだけ買ってくれるお客様です。', g:'Eマウントの豊富なサードパーティを上手に使いこなす、賢い選び方です。'},
   {id:'mk_nikon_jii', name:'ニコン爺予備軍', yomi:'べすとのぽけっと', em:'爺', kind:'tane', kl:'種札', frame:'red', ribbon:'予備軍', pri:42,
-   desc:'ニコンのボディが2台以上', test: m => m.bodies.filter(b => b.brand === 'nikon').length >= 2,
+   desc:'ニコンのボディが2台以上', test: m => m.bodies.filter(b => b.brand === 'nikon').length >= 2 && !YAKU_BY_ID.nikojii.test(m),   // 正式襲名（ニコ爺）したら予備軍は卒業
    h:'ニコンを2台。あとはベストと帽子と、撮影地での「それ何ミリ？」の声かけが揃えば正式に襲名です。黄色いストラップは自分から外さないでください。', g:'信頼のニコンを複数台。どんな現場でも頼れる堅実な構成です。'},
+  {id:'canon_agent', name:'キヤノン工作員', yomi:'にんむちゅう', em:'工', kind:'tan', kl:'短冊', frame:'red', ribbon:'任務中', pri:49,
+   desc:'キヤノンのボディ2台以上・キヤノン純正レンズ3本以上で、ほかのメーカーのボディなし',
+   test: m => brandBodies(m, 'canon').length >= 2 && pureLensOf(m, 'canon').length >= 3 && m.bodies.every(b => !brandOf(b) || b.brand === 'canon'),
+   dyn: m => { const x = sum([...brandBodies(m, 'canon'), ...pureLensOf(m, 'canon')], valOf);
+     return {h: `キヤノン機材に${f1(x)}万円。掲示板で他社の作例を見かけたら「でもキヤノンの色の方が肌がきれい」と書き込む任務、ご苦労様です。報酬は出ません。むしろあなたが払っています。`}; },
+   h:'掲示板で他社の作例を見かけたら「でもキヤノンの色の方が肌がきれい」と書き込む任務、ご苦労様です。報酬は出ません。むしろあなたが払っています。',
+   g:'キヤノンの良さを誰より知っていて、迷っている人の背中を押せる、頼れる伝道師です。'},
+  {id:'nikojii', name:'ニコ爺（正式襲名）', yomi:'しゅうめい', em:'爺', kind:'tane', kl:'種札', frame:'gold', ribbon:'襲名', pri:50,
+   desc:'ニコンのボディ2台以上（フラッグシップ・フィルム機・Fマウント機のどれかを含む）・ニコン純正レンズ3本以上',
+   test: m => { const bs = brandBodies(m, 'nikon'); return bs.length >= 2 && bs.some(b => b.grade === 'flagship' || b.grade === 'film' || b.mount === 'nikon_f') && pureLensOf(m, 'nikon').length >= 3; },
+   h:'予備軍を卒業し、正式に「ニコ爺」を襲名しました。ベスト、帽子、黄色いストラップ、そして撮影地での「それ何ミリ？」。若者に一眼レフの良さを語り始める前に、相手がもうスマホで撮り終えていないか確認しましょう。',
+   g:'ニコンを長く深く使い込んできたベテラン。撮影地で頼りにされる、経験豊富な先輩です。'},
+  {id:'pentaxian', name:'ペンタキシアン', yomi:'いきかた', em:'K', kind:'tane', kl:'種札', frame:'gold', ribbon:'生き方', pri:51,
+   desc:'ペンタックスのボディを持ち、Kマウントの純正レンズが3本以上（Limitedなら2本以上）',
+   test: m => { const ls = m.cur.filter(l => l.maker === 'pure' && l.mount === 'pk'); return brandBodies(m, 'pentax').length >= 1 && (ls.length >= 3 || ls.filter(l => l.line === 'Ltd').length >= 2); },
+   dyn: m => { const nLtd = m.cur.filter(l => l.mount === 'pk' && l.line === 'Ltd').length;
+     return {h: `ペンタックスを使うだけならユーザー、ペンタキシアンは生き方です。${nLtd ? `Limited${nLtd}本の削り出しの鏡筒を撫でながら` : ''}「ミラーレスは要らない」と唱え、防塵防滴をいいことに雨の日も嵐の日も連れ出す。売れ行きの話題になると、そっと話を変えます。`}; },
+   h:'ペンタックスを使うだけならユーザー、ペンタキシアンは生き方です。「ミラーレスは要らない」と唱え、防塵防滴をいいことに雨の日も嵐の日も連れ出す。売れ行きの話題になると、そっと話を変えます。',
+   g:'ペンタックスの道具としての手触りを愛し、どんな天気でも一緒に出かける人。長く付き合える相棒を選びました。'},
+  {id:'sony_ikiri', name:'ソニーイキリ', yomi:'すぺっくでなぐる', em:'瞳', kind:'tan', kl:'短冊', frame:'red', ribbon:'イキリ', pri:49,
+   desc:'ソニーのハイエンド機か高画素機を持ち、GM（または明るい純正）レンズが2本以上',
+   test: m => brandBodies(m, 'sony').some(b => b.grade === 'flagship' || isHighPx(b)) && pureLensOf(m, 'sony').filter(l => l.line === 'GM' || isPro(l)).length >= 2,
+   h:'口癖は「まだ一眼レフ使ってるんですか？」。瞳AFの食いつきを見せびらかし、よそのカメラにもソニーのセンサーが……という話を、聞かれてもいないのに始めます。今日もGMを構えて、スペック表で殴り合い。',
+   g:'最新の技術をいち早く使いこなす、性能重視の合理派です。'},
+  {id:'sigma_amb', name:'シグマアンバサダー', yomi:'しゃちょうもにんち', em:'Σ', kind:'hikari', kl:'光札', frame:'gold', ribbon:'社長も認知', pri:56,
+   desc:'シグマ製品（ボディ・レンズ・テレコン）が5点以上',
+   test: m => sigmaItems(m) >= 5,
+   dyn: m => { const n = sigmaItems(m);
+     return {desc: `シグマ製品 ${n}点（ボディ・レンズ・テレコン）`,
+       h: `シグマ製品${n}点。会津の工場に足を向けて寝られない。新製品の発表は正座で見守り、Art・Contemporary・Sportsの違いを3分で語れる。社長も認知しています。`,
+       g: `シグマ製品${n}点。シグマの描写と作りに惚れ込んだ、筋金入りのファンです。社長も認知しています。`}; },
+   h:'会津の工場に足を向けて寝られない。新製品の発表は正座で見守り、Art・Contemporary・Sportsの違いを3分で語れる。社長も認知しています。',
+   g:'シグマの描写と作りに惚れ込んだ、筋金入りのファンです。社長も認知しています。'},
   {id:'mk_fuji_sim', name:'フィルムシミュレーションが本体', yomi:'くらしっくくろーむ', em:'富', kind:'tane', kl:'種札', frame:'gold', ribbon:'色の人', pri:41,
    desc:'富士フイルムのボディを保有', test: m => bodyHas(m, b => b.brand === 'fuji'),
    h:'買ったのはカメラではなくクラシッククローム。レンズの話をしているときも、頭の中はレシピの話です。RAWで撮ったことは、たぶんない。', g:'撮って出しの色を楽しめる、写真を一番楽しんでいる人の選び方です。'},
@@ -3697,7 +3759,7 @@ function buildShareText(m) {
   const [g] = gradeOf(m.total);
   const yk = !feat('fuda') ? null   // 花札解放前は役名（煽りを含む）を出さない
     : m.confiscated ? `🔴 全役没収（ライカにより本来${m.confiscated.length}役）` : m.yaku.length ? m.yaku.map(y => y.name).join('／') : 'なし（ノーゲーム）';
-  return `【カメラ機材SN比診断 v1.2.10】
+  return `【カメラ機材SN比診断 v1.2.11】
 タイプ：${m.type.name}
 総合スコア：${Math.round(m.total)}点（${g}ランク）
 実質L/B比：${f2(m.eff)}（名目 ${f2(m.ratio)}）
@@ -3794,7 +3856,7 @@ function loadDbScript(src, gvar) {
   });
 }
 function loadLensDb() {
-  if (!lensDbLoading) lensDbLoading = loadDbScript('lenses.js?v=v1.2.10', '__LENSDB').then(d => {
+  if (!lensDbLoading) lensDbLoading = loadDbScript('lenses.js?v=v1.2.11', '__LENSDB').then(d => {
     LENSDB = d.rows.map(r => { const o = {}; LENSDB_COLS.forEach((k, i) => o[k] = r[i]); const raw = `${o.name} ${o.brand}`.toLowerCase(); o.key = normQ(`${o.name} ${o.brand} ${makerJa(o.brand)} ${short(LENS_MOUNTS, o.mount)} ${LENS_KANA.filter(([en]) => raw.includes(en)).map(([, ja]) => ja).join(' ')}`); return o; });
   }).catch(() => { lensDbFail = true; LENSDB = []; }).finally(() => { renderLensDb(); renderLensCand(); document.querySelectorAll('.dbn-lens').forEach(e => e.textContent = dbCount(LENSDB, 1750)); });
   return lensDbLoading;
@@ -3870,7 +3932,7 @@ const BODYDB_COLS = ['name', 'brand', 'mount', 'grade', 'system', 'sensor', 'fil
 const BODY_KANA = [['instax', 'チェキ インスタックス'], ['iphone', 'アイフォン'], ['pixel', 'ピクセル'], ['galaxy', 'ギャラクシー'], ['gopro', 'ゴープロ'], ['coolpix', 'クールピクス'], ['powershot', 'パワーショット'], ['lumix', 'ルミックス'], ['eos', 'イオス'], ['gfx', 'ジーエフエックス'], ['osmo', 'オズモ'], ['mavic', 'マビック ドローン'], ['xiaomi', 'シャオミ']];
 const BRAND_KANA = {canon: 'canon キヤノン キャノン', nikon: 'nikon ニコン', sony: 'sony ソニー', fuji: 'fujifilm 富士 フジ', om: 'om system omシステム オーエム オリンパス', olympus: 'olympus オリンパス', pana: 'panasonic lumix パナソニック ルミックス', pentax: 'pentax ricoh ペンタックス リコー', leica: 'leica ライカ', sigma: 'sigma シグマ', hassel: 'hasselblad ハッセル'};
 function loadBodyDb() {
-  if (!bodyDbLoading) bodyDbLoading = loadDbScript('bodies.js?v=v1.2.10', '__BODYDB').then(d => {
+  if (!bodyDbLoading) bodyDbLoading = loadDbScript('bodies.js?v=v1.2.11', '__BODYDB').then(d => {
     BODYDB = d.rows.map(r => { const o = {}; BODYDB_COLS.forEach((k, i) => o[k] = r[i]); const raw = o.name.toLowerCase(); o.key = normQ(`${o.name} ${short(BRANDS, o.brand)} ${BRAND_KANA[o.brand] || ''} ${mountOf(o) ? short(LENS_MOUNTS, o.mount) : ''} ${BODY_KANA.filter(([en]) => raw.includes(en)).map(([, ja]) => ja).join(' ')}`); return o; });
   }).catch(() => { bodyDbFail = true; BODYDB = []; }).finally(() => { renderBodyDb(); renderBodyCand(); document.querySelectorAll('.dbn-body').forEach(e => e.textContent = dbCount(BODYDB, 850)); });
   return bodyDbLoading;
@@ -4442,6 +4504,7 @@ function submitForm(kind) {
   const newKiss = kind === 'body' && isKissBody(data) && !(prev && isKissBody(prev));
   const newFoveon = kind === 'body' && isFoveonBody(data) && !(prev && isFoveonBody(prev));
   const newLumix = kind === 'body' && isLumixBody(data) && !(prev && isLumixBody(prev));
+  const newFilm = kind === 'body' && isFilmBody(data) && !(prev && isFilmBody(prev));
   const debugOpen = kind === 'body' && isDebugBody(data) && !(prev && isDebugBody(prev));
   const newMakie = kind === 'lens' && isMakieLens(data) && !(prev && isMakieLens(prev));
   const newLegend = kind === 'body' && isLegendSlr(data) && !(prev && isLegendSlr(prev));
@@ -4491,6 +4554,7 @@ function submitForm(kind) {
   else if (newKiss && feat('fx')) setTimeout(() => kissFx(data), 300);
   else if (newFoveon && feat('fx')) setTimeout(() => foveonFx(data), 300);
   else if (newLumix && feat('fx')) setTimeout(() => lumixFx(data), 300);
+  else if (newFilm && feat('fx') && !newDz && !newLegend && !newK01) setTimeout(() => sunnyFx(data), 300);   // ほかのフィルム機イベントがあるときはそちらを優先
   else if (newMakie && feat('fx')) setTimeout(() => makieFx(data), 300);
   else if (newLegend && feat('fx')) setTimeout(() => omoiKoshiFx(data), 300);
   else if (newDz && newDz !== prevDz && feat('fx')) {   // ほかの演出（表彰状など）が終わってから、急にオシャレになる
@@ -4926,6 +4990,13 @@ const sePlay = {
     [0.45, 0.6, 0.75, 0.9, 1.05].forEach((t, i) => { seTone({f: 900 - i * 60, f2: 180, dur: 0.16, type: 'sine', peak: 0.28, at: t}); seNoise({dur: 0.06, peak: 0.18, at: t + 0.02, freq: 1400, q: 0.8}); });
     seNoise({dur: 0.05, peak: 0.5, at: 2.58, freq: 2400, q: 1.5}); seTone({f: 220, f2: 90, dur: 0.12, type: 'square', peak: 0.22, at: 2.58, lp: 1200});
     [1318, 1568, 2093].forEach((f, i) => seTone({f, dur: 0.12, type: 'triangle', peak: 0.2, at: 3.5 + i * 0.09}));
+  },
+  sunny() {   // ふわっと朝日 → きらーん → 6枚の札が並ぶ → カシャ
+    seTone({f: 392, f2: 784, dur: 1.2, type: 'sine', peak: 0.1, at: 0.1});
+    [523, 659, 784, 1047].forEach((f, i) => seTone({f, dur: 0.5, type: 'triangle', peak: 0.16, at: 1.2 + i * 0.12}));
+    seNoise({dur: 0.05, peak: 0.4, at: 2.1, freq: 2600, q: 1.4}); seTone({f: 1568, dur: 0.6, type: 'sine', peak: 0.12, at: 2.15});
+    [3.4, 3.65, 3.9, 4.15, 4.4, 4.65].forEach((at, i) => seTone({f: 880 + i * 110, dur: 0.08, type: 'square', peak: 0.06, at, lp: 2000}));
+    seNoise({dur: 0.03, peak: 0.45, at: 5.3, freq: 3000, q: 1.2}); seNoise({dur: 0.05, peak: 0.3, at: 5.36, freq: 1600, q: 0.8});
   },
   lumix() {   // スネアのロール → オリジナルの短いファンファーレ → オチでドン
     for (let i = 0; i < 14; i++) seNoise({dur: 0.05, peak: 0.12 + i * 0.012, at: 3.0 + i * 0.045, freq: 1800, q: 0.7});
@@ -5804,6 +5875,36 @@ function unlockAll(name) {   // デバッグ用ボディ（QV-10を100万円）�
   logEvent(`デバッグ用ボディ「${name}」（100万円）を登録 → 全開放`, '🛠');
   setTimeout(() => toast('🛠 デバッグ用ボディを検出：沼の階層・演出の再生・役図鑑をすべて開放しました（QV-10を消しても開放はそのまま）'), 300);
 }
+function sunnyFx(b) {
+  const nm = b ? (b.model || b.name || 'フィルムカメラ') : 'フィルムカメラ';
+  const o = document.createElement('div'); o.className = 's16-ov';
+  /* 天気の絵はオリジナル（太陽・雲・雪の簡単な図形） */
+  const sun = (r, c = '#ffb400') => `<circle cx="20" cy="20" r="${r}" fill="${c}" stroke="#10243a" stroke-width="2"/>`;
+  const rays = n => Array.from({length: n}, (_, i) => { const a = i * Math.PI * 2 / n; return `<line x1="${20 + Math.cos(a) * 11}" y1="${20 + Math.sin(a) * 11}" x2="${20 + Math.cos(a) * 17}" y2="${20 + Math.sin(a) * 17}" stroke="#10243a" stroke-width="2.4" stroke-linecap="round"/>`; }).join('');
+  const cloud = (dx, dy, c = '#e8eef6') => `<path transform="translate(${dx} ${dy})" d="M8 30 Q2 30 3 24 Q4 18 11 19 Q13 11 21 12 Q29 12 30 20 Q37 20 37 25 Q37 30 31 30Z" fill="${c}" stroke="#10243a" stroke-width="2"/>`;
+  const W = [
+    ['雪・砂浜<br>（照り返し）', 'F22', rays(8) + sun(8) + `<path d="M4 36 L36 36" stroke="#10243a" stroke-width="2"/><path d="M33 2 V12 M28.7 4.5 L37.3 9.5 M28.7 9.5 L37.3 4.5" stroke="#3a7bd5" stroke-width="1.8" stroke-linecap="round"/>`],
+    ['快晴<br>くっきり影', 'F16', rays(10) + sun(8)],
+    ['うす曇り<br>影がぼんやり', 'F11', rays(8) + sun(7) + cloud(4, 8)],
+    ['曇り<br>影がない', 'F8', sun(6, '#ffd36a') + cloud(-2, 2) + cloud(6, 8, '#d6dde8')],
+    ['どんより<br>厚い雲', 'F5.6', cloud(-4, -2, '#b9c3d0') + cloud(4, 6, '#9aa6b6')],
+    ['日陰・夕方', 'F4', `<path d="M4 30 L36 30" stroke="#10243a" stroke-width="2"/><path d="M8 30 A12 12 0 0 1 32 30Z" fill="#ff8a3d" stroke="#10243a" stroke-width="2"/>`],
+  ];
+  o.innerHTML = `<div class="s16-sun"><svg viewBox="0 0 100 100" aria-hidden="true">
+      <g class="s16-rays">${Array.from({length: 12}, (_, i) => `<path d="M50 2 L56 18 L44 18Z" fill="#ffcf3a" stroke="#e06a10" stroke-width="2" transform="rotate(${i * 30} 50 50)"/>`).join('')}</g>
+      <circle cx="50" cy="50" r="28" fill="#ffd23c" stroke="#e06a10" stroke-width="3"/>
+      <path d="M38 46 Q41 42 44 46 M56 46 Q59 42 62 46" fill="none" stroke="#7a3a00" stroke-width="3" stroke-linecap="round"/>
+      <path d="M40 57 Q50 66 60 57" fill="none" stroke="#7a3a00" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <div class="s16-hi">いい天気だ。</div>
+    <div class="s16-title">SUNNY 16</div>
+    <div class="s16-rule">晴れたら <b>F16</b> ／ シャッターは <b>1/ISO</b> 秒<span style="display:block;font-weight:600;font-size:.82em">ISO100なら1/125秒・ISO400なら1/500秒が基準</span></div>
+    <div class="s16-tbl">${W.map(([k, f, svg], i) => `<div class="s16-c ${f === 'F16' ? 'on' : ''}" style="animation-delay:${3.4 + i * 0.25}s"><svg viewBox="0 0 40 40" aria-hidden="true">${svg}</svg><i>${k}</i><b>${f}</b></div>`).join('')}</div>
+    <div class="s16-sub">${esc(nm)}<br>${esc(T('露出計？ 空を見ろ。電池の切れた露出計より、あなたの目の方がまだ当てになる。……たぶん。答え合わせは現像が上がってから。外れても、それがフィルムの味です。', '晴れたらF16、シャッターは1/ISO。露出計がなくても、空を見れば写真が撮れます。フィルムならではの、昔ながらの知恵です。'))}</div>`;
+  document.body.appendChild(o);
+  sePlay.sunny();
+  setTimeout(() => o.remove(), 9600);
+  logEvent(`「${nm}」を登録 → いい天気だ、サニー16`, '☀️');
+}
 function lumixFx(b) {
   const nm = b ? (b.model || b.name || 'LUMIX') : 'LUMIX';
   const o = document.createElement('div'); o.className = 'lt-ov';
@@ -5923,6 +6024,10 @@ function grFx(b) {
 }
 /* 更新履歴。t: new=追加 chg=変更 fix=修正 secret=伏字のイベント・役。本文の〔…〕は伏字になる（中の文字は表示しない） */
 const CHANGELOG = [
+  {v: 'v1.2.11', d: '2026-12-16', items: [
+    ['secret', 'メーカーにまつわる〔新しい役〕を5つ追加'],
+    ['secret', '〔フィルムカメラ〕を登録すると起きるイベントを追加'],
+  ]},
   {v: 'v1.2.10', d: '2026-12-16', items: [
     ['secret', '〔とあるボディ〕を登録すると起きるイベントを2つ追加'],
     ['secret', '〔隠しコマンド〕を追加'],
@@ -6215,6 +6320,7 @@ const CATCHUP_FX = [
   {id: 'gr',          test: m => m.everBodies.some(isGRBody), run: m => grFx(firstOf(m.everBodies, isGRBody))},
   {id: 'musou',       test: m => m.everBodies.some(isR3Body), run: m => musouFx(firstOf(m.everBodies, isR3Body))},
   {id: 'kiss',        test: m => m.everBodies.some(isKissBody), run: m => kissFx(firstOf(m.everBodies, isKissBody))},
+  {id: 'sunny16',     test: m => m.everBodies.some(isFilmBody), run: m => sunnyFx(firstOf(m.everBodies, isFilmBody))},
   {id: 'lumix',       test: m => m.everBodies.some(isLumixBody), run: m => lumixFx(firstOf(m.everBodies, isLumixBody))},
   {id: 'foveon',      test: m => m.everBodies.some(isFoveonBody), run: m => foveonFx(firstOf(m.everBodies, isFoveonBody))},
   {id: 'makie',       test: m => m.everLenses.some(isMakieLens), run: m => makieFx(firstOf(m.everLenses, isMakieLens))},
@@ -6239,8 +6345,8 @@ const FX_UNLOCK = Object.assign(Object.fromEntries(CATCHUP_FX.map(e => [e.id, e.
   levelup: () => levelOf(META.maxDepth) > 0,
   gedatsu: () => gedatsuN(META.maxDepth) >= 1,
 });
-const FX_OVERLAYS = '.lt-ov, .fv-ov, .mk-ov, .ks-ov, .ok-ov, .ms-ov, .gr-ov, .award, .dz-ov, .ash-ov, .fm-ov, .hk-ov, .rn-ov, .fj-ov, .cp-ov, .nf-ov, .at-ov, .tc-ov, .gt-ov, .invoice.in';
-const FX_HOLD_SEL = '.lt-ov, .fv-ov, .mk-ov, .ks-ov, .ok-ov, .ms-ov, .gr-ov, .dz-ov, .ash-ov, .fm-ov, .hk-ov, .rn-ov, .fj-ov, .cp-ov, .nf-ov, .at-ov, .tc-ov, .gt-ov';
+const FX_OVERLAYS = '.s16-ov, .lt-ov, .fv-ov, .mk-ov, .ks-ov, .ok-ov, .ms-ov, .gr-ov, .award, .dz-ov, .ash-ov, .fm-ov, .hk-ov, .rn-ov, .fj-ov, .cp-ov, .nf-ov, .at-ov, .tc-ov, .gt-ov, .invoice.in';
+const FX_HOLD_SEL = '.s16-ov, .lt-ov, .fv-ov, .mk-ov, .ks-ov, .ok-ov, .ms-ov, .gr-ov, .dz-ov, .ash-ov, .fm-ov, .hk-ov, .rn-ov, .fj-ov, .cp-ov, .nf-ov, .at-ov, .tc-ov, .gt-ov';
 const FX_HOLD_MS = 25000;   // 演出が終わってからも、この時間は出したまま（ふつうはクリックで閉じる）
 function fxHold(o) {
   if (o.__held) return; o.__held = true;
@@ -6920,6 +7026,7 @@ musouFx = fxRec('musou', musouFx);
 kissFx = fxRec('kiss', kissFx);
 foveonFx = fxRec('foveon', foveonFx);
 lumixFx = fxRec('lumix', lumixFx);
+sunnyFx = fxRec('sunny16', sunnyFx);
 makieFx = fxRec('makie', makieFx);
 omoiKoshiFx = fxRec('omoikoshi', omoiKoshiFx);
 k01Fx = fxRec('k01', k01Fx);
@@ -6964,6 +7071,7 @@ const FX_REPLAY = [
   {id: 'gr', em: '📷', l: 'GRist認定', run: () => grFx(firstOf(compute().bodies, isGRBody))},
   {id: 'musou', em: '⚔️', l: '無双。（EOS R3）', run: () => musouFx(firstOf(compute().bodies, isR3Body))},
   {id: 'kiss', em: '🎸', l: 'ママはKissが上手だぜ（EOS Kiss）', run: () => kissFx(firstOf(compute().everBodies, isKissBody))},
+  {id: 'sunny16', em: '☀️', l: 'いい天気だ、サニー16（フィルム機）', run: () => sunnyFx(firstOf(compute().everBodies, isFilmBody))},
   {id: 'lumix', em: '🪖', l: '特攻野郎 Lチーム（パナソニックのLUMIX）', run: () => lumixFx(firstOf(compute().everBodies, isLumixBody))},
   {id: 'foveon', em: '🔺', l: 'FFF きぼんぬ（シグマのFoveon機）', run: () => foveonFx(firstOf(compute().everBodies, isFoveonBody))},
   {id: 'makie', em: '🎣', l: '撒き餌で釣られた（安い単焦点）', run: () => makieFx(firstOf(compute().everLenses, isMakieLens))},
@@ -7311,7 +7419,7 @@ function renderCollection() {
   </div>
   <div class="cv-paper">
     <h1>機材台帳 — 手持ちリスト</h1>
-    <div class="cv-sub">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 現在${firstYm ? `　／　記録の始まり：${ymJa(firstYm)}` : ''}　／　カメラ機材SN比診断 v1.2.10</div>
+    <div class="cv-sub">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 現在${firstYm ? `　／　記録の始まり：${ymJa(firstYm)}` : ''}　／　カメラ機材SN比診断 v1.2.11</div>
     <div class="cv-stats">
       <div class="cv-stat"><span>現役ボディ</span><b>${sum(curB, it => qtyOf(it))}台</b><span>${f1(sum(curB, it => it.price))}万円</span></div>
       <div class="cv-stat"><span>現役レンズ</span><b>${curL.length}本</b><span>${f1(sum(curL, it => it.price))}万円</span></div>
