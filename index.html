@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>カメラ機材SN比診断 v1.2.8 — 実質L/B比＆機材役カルテ</title>
+<title>カメラ機材SN比診断 v1.2.9 — 実質L/B比＆機材役カルテ</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -506,6 +506,21 @@ body.view-list { background: #ecebe6 !important; }
       linear-gradient(160deg,#1c0f38 0%,#4b2a8a 38%,#1f6b78 72%,#0e2a33 100%);}
   .fuda.hotaru.frame-platinum .ribbon{background:linear-gradient(180deg,#f3e9ff,#b9a0ee 50%,#6fd3c0);color:#1a1030;}
   .fuda.frame-red .ribbon{background:linear-gradient(180deg,#ff6a70,#c4141c);color:#fff;}
+  /* ジャンク関連（青い箱）：格はそのまま、色だけ青箱の青。蛍石札・プラチナ枠より後ろに置いて上書きする */
+  .fuda.ao,.fuda.ao.hotaru.frame-platinum{border-color:#4aa3ff;background-image:none;background:
+      repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px),
+      radial-gradient(circle at 78% 22%,rgba(150,205,255,.35) 0 16%,transparent 17%),
+      linear-gradient(165deg,#06183a 0%,#0d3a86 50%,#062052 100%);
+      box-shadow:0 0 0 3px #0b0b0d inset,0 0 0 5px rgba(74,163,255,.7) inset,0 0 18px rgba(74,163,255,.45),0 8px 20px rgba(0,0,0,.5);
+      animation:fudaIn .45s cubic-bezier(.2,1.4,.4,1) both, aoPulse 2.6s ease-in-out .6s infinite;}
+  @keyframes aoPulse{50%{box-shadow:0 0 0 3px #0b0b0d inset,0 0 0 5px rgba(120,190,255,1) inset,0 0 30px rgba(74,163,255,.85),0 8px 20px rgba(0,0,0,.5);}}
+  .fuda.ao.frame-gold{border-style:double;}
+  .fuda.ao .ribbon,.fuda.ao.hotaru.frame-platinum .ribbon{background:linear-gradient(180deg,#bfe0ff,#3d8de6 55%,#1a56b0);color:#fff;}
+  .fuda.ao .emblem,.fuda.ao.frame-platinum .emblem{background:radial-gradient(circle at 35% 30%,#e3f2ff,#3d8de6 60%,#0d3a86);color:#fff;box-shadow:0 0 10px rgba(120,190,255,.7);}
+  .fuda.ao .yomi,.fuda.ao .kind,.fuda.ao.hotaru .kind{color:#a9d4ff;text-shadow:none;}
+  .fuda.ao .fname{color:#eef7ff;}
+  .fuda.ao .fdesc{color:#d4e6fb;}
+  @media (prefers-reduced-motion: reduce){.fuda.ao{animation:none}}
   .fuda.featured{min-height:170px;}
   .fuda.featured .fname{font-size:1.45rem;}
   .fuda.featured .fdesc{font-size:.8rem;}
@@ -536,6 +551,7 @@ body.view-list { background: #ecebe6 !important; }
   .karte p.alert{border:1px solid #ff3b44;background:linear-gradient(90deg,rgba(255,59,68,.14),transparent);border-radius:10px;padding:.5rem .75rem;}
   .karte p.honor.plat{border-color:#dfe8f5;background:linear-gradient(90deg,rgba(225,236,250,.16),transparent);box-shadow:0 0 14px rgba(210,228,255,.25);}
   .karte p.honor{border:1px solid #c9a24a;background:linear-gradient(90deg,rgba(201,162,74,.12),transparent);border-radius:10px;padding:.5rem .75rem;}
+  .karte p.ao{border:1px solid #4aa3ff;background:linear-gradient(90deg,rgba(74,163,255,.16),transparent);border-radius:10px;padding:.5rem .75rem;}   /* ジャンク関連（青い箱） */
   .stamp{
     display:inline-block;border:2px solid var(--red);color:var(--red2);font-family:'Noto Serif JP',serif;font-weight:900;
     padding:.1rem .5rem;border-radius:6px;transform:rotate(-4deg);letter-spacing:.1em;
@@ -886,6 +902,7 @@ body.view-list { background: #ecebe6 !important; }
   .zk.on{border-style:solid;border-color:#3a3a42;color:#cfc8b8;background:#16161a;}
   .zk.on.gold{border-color:var(--brass);color:var(--brass2);background:#1b160b;}
   .zk.on.red{border-color:#7a1016;color:#ffd8c2;background:#2a0d0f;}
+  .zk.on.ao{border-color:#3d8de6;color:#bfe0ff;background:#0a1d3d;}
   .zk.lock{border-color:#4a1a1a;color:#8a4a4a;}
   .zk.now{box-shadow:0 0 0 1px #fff3 inset;}
   .award.lvup{color:#ffe9b0;}
@@ -947,7 +964,7 @@ body.view-list { background: #ecebe6 !important; }
 <header class="max-w-7xl mx-auto px-4 pt-6 pb-4">
   <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
     <div>
-      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <button type="button" data-clog class="text-[color:var(--red2)] underline decoration-dotted underline-offset-2" title="更新履歴を見る">v1.2.8</button></div>
+      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <button type="button" data-clog class="text-[color:var(--red2)] underline decoration-dotted underline-offset-2" title="更新履歴を見る">v1.2.9</button></div>
       <h1 class="serif text-2xl md:text-4xl font-black leading-tight">
         カメラ機材<span class="text-[color:var(--red2)]">SN比</span>診断
       </h1>
@@ -1293,7 +1310,7 @@ body.view-list { background: #ecebe6 !important; }
   <div class="redline max-w-xs mx-auto mb-4 opacity-60"></div>
   <div>※入力データはお使いのブラウザ内（localStorage）にのみ保存され、外部サーバーには送信されません。</div>
   <div>※アクセス数の集計に <a href="https://www.goatcounter.com/" target="_blank" rel="noopener" class="underline">GoatCounter</a> を使用しています（Cookieなし・個人を特定する情報は収集しません）。</div>
-  <div>カメラ機材SN比診断 v1.2.8 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
+  <div>カメラ機材SN比診断 v1.2.9 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
   <div><button type="button" data-clog class="underline text-[color:var(--brass2)]">📜 更新履歴</button></div>
 </footer>
 <div id="clogModal" class="clog-ov hidden" role="dialog" aria-modal="true" aria-labelledby="clogTitle">
@@ -3418,9 +3435,10 @@ function buildKarte(m) {
   const ys = feat('fuda') && !m.confiscated ? m.yaku.filter(y => !y.featured && yakuShown(y)) : [];
   const yout = [];
   ys.forEach(y => {
-    const cls = y.frame === 'red' ? 'alert' : y.frame === 'platinum' ? 'honor plat' : y.frame === 'gold' ? 'honor' : '';
-    const ic = y.frame === 'platinum' ? '🔮' : y.frame === 'gold' ? '🏅' : y.frame === 'red' ? '🔥' : '🎴';
-    yout.push(`<p class="${cls}">${ic} <b class="serif ${y.frame === 'platinum' ? 'text-[#c8ffe9]' : y.frame === 'gold' ? 'text-[color:var(--brass2)]' : 'text-[color:var(--red2)]'}">${esc(y.name)}</b>：${esc(T(y.h, y.g))}${y.hx && y.hx(m) ? ' ' + esc(y.hx(m)) : ''}</p>`);
+    const ao = isAoYaku(y);   // ジャンク関連は青箱の青
+    const cls = ao ? 'ao' : y.frame === 'red' ? 'alert' : y.frame === 'platinum' ? 'honor plat' : y.frame === 'gold' ? 'honor' : '';
+    const ic = ao ? '📦' : y.frame === 'platinum' ? '🔮' : y.frame === 'gold' ? '🏅' : y.frame === 'red' ? '🔥' : '🎴';
+    yout.push(`<p class="${cls}">${ic} <b class="serif ${ao ? 'text-[#8fc4ff]' : y.frame === 'platinum' ? 'text-[#c8ffe9]' : y.frame === 'gold' ? 'text-[color:var(--brass2)]' : 'text-[color:var(--red2)]'}">${esc(y.name)}</b>：${esc(T(y.h, y.g))}${y.hx && y.hx(m) ? ' ' + esc(y.hx(m)) : ''}</p>`);
   });
   if (ys.length) {
     const hid = m.yaku.filter(y => !y.featured && !yakuShown(y)).length;
@@ -3626,7 +3644,7 @@ function buildShareText(m) {
   const [g] = gradeOf(m.total);
   const yk = !feat('fuda') ? null   // 花札解放前は役名（煽りを含む）を出さない
     : m.confiscated ? `🔴 全役没収（ライカにより本来${m.confiscated.length}役）` : m.yaku.length ? m.yaku.map(y => y.name).join('／') : 'なし（ノーゲーム）';
-  return `【カメラ機材SN比診断 v1.2.8】
+  return `【カメラ機材SN比診断 v1.2.9】
 タイプ：${m.type.name}
 総合スコア：${Math.round(m.total)}点（${g}ランク）
 実質L/B比：${f2(m.eff)}（名目 ${f2(m.ratio)}）
@@ -3723,7 +3741,7 @@ function loadDbScript(src, gvar) {
   });
 }
 function loadLensDb() {
-  if (!lensDbLoading) lensDbLoading = loadDbScript('lenses.js?v=v1.2.8', '__LENSDB').then(d => {
+  if (!lensDbLoading) lensDbLoading = loadDbScript('lenses.js?v=v1.2.9', '__LENSDB').then(d => {
     LENSDB = d.rows.map(r => { const o = {}; LENSDB_COLS.forEach((k, i) => o[k] = r[i]); const raw = `${o.name} ${o.brand}`.toLowerCase(); o.key = normQ(`${o.name} ${o.brand} ${makerJa(o.brand)} ${short(LENS_MOUNTS, o.mount)} ${LENS_KANA.filter(([en]) => raw.includes(en)).map(([, ja]) => ja).join(' ')}`); return o; });
   }).catch(() => { lensDbFail = true; LENSDB = []; }).finally(() => { renderLensDb(); renderLensCand(); document.querySelectorAll('.dbn-lens').forEach(e => e.textContent = dbCount(LENSDB, 1750)); });
   return lensDbLoading;
@@ -3799,7 +3817,7 @@ const BODYDB_COLS = ['name', 'brand', 'mount', 'grade', 'system', 'sensor', 'fil
 const BODY_KANA = [['instax', 'チェキ インスタックス'], ['iphone', 'アイフォン'], ['pixel', 'ピクセル'], ['galaxy', 'ギャラクシー'], ['gopro', 'ゴープロ'], ['coolpix', 'クールピクス'], ['powershot', 'パワーショット'], ['lumix', 'ルミックス'], ['eos', 'イオス'], ['gfx', 'ジーエフエックス'], ['osmo', 'オズモ'], ['mavic', 'マビック ドローン'], ['xiaomi', 'シャオミ']];
 const BRAND_KANA = {canon: 'canon キヤノン キャノン', nikon: 'nikon ニコン', sony: 'sony ソニー', fuji: 'fujifilm 富士 フジ', om: 'om system omシステム オーエム オリンパス', olympus: 'olympus オリンパス', pana: 'panasonic lumix パナソニック ルミックス', pentax: 'pentax ricoh ペンタックス リコー', leica: 'leica ライカ', sigma: 'sigma シグマ', hassel: 'hasselblad ハッセル'};
 function loadBodyDb() {
-  if (!bodyDbLoading) bodyDbLoading = loadDbScript('bodies.js?v=v1.2.8', '__BODYDB').then(d => {
+  if (!bodyDbLoading) bodyDbLoading = loadDbScript('bodies.js?v=v1.2.9', '__BODYDB').then(d => {
     BODYDB = d.rows.map(r => { const o = {}; BODYDB_COLS.forEach((k, i) => o[k] = r[i]); const raw = o.name.toLowerCase(); o.key = normQ(`${o.name} ${short(BRANDS, o.brand)} ${BRAND_KANA[o.brand] || ''} ${mountOf(o) ? short(LENS_MOUNTS, o.mount) : ''} ${BODY_KANA.filter(([en]) => raw.includes(en)).map(([, ja]) => ja).join(' ')}`); return o; });
   }).catch(() => { bodyDbFail = true; BODYDB = []; }).finally(() => { renderBodyDb(); renderBodyCand(); document.querySelectorAll('.dbn-body').forEach(e => e.textContent = dbCount(BODYDB, 850)); });
   return bodyDbLoading;
@@ -4160,13 +4178,15 @@ $('famToggle').addEventListener('click', () => {
   if (famOn) toast(T('👪 点線が家計から見たあなたの機材です。重なっていない部分が、夫婦（家族）会議の議題です。', '👪 点線は家計の目線から見た図です。お互いの見え方の違いを楽しんでください。'));
 });
 
+/* ジャンク関連の札・称号は、中古屋のジャンク箱（青い箱）にちなんで青。格（光札・蛍石札・短冊・称号）はそのまま */
+function isAoYaku(y) { return y.id === 'aobako' || y.id === 'junk_box'; }   // 関数宣言なので読み込み順に左右されない
 /* 蛍石札（光札の上）：段階称号のプラチナ枠すべてと、下の5役 */
 function toHotaru(y) {
   if (y.frame !== 'platinum' && !['goko_prime', 'tele_goko', 'film_zenseiha', 'camera_lover', 'junai'].includes(y.id)) return y;   // 関数宣言だけで完結（読み込み順に左右されない）
   return Object.assign({}, y, {kind: 'hotaru', kl: '蛍石札', frame: 'platinum', ribbon: y.frame === 'platinum' ? String(y.ribbon || '蛍石札').replace('プラチナ', '蛍石') : '蛍石札'});
 }
 function fudaHTML(y, i, solved) {
-  const cls = [y.kind, y.frame ? `frame-${y.frame}` : '', y.featured ? 'featured col-span-2 sm:col-span-3' : y.wide ? 'col-span-2' : ''].join(' ');
+  const cls = [y.kind, y.frame ? `frame-${y.frame}` : '', isAoYaku(y) ? 'ao' : '', y.featured ? 'featured col-span-2 sm:col-span-3' : y.wide ? 'col-span-2' : ''].join(' ');
   return `<div class="fuda ${cls}" style="animation-delay:${i * 60}ms">
     ${y.ribbon ? `<div class="ribbon">${esc(y.ribbon)}</div>` : ''}
     <div class="flex items-center gap-2 pr-8"><div class="emblem ${String(y.em).length > 1 ? 'sm' : ''}">${esc(y.em)}</div>
@@ -5759,6 +5779,9 @@ function grFx(b) {
 }
 /* 更新履歴。t: new=追加 chg=変更 fix=修正 secret=伏字のイベント・役。本文の〔…〕は伏字になる（中の文字は表示しない） */
 const CHANGELOG = [
+  {v: 'v1.2.9', d: '2026-12-16', items: [
+    ['secret', '〔ジャンクにまつわる札と称号〕を、青い箱にちなんだ青色に'],
+  ]},
   {v: 'v1.2.8', d: '2026-12-16', items: [
     ['chg', '「次の一手・処方箋」の買うべき・売るべき・持ち出すべきを作り直し。いくつもの候補から一番効くものを選び、理由（💭）と次点も出します。ボディに付くレンズ・センサーサイズ・季節も考えます'],
     ['chg', '天啓が日替わりに。毎日ちがうお告げが出ます'],
@@ -6218,7 +6241,7 @@ function renderMeta(m) {
   const visible = YAKU.length, seenN = YAKU.filter(y => META.seen[y.id]).length;
   $('zukanCount').innerHTML = `<b class="text-[color:var(--brass2)] tabular-nums">${seenN}</b> / ${visible}種 記録`;
   $('zukan').innerHTML = YAKU.map(y => {
-    if (META.seen[y.id]) return `<span class="zk on ${y.frame || ''} ${nowIds.has(y.id) ? 'now' : ''}" title="${esc(y.desc)}">${esc(y.em)} ${esc(y.name)}</span>`;
+    if (META.seen[y.id]) return `<span class="zk on ${y.frame || ''} ${isAoYaku(y) ? 'ao' : ''} ${nowIds.has(y.id) ? 'now' : ''}" title="${esc(y.desc)}">${esc(y.em)} ${esc(y.name)}</span>`;
     if (y.secret && !metaHas(y.secret)) return `<span class="zk lock" title="沼の階層で解放される隠し役">🔒 隠し役</span>`;
     return `<span class="zk" title="${metaHas('hint') ? '条件は成立させてのお楽しみ' : '「くるぶし」到達でヒント解放'}">？ ${metaHas('hint') || y.secret ? esc(y.yomi) : '？？？'}</span>`;
   }).join('');
@@ -7134,7 +7157,7 @@ function renderCollection() {
   </div>
   <div class="cv-paper">
     <h1>機材台帳 — 手持ちリスト</h1>
-    <div class="cv-sub">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 現在${firstYm ? `　／　記録の始まり：${ymJa(firstYm)}` : ''}　／　カメラ機材SN比診断 v1.2.8</div>
+    <div class="cv-sub">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 現在${firstYm ? `　／　記録の始まり：${ymJa(firstYm)}` : ''}　／　カメラ機材SN比診断 v1.2.9</div>
     <div class="cv-stats">
       <div class="cv-stat"><span>現役ボディ</span><b>${sum(curB, it => qtyOf(it))}台</b><span>${f1(sum(curB, it => it.price))}万円</span></div>
       <div class="cv-stat"><span>現役レンズ</span><b>${curL.length}本</b><span>${f1(sum(curL, it => it.price))}万円</span></div>
