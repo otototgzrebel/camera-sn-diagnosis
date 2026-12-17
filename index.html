@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>カメラ機材SN比診断 v1.2.21 — 実質L/B比＆機材役カルテ</title>
+<title>カメラ機材SN比診断 v1.2.22 — 実質L/B比＆機材役カルテ</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1223,7 +1223,7 @@ body.view-list { background: #ecebe6 !important; }
 <header class="max-w-7xl mx-auto px-4 pt-6 pb-4">
   <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
     <div>
-      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <button type="button" data-clog class="text-[color:var(--red2)] underline decoration-dotted underline-offset-2" title="更新履歴を見る">v1.2.21</button></div>
+      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <button type="button" data-clog class="text-[color:var(--red2)] underline decoration-dotted underline-offset-2" title="更新履歴を見る">v1.2.22</button></div>
       <h1 class="serif text-2xl md:text-4xl font-black leading-tight">
         カメラ機材<span class="text-[color:var(--red2)]">SN比</span>診断
       </h1>
@@ -1570,7 +1570,7 @@ body.view-list { background: #ecebe6 !important; }
   <div class="redline max-w-xs mx-auto mb-4 opacity-60"></div>
   <div>※入力データはお使いのブラウザ内（localStorage）にのみ保存され、外部サーバーには送信されません。</div>
   <div>※アクセス数の集計に <a href="https://www.goatcounter.com/" target="_blank" rel="noopener" class="underline">GoatCounter</a> を使用しています（Cookieなし・個人を特定する情報は収集しません）。</div>
-  <div>カメラ機材SN比診断 v1.2.21 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
+  <div>カメラ機材SN比診断 v1.2.22 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
   <div><button type="button" data-clog class="underline text-[color:var(--brass2)]">📜 更新履歴</button></div>
 </footer>
 <div id="clogModal" class="clog-ov hidden" role="dialog" aria-modal="true" aria-labelledby="clogTitle">
@@ -1902,7 +1902,7 @@ const GRADES = [
 /* メーカー名の表示：日本のメーカーは日本語、海外メーカーは英語（型番リストの brand は英語のまま持つ） */
 const MAKER_JA = {Canon: 'キヤノン', Nikon: 'ニコン', Sony: 'ソニー', Fujifilm: '富士フイルム', Pentax: 'ペンタックス', Olympus: 'オリンパス', 'OM SYSTEM': 'OMシステム',
   Panasonic: 'パナソニック', Sigma: 'シグマ', Tamron: 'タムロン', Tokina: 'トキナー', Kenko: 'ケンコー', Mamiya: 'マミヤ', Minolta: 'ミノルタ', 'Konica Minolta': 'コニカミノルタ', Konica: 'コニカ',
-  Bronica: 'ゼンザブロニカ', Kowa: 'コーワ', Topcon: 'トプコン', Miranda: 'ミランダ', Petri: 'ペトリ', Cosina: 'コシナ', Ricoh: 'リコー', Yashica: 'ヤシカ', Chinon: 'チノン',
+  Bronica: 'ゼンザブロニカ', Kowa: 'コーワ', Topcon: 'トプコン', Miranda: 'ミランダ', Petri: 'ペトリ', Cosina: 'コシナ', Ricoh: 'リコー', Yashica: 'ヤシカ', Kyocera: '京セラ', Chinon: 'チノン',
   Soviet: 'ソ連製', 'East Germany': '東ドイツ製', 'Large Format': '大判レンズ', Cine: 'シネレンズ', Generic: '汎用'};
 const makerJa = b => MAKER_JA[b] || b || '';
 const MAKERS = [
@@ -2007,7 +2007,8 @@ const BRANDS = [
   // 日本
   {v:'minolta', g:'jp', l:'ミノルタ／コニカミノルタ', s:'ミノルタ／コニカミノルタ', dead:1},
   {v:'konica',  g:'jp', l:'コニカ（小西六）', s:'コニカ', dead:1},
-  {v:'yashica', g:'jp', l:'ヤシカ／京セラ', s:'ヤシカ／京セラ', dead:1},
+  {v:'yashica', g:'jp', l:'ヤシカ', dead:1},
+  {v:'kyocera', g:'jp', l:'京セラ', dead:1},
   {v:'mamiya',  g:'jp', l:'マミヤ'},
   {v:'bronica', g:'jp', l:'ゼンザブロニカ', s:'ゼンザブロニカ', dead:1},
   {v:'topcon',  g:'jp', l:'トプコン（東京光学）', s:'トプコン', dead:1},
@@ -2091,6 +2092,7 @@ const BRAND_NOTE = {
   kowa: 'キャベジンの会社がカメラを作っていた。胃に優しい中判。',
   casio: 'QV-10からすべてが始まった。そして電卓に帰っていった。',
   epson: 'R-D1。デジタルなのに巻き上げレバーと針メーター。プリンター屋の本気。',
+  kyocera: 'セラミックの会社が、ツァイスとFinecamを背負っていた。2005年、その荷を下ろした。',
   contax: '京セラが撤退した日のことを、まだ覚えている。',
   rollei: '二眼レフを上から覗き込むとき、人は少しだけ謙虚になる。',
   minox: 'スパイカメラ。撮っているのは家族旅行。',
@@ -2183,7 +2185,7 @@ const LENS_MOUNTS = [
   {v:'contax_g', g:'jpold', m:['contax'], l:'コンタックスG', s:'コンタックスG', dead:1},
   {v:'contax_n', g:'jpold', m:['contax'], l:'コンタックスN', s:'コンタックスN', dead:1},
   {v:'contax_645', g:'jpold', m:['contax'], l:'コンタックス645', s:'コンタックス645', dead:1},
-  {v:'kyocera_af', g:'jpold', m:['yashica'], l:'京セラ／ヤシカAF（230-AF など）', s:'京セラAF', dead:1},
+  {v:'kyocera_af', g:'jpold', m:['kyocera', 'yashica'], l:'京セラ／ヤシカAF（230-AF など）', s:'京セラAF', dead:1},
   {v:'rb67',     g:'jpold', m:['mamiya'], l:'マミヤRB67', s:'RB67'},
   {v:'rz67',     g:'jpold', m:['mamiya'], l:'マミヤRZ67', s:'RZ67'},
   {v:'m645',     g:'jpold', m:['mamiya', 'phaseone'], l:'マミヤ645／フェーズワン', s:'マミヤ645'},
@@ -3982,7 +3984,7 @@ function buildShareText(m) {
   const [g] = gradeOf(m.total);
   const yk = !feat('fuda') ? null   // 花札解放前は役名（煽りを含む）を出さない
     : m.confiscated ? `🔴 全役没収（ライカにより本来${m.confiscated.length}役）` : m.yaku.length ? m.yaku.map(y => y.name).join('／') : 'なし（ノーゲーム）';
-  return `【カメラ機材SN比診断 v1.2.21】
+  return `【カメラ機材SN比診断 v1.2.22】
 タイプ：${m.type.name}
 総合スコア：${Math.round(m.total)}点（${g}ランク）
 実質L/B比：${f2(m.eff)}（名目 ${f2(m.ratio)}）
@@ -3998,7 +4000,7 @@ const BADGE = {
   canon:['C','#c8161d'], nikon:['N','#f5c400','#111'], sony:['S','#1b1b1b'], fuji:['F','#14874a'], om:['OM','#123f8c'], olympus:['Ol','#0b3a8c'], pana:['P','#0a4fb4'],
   pentax:['Px','#2b2b2b'], leica:['L','#d40f1a','#fff',1], sigma:['Σ','#3a3a3a'], hassel:['H','#6b6b6b'], minolta:['Mi','#1c5fae'], konica:['Ko','#0e78b8'],
   bronica:['Br','#5a4a3a'], topcon:['Tc','#3d6b3d'], kowa:['Kw','#7a3d3d'], bessa:['Co','#8a6a1f'], epson:['Ep','#1f3f8f'], horseman:['Hm','#5c4a33'],
-  toyo:['Ty','#4f5d3a'], tachihara:['Ta','#8b5a2b'], contax:['Cx','#7a1f2b'], zeissikon:['ZI','#244a7a'], voigt:['V','#6b5a2a'], exakta:['Ex','#4a4a6b'],
+  toyo:['Ty','#4f5d3a'], tachihara:['Ta','#8b5a2b'], contax:['Cx','#7a1f2b'], kyocera:['Ky','#b0182e'], yashica:['Ya','#3a5a7a'], zeissikon:['ZI','#244a7a'], voigt:['V','#6b5a2a'], exakta:['Ex','#4a4a6b'],
   praktica:['Pr','#4a5a6b'], plaubel:['Pl','#5a5a5a'], alpa:['A','#8a1f1f'], sinar:['Si','#2f4f6f'], phaseone:['P1','#2a2a2a'], ebony:['Eb','#3b2a1f'],
   graflex:['G','#5a5a4a'], argus:['Ar','#6b4a2a'], red:['R','#b3121b'], apple:['A','#8e8e93'], google:['G','#4a7fd8'], fed:['Ф','#8a2020'],
   lomo:['Л','#9a2a2a'], seagull:['Sg','#2f6f8f'], phenix:['Ph','#a0522d'], xiaomi:['Mi','#e86a10'], yi:['YI','#2e8b57'], lomography:['Lo','#c2185b'], kenko:['Ke','#2f6f4f'],
@@ -4020,6 +4022,8 @@ const PURE_NAME_RX = [
   ['pana', /LUMIX|Panasonic|パナソニック|ルミックス|LEICA DG/i],   // LEICA DG はパナソニック製
   ['yi', /XIAOYI|\bYI\b/],
   ['sigma', /SIGMA|シグマ/i],
+  ['kyocera', /KYOCERA|京セラ/i],
+  ['yashica', /YASHICA|ヤシカ/i],
   ['om', /OM SYSTEM/i],
   ['olympus', /OLYMPUS|オリンパス/i],
   ['zuiko', /ZUIKO|ズイコー/i],
@@ -4091,7 +4095,7 @@ function fieldHTML(kind, f, fd) {
 let LENSDB = null, lensDbLoading = null, lensDbFail = false, lensQ = '';
 const LENSDB_COLS = ['name', 'mount', 'maker', 'type', 'fmt', 'focal', 'grade', 'ultra', 'line', 'tlen', 'brand', 'russian', 'ref', 'refy', 'refk'];
 /* カタカナでも探せるように、型番に含まれる英字の読みを検索キーに足す */
-const LENS_KANA = [['vario-sonnar','バリオゾナー'],['makro-planar','マクロプラナー'],['mirotar','ミロター'],['hologon','ホロゴン'],['apotessar','アポテッサー'],['yashica','ヤシカ 京セラ'],['おもしろレンズ工房','fun fun lens ファンファン ニコン'],['auto nikkor','オートニッコール'],['nikkor-s auto','オートニッコール'],['nikkor-h auto','オートニッコール'],['nikkor-p auto','オートニッコール'],['nikkor-q auto','オートニッコール'],['nikkor-t auto','オートニッコール'],['nikkor-n auto','オートニッコール'],['nikkor-o auto','オートニッコール'],['nikkor-ud auto','オートニッコール'],['（非ai）','非Ai オートニッコール'],['new nikkor','ニューニッコール'],['ai nikkor','アイニッコール'],['series e','シリーズE'],['helios','ヘリオス'],['jupiter','ジュピター'],['industar','インダスター'],['zenitar','ゼニター'],['mir-','ミール'],['tair','タイール'],['rubinar','ルビナー'],['peleng','ペレン'],['orion','オリオン'],['russar','ルサール'],['volna','ヴォルナ'],['vega','ベガ'],['arsat','アルサット'],['kaleinar','カレイナー'],
+const LENS_KANA = [['vario-sonnar','バリオゾナー'],['makro-planar','マクロプラナー'],['mirotar','ミロター'],['hologon','ホロゴン'],['apotessar','アポテッサー'],['yashica','ヤシカ'],['kyocera','京セラ'],['おもしろレンズ工房','fun fun lens ファンファン ニコン'],['auto nikkor','オートニッコール'],['nikkor-s auto','オートニッコール'],['nikkor-h auto','オートニッコール'],['nikkor-p auto','オートニッコール'],['nikkor-q auto','オートニッコール'],['nikkor-t auto','オートニッコール'],['nikkor-n auto','オートニッコール'],['nikkor-o auto','オートニッコール'],['nikkor-ud auto','オートニッコール'],['（非ai）','非Ai オートニッコール'],['new nikkor','ニューニッコール'],['ai nikkor','アイニッコール'],['series e','シリーズE'],['helios','ヘリオス'],['jupiter','ジュピター'],['industar','インダスター'],['zenitar','ゼニター'],['mir-','ミール'],['tair','タイール'],['rubinar','ルビナー'],['peleng','ペレン'],['orion','オリオン'],['russar','ルサール'],['volna','ヴォルナ'],['vega','ベガ'],['arsat','アルサット'],['kaleinar','カレイナー'],
   ['noctilux','ノクチルックス ノクチ'],['summilux','ズミルックス'],['summicron','ズミクロン'],['summarit','ズマリット'],['summaron','ズマロン'],['elmarit','エルマリート'],['elmar','エルマー'],['summar','ズマール'],['summitar','ズミタール'],['xenon','クセノン'],['hektor','ヘクトール'],['thambar','タンバール'],['apo-','アポ'],['wate','ウェイト'],
   ['takumar','タクマー'],['rokkor','ロッコール'],['new fd','ニューFD'],['s.s.c.','SSC'],['fluorite','蛍石 フローライト'],['aspherical','非球面'],['auto ','オート'],['auto rokkor','オートロッコール'],['auto w.rokkor','オートロッコール'],['auto uw.rokkor','オートロッコール'],['auto tele rokkor','オートロッコール'],['auto macro','オートマクロ'],['celtic','セルティック'],['varisoft','バリソフト'],['hexanon','ヘキサノン'],['zuiko','ズイコー'],['nikkor','ニッコール'],['noct','ノクト'],['planar','プラナー'],['sonnar','ゾナー'],['distagon','ディスタゴン'],['biogon','ビオゴン'],['tessar','テッサー'],['biotar','ビオター'],['pancolar','パンコラー'],['flektogon','フレクトゴン'],['biometar','ビオメター'],
   ['trioplan','トリオプラン'],['primoplan','プリモプラン'],['domiplan','ドミプラン'],['oreston','オレストン'],['pentacon','ペンタコン'],['nokton','ノクトン'],['ultron','ウルトロン'],['heliar','ヘリアー'],['skopar','スコパー'],['lanthar','ランター'],['septon','セプトン'],['otus','オータス'],['milvus','ミルバス'],['batis','バティス'],['loxia','ロキシア'],['touit','トゥイート'],
@@ -4107,7 +4111,7 @@ function loadDbScript(src, gvar) {
   });
 }
 function loadLensDb() {
-  if (!lensDbLoading) lensDbLoading = loadDbScript('lenses.js?v=v1.2.21', '__LENSDB').then(d => {
+  if (!lensDbLoading) lensDbLoading = loadDbScript('lenses.js?v=v1.2.22', '__LENSDB').then(d => {
     LENSDB = d.rows.map(r => { const o = {}; LENSDB_COLS.forEach((k, i) => o[k] = r[i]); const raw = `${o.name} ${o.brand}`.toLowerCase(); o.key = normQ(`${o.name} ${o.brand} ${makerJa(o.brand)} ${short(LENS_MOUNTS, o.mount)} ${LENS_KANA.filter(([en]) => raw.includes(en)).map(([, ja]) => ja).join(' ')}`); return o; });
   }).catch(() => { lensDbFail = true; LENSDB = []; }).finally(() => { renderLensDb(); renderLensCand(); document.querySelectorAll('.dbn-lens').forEach(e => e.textContent = dbCount(LENSDB, 1750)); });
   return lensDbLoading;
@@ -4188,9 +4192,9 @@ const MP_RANGES = [
   {v: 'u61', l: '4000〜6100万', t: m => m >= 40 && m <= 61}, {v: 'o61', l: '6100万超', t: m => m > 61},
 ];
 const BODY_KANA = [['instax', 'チェキ インスタックス'], ['iphone', 'アイフォン'], ['pixel', 'ピクセル'], ['galaxy', 'ギャラクシー'], ['gopro', 'ゴープロ'], ['coolpix', 'クールピクス'], ['powershot', 'パワーショット'], ['lumix', 'ルミックス'], ['eos', 'イオス'], ['gfx', 'ジーエフエックス'], ['osmo', 'オズモ'], ['mavic', 'マビック ドローン'], ['xiaomi', 'シャオミ'], ['yi m1', 'シャオイー シャオミ xiaoyi'], ['ヤシカ t4', 'スリムt tプルーフ 京セラ'], ['ヤシカ t3', 'tスコープ 京セラ'], ['finecam', 'ファインカム'], ['サムライ', 'samurai'], ['tvs', 'ティーブイエス']];
-const BRAND_KANA = {canon: 'canon キヤノン キャノン', nikon: 'nikon ニコン', sony: 'sony ソニー', fuji: 'fujifilm 富士 フジ', om: 'om system omシステム オーエム オリンパス', olympus: 'olympus オリンパス', pana: 'panasonic lumix パナソニック ルミックス', pentax: 'pentax ricoh ペンタックス リコー', leica: 'leica ライカ', sigma: 'sigma シグマ', hassel: 'hasselblad ハッセル', yashica: 'yashica ヤシカ kyocera 京セラ', contax: 'contax コンタックス kyocera 京セラ'};
+const BRAND_KANA = {canon: 'canon キヤノン キャノン', nikon: 'nikon ニコン', sony: 'sony ソニー', fuji: 'fujifilm 富士 フジ', om: 'om system omシステム オーエム オリンパス', olympus: 'olympus オリンパス', pana: 'panasonic lumix パナソニック ルミックス', pentax: 'pentax ricoh ペンタックス リコー', leica: 'leica ライカ', sigma: 'sigma シグマ', hassel: 'hasselblad ハッセル', yashica: 'yashica ヤシカ', kyocera: 'kyocera 京セラ', contax: 'contax コンタックス kyocera 京セラ'};
 function loadBodyDb() {
-  if (!bodyDbLoading) bodyDbLoading = loadDbScript('bodies.js?v=v1.2.21', '__BODYDB').then(d => {
+  if (!bodyDbLoading) bodyDbLoading = loadDbScript('bodies.js?v=v1.2.22', '__BODYDB').then(d => {
     BODYDB = d.rows.map(r => { const o = {}; BODYDB_COLS.forEach((k, i) => o[k] = r[i]); const raw = o.name.toLowerCase(); o.key = normQ(`${o.name} ${short(BRANDS, o.brand)} ${BRAND_KANA[o.brand] || ''} ${mountOf(o) ? short(LENS_MOUNTS, o.mount) : ''} ${BODY_KANA.filter(([en]) => raw.includes(en)).map(([, ja]) => ja).join(' ')}`); return o; });
   }).catch(() => { bodyDbFail = true; BODYDB = []; }).finally(() => { renderBodyDb(); renderBodyCand(); document.querySelectorAll('.dbn-body').forEach(e => e.textContent = dbCount(BODYDB, 850)); });
   return bodyDbLoading;
@@ -6445,6 +6449,10 @@ function grFx(b) {
 }
 /* 更新履歴。t: new=追加 chg=変更 fix=修正 secret=伏字のイベント・役。本文の〔…〕は伏字になる（中の文字は表示しない） */
 const CHANGELOG = [
+  {v: 'v1.2.22', d: '2026-12-17', items: [
+    ['chg', 'メーカー「ヤシカ／京セラ」を「ヤシカ」と「京セラ」に分けました。カメラに書かれた名前で分けています（京セラ：230-AF などのAF一眼レフ、サムライ、Finecam、TD、Tズーム ほか）'],
+    ['chg', '京セラAFマウントのレンズ12本を、国内で売られていた「京セラ」の名前に（海外名はヤシカAF）'],
+  ]},
   {v: 'v1.2.21', d: '2026-12-17', items: [
     ['new', '京セラ時代のヤシカ・コンタックスを追加：ボディ49機種（コンタックス 139クォーツ・159MM・S2・AX・RX II・TVS II／III、ヤシカ FX-3・FX-D・108マルチプログラム、京セラ 230-AF などのAF一眼レフ、サムライ、Finecam、コンタックスのデジカメ Tvs DIGITAL・U4R・i4R など）'],
     ['new', 'レンズを89本追加：C/Yマウントのツァイス（Distagon 15mm〜Mirotar 1000mm、Vario-Sonnar）、ヤシカ ML／DSB、コンタックスN・645、京セラAFマウント。「京セラAF」マウントを新設'],
@@ -8070,7 +8078,7 @@ function renderCollection() {
   </div>
   <div class="cv-paper">
     <h1>機材台帳 — 手持ちリスト</h1>
-    <div class="cv-sub">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 現在${firstYm ? `　／　記録の始まり：${ymJa(firstYm)}` : ''}　／　カメラ機材SN比診断 v1.2.21</div>
+    <div class="cv-sub">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 現在${firstYm ? `　／　記録の始まり：${ymJa(firstYm)}` : ''}　／　カメラ機材SN比診断 v1.2.22</div>
     <div class="cv-stats">
       <div class="cv-stat"><span>現役ボディ</span><b>${sum(curB, it => qtyOf(it))}台</b><span>${f1(sum(curB, it => it.price))}万円</span></div>
       <div class="cv-stat"><span>現役レンズ</span><b>${curL.length}本</b><span>${f1(sum(curL, it => it.price))}万円</span></div>
@@ -8239,7 +8247,7 @@ function initDbView() {
   $('dbView').classList.remove('hidden');
   document.title = 'みんなでつくる機材DB — カメラ機材SN比診断';
   $('dbView').innerHTML = `<div class="dbv-paper"><div class="text-sm">読み込み中…</div></div>`;
-  Promise.all([loadDbScript('bodies.js?v=v1.2.21', '__BODYDB'), loadDbScript('lenses.js?v=v1.2.21', '__LENSDB')]).then(([b, l]) => {
+  Promise.all([loadDbScript('bodies.js?v=v1.2.22', '__BODYDB'), loadDbScript('lenses.js?v=v1.2.22', '__LENSDB')]).then(([b, l]) => {
     const rows = (d, cols) => d.rows.map(r => { const o = {}; cols.forEach((k, i) => o[k] = r[i]); return o; });
     DBV.rows.body = rows(b, b.cols || BODYDB_COLS); DBV.rows.lens = rows(l, l.cols || LENSDB_COLS);
     renderDbView(); loadKari();
