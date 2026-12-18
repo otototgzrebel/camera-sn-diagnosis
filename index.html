@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>カメラ機材SN比診断 v1.2.25 — 実質L/B比＆機材役カルテ</title>
+<title>カメラ機材SN比診断 v1.2.26 — 実質L/B比＆機材役カルテ</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,7 +26,7 @@
 .cp-ov .cp-year { font: 900 14px ui-monospace, Consolas, monospace; color: #d01f28; min-width: 3.4em; }
 .cp-ov .cp-tag.old .cp-year { color: #7a6f5c; }
 .cp-ov .cp-name { font-weight: 900; font-size: clamp(15px, 3.4vw, 20px); }
-.cp-ov .cp-what { margin-left: auto; font-size: 11px; opacity: .75; text-align: right; }
+.cp-ov .cp-what { margin-left: auto; font-size: 13px; opacity: .75; text-align: right; }
 .cp-ov .cp-sub { max-width: min(92vw, 620px); margin-top: 18px; padding: 0 14px; text-align: center; color: #eee6d6; font-size: 14px; line-height: 1.8; opacity: 0; transition: opacity .6s; }
 .cp-ov .cp-sub.on { opacity: 1; }
 @keyframes cpSwing { 0% { transform: translateY(-60vh) rotate(-30deg) } 55% { transform: translateY(0) rotate(12deg) } 75% { transform: rotate(-6deg) } 100% { transform: rotate(0) } }
@@ -36,11 +36,11 @@
   background: radial-gradient(ellipse at 50% 55%, rgba(30,40,90,.97), rgba(0,0,0,.98) 70%); animation: ashBg 11s ease forwards; }
 .gt-ov .gt-rays { position: absolute; inset: -50%; background: repeating-conic-gradient(from 0deg, rgba(255,210,80,.0) 0 8deg, rgba(255,210,80,.13) 8deg 12deg); opacity: 0; animation: gtRays 11s linear forwards; }
 .gt-ov .gt-stage { position: relative; height: 200px; width: min(94vw, 620px); }
-.gt-ov .gt-part { position: absolute; top: 50%; display: flex; align-items: center; justify-content: center; text-align: center; font: 900 12px/1.25 system-ui, sans-serif; letter-spacing: .04em; color: #f4f6fb; }
+.gt-ov .gt-part { position: absolute; top: 50%; display: flex; align-items: center; justify-content: center; text-align: center; font: 900 13.5px/1.25 system-ui, sans-serif; letter-spacing: .04em; color: #f4f6fb; }
 .gt-ov .gt-body { left: 50%; width: 170px; height: 120px; margin: -60px 0 0 -205px; border-radius: 12px 12px 8px 8px; border: 3px solid #9aa3b5;
   background: linear-gradient(180deg, #2b3242, #10141c); box-shadow: inset 0 0 0 3px #1b2130; animation: gtInL 1s cubic-bezier(.3,1.4,.5,1) .5s both, gtShake .5s 3.9s both; }
 .gt-ov .gt-body::before { content: ''; position: absolute; top: -26px; left: 22px; width: 52px; height: 26px; border-radius: 6px 6px 0 0; background: linear-gradient(180deg, #3a4357, #1b2130); border: 3px solid #9aa3b5; border-bottom: 0; }
-.gt-ov .gt-adp { left: 50%; width: 40px; height: 96px; margin: -48px 0 0 -35px; border-radius: 4px; color: #111; font-size: 10px; writing-mode: vertical-rl;
+.gt-ov .gt-adp { left: 50%; width: 40px; height: 96px; margin: -48px 0 0 -35px; border-radius: 4px; color: #111; font-size: 12.5px; writing-mode: vertical-rl;
   background: linear-gradient(90deg, #6f737c, #f1f3f8 35%, #9aa0aa 60%, #eef1f6 80%, #6f737c); box-shadow: 0 0 0 2px #444; animation: gtInT 1s cubic-bezier(.3,1.4,.5,1) 1.6s both, gtShake .5s 3.9s both; }
 .gt-ov .gt-lens { left: 50%; width: 150px; height: 84px; margin: -42px 0 0 5px; border-radius: 6px 14px 14px 6px; border: 3px solid #9aa3b5; color: #ffe08a;
   background: repeating-linear-gradient(90deg, #191d26 0 14px, #2a303d 14px 18px); animation: gtInR 1s cubic-bezier(.3,1.4,.5,1) 2.7s both, gtShake .5s 3.9s both; }
@@ -56,7 +56,7 @@
   background: linear-gradient(180deg, #ffffff, #c9d1de 45%, #7d8798 55%, #eef2f8); -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 3px 0 #2a3140) drop-shadow(0 0 14px rgba(120,170,255,.6)); opacity: 0; animation: dzTxt 5.6s ease 5.2s forwards; }
 .gt-ov .gt-sub { margin-top: 10px; font: 900 clamp(20px, 4.6vw, 34px) system-ui, sans-serif; color: #ff5a5a; letter-spacing: .2em; text-shadow: 0 0 12px rgba(255,60,60,.7); opacity: 0; animation: dzTxt 5s ease 6s forwards; }
-.gt-ov .gt-spec { margin-top: 12px; font: 700 12px ui-monospace, Consolas, monospace; color: #b9c4d8; opacity: 0; animation: dzTxt 4.6s ease 6.6s forwards; }
+.gt-ov .gt-spec { margin-top: 12px; font: 700 13.5px ui-monospace, Consolas, monospace; color: #b9c4d8; opacity: 0; animation: dzTxt 4.6s ease 6.6s forwards; }
 @keyframes gtInL { 0% { transform: translateX(-80vw) rotate(-25deg) } 100% { transform: none } }
 @keyframes gtInT { 0% { transform: translateY(-80vh) rotate(200deg) } 100% { transform: none } }
 @keyframes gtInR { 0% { transform: translateX(80vw) rotate(25deg) } 100% { transform: none } }
@@ -70,7 +70,7 @@
 /* ===== 焦点距離ドーピング（エクステンダー） ===== */
 .tc-ov { position: fixed; inset: 0; z-index: 9000; pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: center;
   background: radial-gradient(ellipse at 50% 45%, rgba(30,60,90,.96), rgba(0,0,0,.97) 65%); animation: ashBg 7.4s ease forwards; padding: 16px; text-align: center; }
-.tc-ov .tc-pair { color: #cfd9e6; font-size: 13px; letter-spacing: .06em; }
+.tc-ov .tc-pair { color: #cfd9e6; font-size: 14px; letter-spacing: .06em; }
 .tc-ov .tc-mm { margin-top: 8px; font: 900 clamp(56px, 13vw, 120px)/1 ui-monospace, Consolas, monospace; color: #fff; text-shadow: 0 0 24px rgba(120,190,255,.7); }
 .tc-ov .tc-mm small { font-size: .3em; margin-left: .15em; }
 .tc-ov .tc-x { display: inline-block; margin-top: 6px; padding: 2px 14px; border: 3px solid #ffd36a; color: #ffd36a; font: 900 clamp(22px, 5vw, 36px) ui-monospace, Consolas, monospace; border-radius: 8px; transform: rotate(-6deg); }
@@ -96,7 +96,7 @@
 .ok-ov { position: fixed; inset: 0; z-index: 9000; pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px;
   background: radial-gradient(ellipse at 50% 40%, rgba(46,40,18,.985), rgba(0,0,0,.99) 66%); color: #f4ecd2; animation: ashBg 10.6s ease forwards; }
 .ok-ov .ok-cam { font: 900 clamp(26px, 6vw, 46px)/1 "Helvetica Neue", Arial, sans-serif; letter-spacing: .08em; color: #ffd400; opacity: 0; animation: dzTxt 9s ease .2s forwards; }
-.ok-ov .ok-cam small { display: block; margin-top: 6px; font-size: 12px; letter-spacing: .3em; color: #cfc6a6; }
+.ok-ov .ok-cam small { display: block; margin-top: 6px; font-size: 13.5px; letter-spacing: .3em; color: #cfc6a6; }
 .ok-ov .ok-scale { position: relative; width: min(88vw, 560px); height: 200px; margin-top: 18px; }
 .ok-ov .ok-post { position: absolute; left: 50%; top: 22px; width: 6px; height: 150px; margin-left: -3px; background: linear-gradient(#d9c27a, #7a6630); border-radius: 3px; }
 .ok-ov .ok-base { position: absolute; left: 50%; bottom: 14px; width: 120px; height: 12px; margin-left: -60px; background: #7a6630; border-radius: 6px; }
@@ -104,11 +104,11 @@
 .ok-ov .ok-pan { position: absolute; top: 21px; width: 46%; transform-origin: 50% 0; animation: okKeep 6.2s ease-in-out .9s forwards; }
 .ok-ov .ok-pan.l { left: 0; } .ok-ov .ok-pan.r { right: 0; }
 .ok-ov .ok-pan b { display: block; margin: 0 auto; width: 2px; height: 34px; background: #b9a560; }
-.ok-ov .ok-pan div { padding: 8px 10px 10px; border-radius: 0 0 40px 40px; border-top: 3px solid #d9c27a; background: rgba(255,255,255,.06); font-size: 12.5px; line-height: 1.6; }
+.ok-ov .ok-pan div { padding: 8px 10px 10px; border-radius: 0 0 40px 40px; border-top: 3px solid #d9c27a; background: rgba(255,255,255,.06); font-size: 14px; line-height: 1.6; }
 .ok-ov .ok-pan div strong { display: block; font-size: clamp(14px, 3vw, 19px); white-space: nowrap; margin-bottom: 2px; }
 .ok-ov .ok-pan.l strong { color: #ffd400; } .ok-ov .ok-pan.r strong { color: #ff8a8a; }
 .ok-ov .ok-q { margin-top: 6px; font-size: clamp(20px, 4.6vw, 34px); font-weight: 900; opacity: 0; animation: dzTxt 4s ease 7.1s forwards; }
-.ok-ov .ok-sub { max-width: min(92vw, 580px); margin-top: 10px; font-size: 13.5px; line-height: 1.9; color: #e9dfbf; opacity: 0; animation: dzTxt 3.4s ease 7.6s forwards; }
+.ok-ov .ok-sub { max-width: min(92vw, 580px); margin-top: 10px; font-size: 14.5px; line-height: 1.9; color: #e9dfbf; opacity: 0; animation: dzTxt 3.4s ease 7.6s forwards; }
 .ok-ov .ok-stamp { margin-top: 14px; display: inline-block; padding: 4px 16px 6px; border: 3px solid #d01f28; color: #ff4a50; font-weight: 900; font-size: 22px; letter-spacing: .2em; opacity: 0;
   animation: grStamp .5s cubic-bezier(.2,1.6,.4,1) 8.6s forwards; }
 @keyframes okSwing { 0% { transform: rotate(0); } 12% { transform: rotate(-13deg); } 28% { transform: rotate(11deg); } 44% { transform: rotate(-8deg); } 60% { transform: rotate(6deg); } 74% { transform: rotate(-3deg); } 86% { transform: rotate(1.5deg); } 100% { transform: rotate(0); } }
@@ -124,7 +124,7 @@
 .ms-ov .ms-w i { font-style: normal; color: #ff2a33; }
 .ms-ov .ms-cam { position: relative; margin-top: 10px; font: 800 clamp(14px, 3vw, 20px)/1 "Helvetica Neue", Arial, sans-serif; letter-spacing: .5em; opacity: 0; animation: dzTxt 6s ease 1.5s forwards; }
 .ms-ov .ms-q { position: relative; margin-top: 30px; font-size: clamp(15px, 3.2vw, 21px); font-weight: 800; opacity: 0; animation: dzTxt 5s ease 2.8s forwards; }
-.ms-ov .ms-sub { position: relative; max-width: min(92vw, 560px); margin-top: 12px; font-size: 13.5px; line-height: 1.9; color: #f0d6d6; opacity: 0; animation: dzTxt 4.5s ease 4s forwards; }
+.ms-ov .ms-sub { position: relative; max-width: min(92vw, 560px); margin-top: 12px; font-size: 14.5px; line-height: 1.9; color: #f0d6d6; opacity: 0; animation: dzTxt 4.5s ease 4s forwards; }
 /* ===== サニー16：いい天気だ。晴れたらF16、シャッターは1/ISO ===== */
 /* チェキをたたえよ（instax／チェキを登録したとき）。カメラの絵はオリジナルの簡単な図形 */
 .ck-ov { position: fixed; inset: 0; z-index: 9000; pointer-events: none; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
@@ -150,11 +150,11 @@
 .ck-ov .ck-bow span { display: inline-block; animation: ckBow 1.1s ease-in-out 5.6s infinite; }
 @keyframes ckBow { 50% { transform: translateY(6px) rotate(8deg); } }
 .ck-ov .ck-list { display: grid; grid-template-columns: repeat(2, minmax(0, 15em)); gap: 6px 10px; margin-top: 8px; max-width: 34em; }
-.ck-ov .ck-c { background: #fffffff0; border: 2px solid #f48fb1; border-radius: 12px; padding: 5px 10px; font-size: clamp(10.5px, min(2.6vw, 1.75vh), 13.5px); line-height: 1.4; text-align: left; opacity: 0; transform: translateY(12px); animation: ckIn .5s ease forwards; box-shadow: 0 3px 0 #f8bbd0; }
+.ck-ov .ck-c { background: #fffffff0; border: 2px solid #f48fb1; border-radius: 12px; padding: 5px 10px; font-size: clamp(13px, min(2.6vw, 1.75vh), 13.5px); line-height: 1.4; text-align: left; opacity: 0; transform: translateY(12px); animation: ckIn .5s ease forwards; box-shadow: 0 3px 0 #f8bbd0; }
 .ck-ov .ck-c b { display: block; color: #c2185b; font-size: 1.08em; }
 .ck-ov .ck-c.w { grid-column: 1 / -1; text-align: center; }
 @keyframes ckIn { to { opacity: 1; transform: none; } }
-.ck-ov .ck-sub { margin-top: 6px; font-size: clamp(10.5px, min(2.6vw, 1.7vh), 13px); line-height: 1.6; opacity: 0; animation: fvFadeIn .8s ease 10.8s forwards; max-width: 32em; }
+.ck-ov .ck-sub { margin-top: 6px; font-size: clamp(13px, min(2.6vw, 1.7vh), 13px); line-height: 1.6; opacity: 0; animation: fvFadeIn .8s ease 10.8s forwards; max-width: 32em; }
 .ck-ov .ck-c.weak { background: #eef3f8f0; border-color: #6a8aa8; box-shadow: 0 3px 0 #b8c8d8; }
 .ck-ov .ck-c.weak b { color: #2f5a80; }
 @media (max-width: 520px) { .ck-ov .ck-list { grid-template-columns: 1fr 1fr; gap: 4px; } .ck-ov .ck-c { padding: 4px 7px; } .ck-ov .ck-stage { height: min(44vw, 200px, 17vh); width: min(40vw, 180px, 15vh); margin-top: 8vh; } }
@@ -179,9 +179,9 @@
 .ap-ov .ap-rgb i:nth-child(2) { background: #4dff7a; animation: apDot 1.2s ease 5.8s forwards; --x: 0px; }
 .ap-ov .ap-rgb i:nth-child(3) { background: #4d8bff; animation: apDot 1.2s ease 6s forwards; --x: 40px; }
 .ap-ov .ap-list { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 6px; width: min(92vw, 720px); margin-top: 10px; }
-.ap-ov .ap-c { background: #120d1fcc; border: 2px solid #ffd23c; border-radius: 10px; padding: 6px 8px; font-size: clamp(10.5px, 2.8vw, 13px); line-height: 1.5; text-align: left; opacity: 0; animation: dzTxt 5s ease forwards; }
+.ap-ov .ap-c { background: #120d1fcc; border: 2px solid #ffd23c; border-radius: 10px; padding: 6px 8px; font-size: clamp(13px, 2.8vw, 13px); line-height: 1.5; text-align: left; opacity: 0; animation: dzTxt 5s ease forwards; }
 .ap-ov .ap-c b { display: block; color: #ffd23c; }
-.ap-ov .ap-sub { position: relative; z-index: 2; margin-top: 10px; font-size: clamp(11px, 3vw, 15px); opacity: 0; animation: dzTxt 4s ease 9.4s forwards; }
+.ap-ov .ap-sub { position: relative; z-index: 2; margin-top: 10px; font-size: clamp(13px, 3vw, 15px); opacity: 0; animation: dzTxt 4s ease 9.4s forwards; }
 @keyframes apWalk { to { transform: translateX(-50%); } }
 @keyframes apAside { from { transform: translateX(-50%); } to { transform: translateX(-185%) scale(.75); opacity: .6; } }
 @keyframes apArm { from { transform: rotate(0deg); } to { transform: rotate(-150deg); } }
@@ -212,10 +212,10 @@
 .ow-ov .ow-lbl .l1 { animation: owShow 2.4s ease 5.4s forwards; }
 .ow-ov .ow-lbl .l2 { animation: fvFadeIn .5s ease 7.9s forwards; color: #b0417a; }
 .ow-ov .ow-list { display: grid; grid-template-columns: repeat(2, minmax(0, 15em)); gap: 6px 10px; margin-top: 6px; max-width: 34em; }
-.ow-ov .ow-c { background: #fffdf6f2; border: 2px dashed #b08850; border-radius: 10px; padding: 5px 10px; font-size: clamp(10.5px, min(2.6vw, 1.75vh), 13.5px); line-height: 1.4; text-align: left; opacity: 0; transform: translateY(10px) rotate(-1deg); animation: owCard .5s ease forwards; box-shadow: 2px 3px 0 #c9a97a; }
+.ow-ov .ow-c { background: #fffdf6f2; border: 2px dashed #b08850; border-radius: 10px; padding: 5px 10px; font-size: clamp(13px, min(2.6vw, 1.75vh), 13.5px); line-height: 1.4; text-align: left; opacity: 0; transform: translateY(10px) rotate(-1deg); animation: owCard .5s ease forwards; box-shadow: 2px 3px 0 #c9a97a; }
 .ow-ov .ow-c:nth-child(even) { transform: translateY(10px) rotate(1deg); }
 .ow-ov .ow-c b { display: block; color: #e0533a; font-size: 1.06em; }
-.ow-ov .ow-sub { margin-top: 6px; font-size: clamp(10.5px, min(2.6vw, 1.7vh), 13px); line-height: 1.6; opacity: 0; animation: fvFadeIn .8s ease 12.2s forwards; max-width: 32em; }
+.ow-ov .ow-sub { margin-top: 6px; font-size: clamp(13px, min(2.6vw, 1.7vh), 13px); line-height: 1.6; opacity: 0; animation: fvFadeIn .8s ease 12.2s forwards; max-width: 32em; }
 .ow-ov .ow-gon { position: fixed; left: 0; bottom: 2.5vh; width: min(17vw, 96px, 12vh); aspect-ratio: 1; z-index: 2; animation: owRun 15s linear forwards; }
 .ow-ov .ow-face { width: 100%; height: 100%; animation: owFace 15s steps(1, end) forwards; }
 .ow-ov .ow-gon svg { width: 100%; height: 100%; overflow: visible; animation: owBob .26s ease-in-out infinite alternate; }
@@ -253,10 +253,10 @@
 .s16-ov .s16-tbl { margin-top: 12px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; width: min(94vw, 600px); }
 .s16-ov .s16-c { background: #fffdf4; border: 2px solid #10243a; border-radius: 8px; padding: 6px 2px 5px; opacity: 0; transform: translateY(16px); animation: ltIn .35s ease forwards; }
 .s16-ov .s16-c svg { width: 34px; height: 34px; display: block; margin: 0 auto 2px; }
-.s16-ov .s16-c i { display: block; font-style: normal; font-size: 10px; line-height: 1.3; color: #3a4a5a; min-height: 2.6em; }
+.s16-ov .s16-c i { display: block; font-style: normal; font-size: 12.5px; line-height: 1.3; color: #3a4a5a; min-height: 2.6em; }
 .s16-ov .s16-c b { display: block; font: 900 15px/1.1 "Helvetica Neue", Arial, sans-serif; color: #10243a; }
 .s16-ov .s16-c.on { background: #ffd23c; box-shadow: 0 0 0 3px #fff, 0 0 18px rgba(255,190,40,.9); animation: ltIn .35s ease forwards, s16Pulse 1.2s ease-in-out 5.2s 3; }
-.s16-ov .s16-sub { max-width: min(92vw, 540px); margin-top: 12px; font-size: 13px; line-height: 1.85; color: #13283e; background: rgba(255,255,255,.6); border-radius: 10px; padding: 6px 12px; opacity: 0; animation: dzTxt 3.4s ease 6s forwards; }
+.s16-ov .s16-sub { max-width: min(92vw, 540px); margin-top: 12px; font-size: 14px; line-height: 1.85; color: #13283e; background: rgba(255,255,255,.6); border-radius: 10px; padding: 6px 12px; opacity: 0; animation: dzTxt 3.4s ease 6s forwards; }
 @media (max-width: 520px) { .s16-ov .s16-tbl { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @keyframes s16Rise { to { transform: none; } }
 @keyframes s16Spin { to { transform: rotate(360deg); } }
@@ -266,23 +266,334 @@
   background: repeating-linear-gradient(45deg, rgba(0,0,0,.18) 0 14px, transparent 14px 28px), radial-gradient(circle at 50% 40%, rgba(58,64,36,.96), rgba(14,16,8,.98)); animation: dzTxt 10.6s ease forwards; }
 .lt-ov .lt-nar { max-width: min(92vw, 560px); font: 700 clamp(13px, 3.2vw, 16px)/1.9 "Courier New", ui-monospace, monospace; color: #e8e2c4; text-align: left; }
 .lt-ov .lt-nar span { opacity: 0; animation: fvFadeIn .5s ease forwards; }
-.lt-ov .lt-file { display: inline-block; margin-bottom: 8px; padding: 2px 10px; border: 2px solid #c8342c; color: #ff6a5e; font: 900 12px/1.4 "Courier New", monospace; letter-spacing: .3em; transform: rotate(-3deg); opacity: 0; animation: fvFadeIn .3s ease .1s forwards; }
+.lt-ov .lt-file { display: inline-block; margin-bottom: 8px; padding: 2px 10px; border: 2px solid #c8342c; color: #ff6a5e; font: 900 13.5px/1.4 "Courier New", monospace; letter-spacing: .3em; transform: rotate(-3deg); opacity: 0; animation: fvFadeIn .3s ease .1s forwards; }
 .lt-ov .lt-title { margin-top: 12px; font: 900 clamp(34px, 9vw, 72px)/1 Impact, "Arial Black", sans-serif; color: #f4efe0; letter-spacing: .04em; -webkit-text-stroke: 2px #1a1a10;
   text-shadow: 4px 4px 0 #c8342c; opacity: 0; transform: scale(2.6) rotate(-4deg); animation: fvPop .5s cubic-bezier(.2,1.5,.4,1) 3.6s forwards; }
 .lt-ov .lt-title small { display: block; font-size: .32em; letter-spacing: .4em; color: #d8d0a8; -webkit-text-stroke: 0; text-shadow: none; margin-bottom: 6px; }
 .lt-ov .lt-team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px; max-width: min(94vw, 600px); }
 .lt-ov .lt-m { border: 2px solid #8a8a5a; background: rgba(20,22,12,.85); padding: 7px 9px; text-align: left; opacity: 0; transform: translateX(-30px); animation: ltIn .4s ease forwards; }
-.lt-ov .lt-m b { display: block; font: 900 13px/1.3 "Courier New", monospace; color: #ffd36a; letter-spacing: .05em; }
-.lt-ov .lt-m span { font-size: 11.5px; line-height: 1.6; color: #e6e0c6; }
+.lt-ov .lt-m b { display: block; font: 900 14px/1.3 "Courier New", monospace; color: #ffd36a; letter-spacing: .05em; }
+.lt-ov .lt-m span { font-size: 13.5px; line-height: 1.6; color: #e6e0c6; }
 .lt-ov .lt-punch { margin-top: 16px; font-size: clamp(20px, 5.2vw, 34px); font-weight: 900; color: #fff; background: #c8342c; padding: 6px 16px; transform: rotate(-2deg) scale(.4); opacity: 0;
   box-shadow: 4px 4px 0 #1a1a10; animation: ltPunch .45s cubic-bezier(.2,1.7,.4,1) 7.9s forwards; }
-.lt-ov .lt-sub { max-width: min(92vw, 540px); margin-top: 12px; font-size: 13px; line-height: 1.85; color: #e2dcc0; opacity: 0; animation: dzTxt 2.4s ease 8.6s forwards; }
+.lt-ov .lt-sub { max-width: min(92vw, 540px); margin-top: 12px; font-size: 14px; line-height: 1.85; color: #e2dcc0; opacity: 0; animation: dzTxt 2.4s ease 8.6s forwards; }
 @keyframes ltIn { to { opacity: 1; transform: none; } }
 @keyframes ltPunch { to { opacity: 1; transform: rotate(-2deg) scale(1); } }
+/* ===== CCDの味：太陽にスミアの縦線 → 色が濃い ===== */
+.ccd-ov { position: fixed; inset: 0; z-index: 9000; pointer-events: none; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px;
+  background: radial-gradient(circle at 50% 38%, rgba(40,22,10,.95), rgba(0,0,0,.97)); animation: dzTxt 9.4s ease forwards; }
+.ccd-ov .ccd-shot { position: relative; width: min(74vw, 300px); aspect-ratio: 4 / 3; border: 6px solid #f4efe6; box-shadow: 0 10px 30px rgba(0,0,0,.6); overflow: hidden; opacity: 0; animation: ccdIn .6s ease .2s forwards;
+  background: linear-gradient(#1d4fa8 0%, #3f86d8 46%, #f0a24a 47%, #c2582a 60%, #3a5a1e 61%, #24400f 100%); filter: saturate(1.7) contrast(1.15); }
+.ccd-ov .ccd-sun { position: absolute; left: 62%; top: 24%; width: 38px; height: 38px; margin: -19px; border-radius: 50%; background: #fffbe8; box-shadow: 0 0 22px 10px rgba(255,246,210,.9); }
+.ccd-ov .ccd-smear { position: absolute; left: 62%; top: 0; bottom: 0; width: 7px; margin-left: -3.5px; background: linear-gradient(rgba(255,255,255,.95), #fff 50%, rgba(255,255,255,.95)); box-shadow: 0 0 8px rgba(255,255,255,.9);
+  transform: scaleY(0); transform-origin: 50% 24%; animation: ccdSmear .35s cubic-bezier(.2,1.4,.4,1) 1.5s forwards; }
+.ccd-ov .ccd-lab { position: absolute; left: calc(62% + 12px); top: 64%; font: 800 13px/1.2 ui-monospace, Menlo, monospace; color: #fff; background: rgba(200,30,30,.9); padding: 2px 6px; border-radius: 3px; opacity: 0; animation: ccdFade .4s ease 1.95s forwards; }
+.ccd-ov .ccd-date { position: absolute; right: 8px; bottom: 6px; font: 700 14px/1 ui-monospace, Menlo, monospace; color: #ff9a2a; text-shadow: 0 0 4px rgba(255,110,0,.9); letter-spacing: .06em; }
+.ccd-ov .ccd-title { position: relative; margin-top: 18px; font: 900 clamp(40px, 11vw, 88px)/1 "Hiragino Mincho ProN", "Yu Mincho", serif; color: #ffe7b8; letter-spacing: .06em;
+  text-shadow: 0 0 18px rgba(255,140,40,.55), 3px 3px 0 #8a2a10; opacity: 0; transform: scale(1.6); animation: ccdPop .6s cubic-bezier(.2,1.5,.4,1) 2.6s forwards; }
+.ccd-ov .ccd-tbl { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; margin-top: 14px; max-width: min(92vw, 460px); }
+.ccd-ov .ccd-c { font-size: 14px; line-height: 1.5; color: #f1e3cc; background: rgba(255,255,255,.07); border: 1px solid rgba(255,200,140,.25); border-radius: 6px; padding: 5px 8px; text-align: left; opacity: 0; animation: ccdFade .4s ease forwards; }
+.ccd-ov .ccd-c b { color: #ffcf7a; margin-right: 4px; }
+.ccd-ov .ccd-sub { position: relative; max-width: min(92vw, 540px); margin-top: 12px; font-size: 14.5px; line-height: 1.9; color: #e6dccb; opacity: 0; animation: dzTxt 3.2s ease 6s forwards; }
+@keyframes ccdIn { from { opacity: 0; transform: translateY(14px) rotate(-3deg); } to { opacity: 1; transform: rotate(-2deg); } }
+@keyframes ccdSmear { to { transform: scaleY(1); } }
+@keyframes ccdFade { to { opacity: 1; } }
+@keyframes ccdPop { to { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .ccd-ov .ccd-title { animation: ccdPop .01s 2.6s forwards; } .ccd-ov .ccd-smear { animation: ccdSmear .01s 1.5s forwards; } }
+/* ===== 世界史資料映像『ミラーレス七王国と、2013年のフルサイズ征服』 ===== */
+.hp-ov { position: fixed; inset: 0; z-index: 9000; pointer-events: none; overflow: hidden; background: #1a140c; color: #f1e6cf; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px; animation: dzTxt 96s ease forwards; }
+.hp-ov .hp-cap { font: 600 13px/1 "Hiragino Mincho ProN", "Yu Mincho", serif; letter-spacing: .3em; color: #b9a27a; margin-bottom: 6px; }
+.hp-ov .hp-ttl { font: 700 clamp(15px, 4.2vw, 22px)/1.4 "Hiragino Mincho ProN", "Yu Mincho", serif; color: #f6ead2; margin-bottom: 10px; text-align: center; }
+.hp-ov svg { width: min(94vw, 640px); height: auto; filter: sepia(.55) contrast(1.05); border: 1px solid #5c4a30; background: #3b2f1f; }
+.hp-ov .hp-k { transition: opacity .8s ease, fill .8s ease; }
+.hp-ov .hp-k.on circle { stroke: #ffe9a8; stroke-width: 4; }
+.hp-ov .hp-lbl { font: 700 14px "Hiragino Mincho ProN", "Yu Mincho", serif; fill: #2a1d0c; text-anchor: middle; }
+.hp-ov .hp-you { font: 800 13px "Hiragino Sans", sans-serif; fill: #b3261e; text-anchor: middle; }
+.hp-ov .hp-ink { transition: r 6s ease-in; }
+.hp-ov.conq .hp-ink { r: 720px; }
+.hp-ov.conq .hp-k { opacity: .12 !important; transition: opacity 2s ease 2.5s; }
+.hp-ov .hp-k.alive { opacity: 1 !important; transition-delay: 0s; }
+.hp-ov .hp-k.alive circle { fill: #e9c46a; stroke: #fff2c4; stroke-width: 3; }
+.hp-ov .hp-k.alive .hp-lbl { fill: #2a1d0c; }
+.hp-ov .hp-arrow { opacity: 0; transition: opacity .6s ease; }
+.hp-ov.war .hp-arrow { opacity: .8; }
+.hp-ov.conq .hp-arrow { opacity: 0; }
+.hp-ov .hp-sub { min-height: 4.6em; max-width: min(94vw, 640px); margin-top: 12px; font: 500 clamp(13.5px, 3.7vw, 17px)/1.75 "Hiragino Mincho ProN", "Yu Mincho", serif; color: #fff7e6; text-align: center; text-shadow: 0 1px 2px #000; transition: opacity .35s ease; }
+.hp-ov .hp-sub.fade { opacity: 0; }
+.hp-ov .hp-sub small { display: block; font-size: .8em; color: #c9b48c; }
+.hp-ov .hp-end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #000; color: #fff; font: 600 clamp(18px, 5vw, 30px)/1.8 "Hiragino Mincho ProN", "Yu Mincho", serif; opacity: 0; visibility: hidden; transition: opacity 1.6s ease; text-align: center; padding: 20px; }
+.hp-ov.fin .hp-end { opacity: 1; visibility: visible; }
+.hp-ov .hp-end small { margin-top: 18px; max-width: min(92vw, 540px); font: 400 14px/1.85 "Hiragino Sans", sans-serif; color: #b9bec6; }
+/* ===== ニコン F4『つや消しの果て』（ワクワクテカテカ） ===== */
+.f4-ov { position: fixed; inset: 0; z-index: 9000; pointer-events: none; overflow: hidden; color: #f2efe8; background: radial-gradient(ellipse at 50% 38%, #2b2b2e, #0a0a0b 72%); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px; animation: dzTxt 40s ease forwards; transition: background 1.2s; }
+.f4-ov.s2 { background: #000; }
+.f4-ov svg { width: min(78vw, 330px); height: auto; filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .7)); transition: opacity 1s; }
+.f4-ov.s2 svg, .f4-ov.s2 .f4-sub, .f4-ov.s2 .f4-ttl { opacity: 0; }
+.f4-ov .f4-ttl { font: 700 13px/1 "Hiragino Mincho ProN", "Yu Mincho", serif; letter-spacing: .3em; color: #9a968c; margin-bottom: 12px; transition: opacity 1s; }
+.f4-ov .f4-shine { opacity: 0; transition: opacity 2.5s ease; }
+.f4-ov.shine .f4-shine { opacity: 1; }
+.f4-ov .f4-glint { opacity: 0; }
+.f4-ov.shine .f4-glint { animation: f4Glint 2.4s ease-in-out .6s infinite; }
+@keyframes f4Glint { 0% { opacity: 0; transform: translateX(-60px); } 30% { opacity: .85; } 60%, 100% { opacity: 0; transform: translateX(220px); } }
+.f4-ov .f4-sub { margin-top: 16px; min-height: 3.8em; max-width: min(92vw, 600px); text-align: center; font: 600 clamp(15px, 4.2vw, 20px)/1.8 "Hiragino Mincho ProN", "Yu Mincho", serif; text-shadow: 0 2px 4px #000; transition: opacity .4s; }
+.f4-ov .f4-sub.fade { opacity: 0; }
+.f4-ov .f4-aa { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: opacity 1.6s ease .5s; }
+.f4-ov.s2 .f4-aa { opacity: 1; visibility: visible; }
+.f4-ov .f4-aa pre { margin: 0; font: 400 clamp(15px, 4.4vw, 22px)/1.25 "MS PGothic", "ＭＳ Ｐゴシック", "IPAMonaPGothic", "Mona", "Osaka", "Hiragino Sans", sans-serif; color: #fff; text-shadow: 0 0 10px rgba(255, 255, 255, .55); }
+.f4-ov .f4-aa i { font-style: normal; color: #fff6b0; display: inline-block; animation: f4Tw 1.1s ease-in-out infinite alternate; }
+.f4-ov .f4-aa i:nth-of-type(2n) { animation-delay: .45s; }
+.f4-ov .f4-aa i:nth-of-type(3n) { animation-delay: .8s; }
+@keyframes f4Tw { from { opacity: .15; transform: scale(.7); } to { opacity: 1; transform: scale(1.25); } }
+.f4-ov .f4-aa b { font-weight: 400; color: #ffe27a; text-shadow: 0 0 12px rgba(255, 220, 120, .9); }
+/* ===== ドキュメント『筒をつくった男たち』（レンズスタイルカメラ） ===== */
+.ts-ov { position: fixed; inset: 0; z-index: 9000; pointer-events: none; overflow: hidden; color: #fff; background: radial-gradient(ellipse at 50% 40%, #6b4a24, #24170a 75%); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px; animation: dzTxt 90s ease forwards; transition: background 2s ease; }
+.ts-ov.cold { background: radial-gradient(ellipse at 50% 40%, #2c3a4a, #0b1016 75%); }
+.ts-ov .ts-tl { position: absolute; left: max(14px, 4vw); top: max(14px, 4vh); padding: 4px 10px; border-left: 4px solid #e0b25b; background: rgba(0, 0, 0, .45); font: 700 14px/1.5 "Hiragino Mincho ProN", "Yu Mincho", serif; letter-spacing: .1em; opacity: 0; transition: opacity .6s; }
+.ts-ov .ts-tl.on { opacity: 1; }
+.ts-ov .ts-ttl { font: 700 13.5px/1 "Hiragino Mincho ProN", "Yu Mincho", serif; letter-spacing: .3em; color: #e0c58f; margin-bottom: 10px; }
+.ts-ov svg { width: min(70vw, 300px); height: auto; filter: sepia(.6) drop-shadow(0 6px 16px rgba(0, 0, 0, .6)); transition: filter 2s; }
+.ts-ov.cold svg { filter: grayscale(1) brightness(.75); }
+.ts-ov .ts-ph { opacity: 0; transition: opacity 1s; }
+.ts-ov.ph .ts-ph { opacity: 1; }
+.ts-ov .ts-sub { margin-top: 16px; min-height: 5.4em; max-width: min(92vw, 620px); text-align: center; font: 600 clamp(15px, 4.2vw, 21px)/1.75 "Hiragino Mincho ProN", "Yu Mincho", serif; text-shadow: 0 2px 4px #000; transition: opacity .4s; }
+.ts-ov .ts-sub.fade { opacity: 0; }
+.ts-ov .ts-sub small { display: block; font-size: .62em; color: #c9b48c; }
+.ts-ov .ts-end { position: absolute; inset: 0; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; font: 600 clamp(17px, 4.8vw, 28px)/2 "Hiragino Mincho ProN", "Yu Mincho", serif; opacity: 0; visibility: hidden; transition: opacity 1.8s; }
+.ts-ov.fin .ts-end { opacity: 1; visibility: visible; }
+.ts-ov .ts-end small { margin-top: 18px; max-width: min(92vw, 540px); font: 400 14px/1.85 "Hiragino Sans", sans-serif; color: #b9bec6; }
+.ts-ov .ts-end i { margin-top: 10px; font: normal 400 13px/1.5 sans-serif; color: #7d8594; }
+/* ===== 2018年組の人物紹介（ショートイベント4本：EOS R／Z 6・Z 7／S1・S1R／α7 III・α7R III） ===== */
+.hr-ov { position: fixed; inset: 0; z-index: 9000; pointer-events: none; overflow: hidden; color: #fff; background: #0b0d14; font-family: "Hiragino Sans", "Yu Gothic UI", sans-serif; animation: dzTxt 40s ease forwards; }
+.hr-ov .hr-bg { position: absolute; inset: -20%; background: linear-gradient(115deg, transparent 0 38%, var(--c1) 38% 52%, var(--c2) 52% 58%, transparent 58%); opacity: 0; transform: translateX(-60%); transition: transform .7s cubic-bezier(.2, .9, .2, 1), opacity .3s; }
+.hr-ov.s1 .hr-bg, .hr-ov.s2 .hr-bg, .hr-ov.s3 .hr-bg, .hr-ov.s4 .hr-bg { opacity: .9; transform: none; }
+.hr-ov.s3 .hr-bg { filter: grayscale(.7) brightness(.5); }
+.hr-ov .hr-flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+.hr-ov.s1 .hr-flash { animation: hrFlash .5s ease-out; }
+@keyframes hrFlash { 0% { opacity: .9; } 100% { opacity: 0; } }
+.hr-ov .hr-in { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 20px max(18px, 6vw); max-width: 760px; margin: 0 auto; }
+.hr-ov .hr-file { font: 800 13px/1 sans-serif; letter-spacing: .4em; color: var(--c2); }
+.hr-ov .hr-ep { margin-top: 10px; font: 700 clamp(14px, 3.8vw, 19px)/1.3 "Hiragino Mincho ProN", "Yu Mincho", serif; color: #ffe9a8; opacity: 0; transform: translateX(-30px); transition: all .5s ease .25s; }
+.hr-ov .hr-nm { font: 900 clamp(36px, 11vw, 72px)/1.05 "Hiragino Sans", sans-serif; letter-spacing: .02em; text-shadow: 4px 4px 0 var(--c1), 0 0 24px rgba(0, 0, 0, .6); opacity: 0; transform: translateX(60px) skewX(-8deg); transition: all .55s cubic-bezier(.2, .9, .2, 1) .1s; }
+.hr-ov .hr-mk { margin-top: 4px; font: 600 14px/1.4 sans-serif; color: #cfd6e4; opacity: 0; transition: opacity .5s ease .5s; }
+.hr-ov:not(.s0) .hr-ep, .hr-ov:not(.s0) .hr-nm, .hr-ov:not(.s0) .hr-mk { opacity: 1; transform: none; }
+.hr-ov .hr-box { margin-top: 16px; min-height: 9.5em; padding: 10px 12px; border-radius: 8px; background: rgba(11, 13, 20, .62); }
+.hr-ov .hr-p { display: none; }
+.hr-ov.s2 .hr-p2, .hr-ov.s3 .hr-p3, .hr-ov.s4 .hr-p4 { display: block; animation: nexIn .45s ease both; }
+.hr-ov .hr-st { display: grid; grid-template-columns: 6.5em 1fr; gap: 6px 10px; align-items: center; font: 700 14px sans-serif; max-width: 420px; }
+.hr-ov .hr-st i { display: block; height: 10px; border-radius: 0 5px 5px 0; background: linear-gradient(90deg, var(--c1), var(--c2)); transform-origin: left; animation: hrBar 1s cubic-bezier(.2, .9, .2, 1) both; }
+@keyframes hrBar { from { transform: scaleX(0); } }
+.hr-ov .hr-sk { margin-top: 14px; padding: 8px 12px; border-left: 4px solid var(--c2); background: rgba(255, 255, 255, .07); font: 600 14.5px/1.6 sans-serif; max-width: 560px; }
+.hr-ov .hr-sk b { display: block; font-size: 16px; color: #ffe9a8; }
+.hr-ov .hr-wk { display: inline-block; margin-bottom: 10px; padding: 3px 12px; border: 3px solid #ff3b30; color: #ff3b30; font: 900 20px/1.2 sans-serif; letter-spacing: .3em; transform: rotate(-4deg); animation: nexStamp .4s ease both; }
+.hr-ov .hr-wl { font: 700 clamp(13.5px, 3.6vw, 16px)/1.6 sans-serif; color: #ffd0cc; }
+.hr-ov .hr-wl div { animation: nexIn .35s ease both; }
+.hr-ov .hr-wl em, .hr-ov .hr-af em { font-style: normal; color: #fff; background: #b3261e; padding: 0 5px; }
+.hr-ov .hr-af { font: 500 clamp(13.5px, 3.6vw, 16px)/1.75 "Hiragino Mincho ProN", "Yu Mincho", serif; color: #e9edf5; }
+.hr-ov .hr-af div { animation: nexIn .5s ease both; }
+.hr-ov .hr-last { margin-top: 12px; font: 900 clamp(17px, 5vw, 26px)/1.4 "Hiragino Sans", sans-serif; color: #ffe9a8; text-shadow: 0 2px 0 var(--c1); }
+.hr-ov .hr-note { margin-top: 10px; font: 400 13px/1.5 sans-serif; color: #9aa3b5; }
+/* 新しい勢力の頭上の「＼コンニチワ／」（小さく、かわいく、ぴょこっと） */
+.hp-ov .hp-hi { font: 800 14px "Hiragino Maru Gothic ProN", "Hiragino Maru Gothic Pro", "BIZ UDPGothic", "Yu Gothic UI", sans-serif; letter-spacing: .5px; fill: #ff3d87; stroke: #fff6fa; stroke-width: 3.5px; stroke-linejoin: round; paint-order: stroke; text-anchor: middle; transform-box: fill-box; transform-origin: 50% 100%; animation: hpHi 4.6s ease forwards; }
+@keyframes hpHi { 0% { opacity: 0; transform: translateY(6px) scale(.3); } 8% { opacity: 1; transform: translateY(-5px) scale(1.12); } 13% { transform: translateY(0) scale(.95); } 17% { transform: none; } 30% { transform: translateY(-3px) rotate(-3deg); } 42% { transform: none; } 54% { transform: translateY(-3px) rotate(3deg); } 66% { transform: none; } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(-5px); } }
+/* 第二部（2018年）：地図の矢印と α7 III */
+.hp-ov .h2-ar { opacity: 0; transition: opacity .8s ease, transform 1.2s ease; transform-box: fill-box; transform-origin: center; }
+.hp-ov.arm .h2-ar { opacity: 1; }
+.hp-ov.stall .h2-ar { opacity: .45; }
+.hp-ov.back .h2-ar { opacity: 1; transform: scale(1.25); }
+.hp-ov .h2-a3 { opacity: 0; transition: opacity 1s ease; }
+.hp-ov.a3 .h2-a3 { opacity: 1; }
+.hp-ov .h2-a3 circle { animation: tmGlow 1.2s ease-in-out infinite alternate; }
+.hp-ov .h2-l { opacity: 0; transition: opacity 1s ease; }
+.hp-ov.lmt .h2-l { opacity: 1; }
+/* ===== ふたつのM：初代 EOS M と、同じ2012年に番号を捨てた「ライカM」 ===== */
+.tm-ov { position: fixed; inset: 0; z-index: 9000; pointer-events: none; overflow: hidden; background: #111214; color: #eee; animation: dzTxt 30s ease forwards; }
+.tm-ov .tm-ph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; opacity: 0; visibility: hidden; transition: opacity .5s ease; }
+.tm-ov.s1 .tm-p1, .tm-ov.s2 .tm-p2, .tm-ov.s3 .tm-p3 { opacity: 1; visibility: visible; }
+.tm-ov .tm-in { opacity: 0; }
+.tm-ov.s1 .tm-p1 .tm-in, .tm-ov.s2 .tm-p2 .tm-in, .tm-ov.s3 .tm-p3 .tm-in { animation: nexIn .6s ease forwards; }
+.tm-ov .tm-t { font: 600 clamp(15px, 4.2vw, 20px)/1.8 "Hiragino Sans", sans-serif; max-width: min(92vw, 580px); }
+.tm-ov .tm-t b { color: #ffd166; }
+.tm-ov .tm-plates { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin: 18px 0; }
+.tm-ov .tm-plate { min-width: 170px; padding: 14px 18px; border-radius: 8px; font: 900 clamp(26px, 7vw, 42px)/1 "Helvetica Neue", Arial, sans-serif; letter-spacing: .06em; }
+.tm-ov .tm-plate small { display: block; margin-top: 8px; font: 600 13px/1.4 "Hiragino Sans", sans-serif; letter-spacing: 0; opacity: .8; }
+.tm-ov .tm-c { background: #f4f4f4; color: #111; }
+.tm-ov .tm-l { background: #1a1a1a; color: #eee; border: 1px solid #555; font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; }
+.tm-ov .tm-m { color: #e00; text-shadow: 0 0 14px rgba(255,0,0,.55); animation: tmGlow 1.2s ease-in-out infinite alternate; }
+.tm-ov .tm-q { font: 800 clamp(18px, 5vw, 28px)/1.5 "Hiragino Sans", sans-serif; }
+.tm-ov .tm-rumor { margin-top: 8px; font: 600 clamp(15px, 4.2vw, 20px)/1.7 "Hiragino Mincho ProN", "Yu Mincho", serif; color: #cfcfcf; }
+.tm-ov .tm-fin { margin-top: 18px; font: 900 clamp(20px, 5.6vw, 32px)/1.5 "Hiragino Mincho ProN", "Yu Mincho", serif; color: #fff; }
+.tm-ov .tm-both { margin-top: 10px; font-size: 14px; color: #ffd166; }
+.tm-ov .tm-sub { margin-top: 12px; max-width: min(92vw, 540px); font-size: 14px; line-height: 1.85; color: #b9bec6; }
+@keyframes tmGlow { to { text-shadow: 0 0 26px rgba(255,0,0,.9); } }
+/* ===== EOS M：鳴り物入りデビュー → 煮え切らないUI → 文句 → ……が、大ヒット ===== */
+.em-ov { position: fixed; inset: 0; z-index: 9000; pointer-events: none; overflow: hidden; color: #222; background: linear-gradient(170deg, #fff 0%, #f6f1ee 60%, #ecdcd6 100%); animation: dzTxt 38s ease forwards; transition: background .5s ease; }
+.em-ov.s3 { background: #16171b; color: #eee; }
+.em-ov.s4 { background: radial-gradient(circle at 50% 40%, #fff7e6 0%, #ffe2b3 70%); color: #3a2200; }
+.em-ov.s5 { background: #1d1f24; color: #eee; }
+.em-ov .em-ph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; opacity: 0; visibility: hidden; transition: opacity .5s ease; }
+.em-ov.s1 .em-p1, .em-ov.s2 .em-p2, .em-ov.s3 .em-p3, .em-ov.s4 .em-p4, .em-ov.s5 .em-p5 { opacity: 1; visibility: visible; }
+.em-ov .em-in { opacity: 0; }
+.em-ov.s1 .em-p1 .em-in, .em-ov.s2 .em-p2 .em-in, .em-ov.s3 .em-p3 .em-in, .em-ov.s4 .em-p4 .em-in, .em-ov.s5 .em-p5 .em-in { animation: nexIn .6s ease forwards; }
+.em-ov .em-lead { font: 700 clamp(15px, 4.2vw, 20px)/1.6 "Hiragino Sans", sans-serif; }
+.em-ov .em-name { margin: 6px 0 14px; font: 900 clamp(42px, 12vw, 92px)/1 "Helvetica Neue", Arial, sans-serif; letter-spacing: .06em; }
+.em-ov .em-name b { color: #cc0000; }
+.em-ov .em-copy { font: 800 clamp(18px, 5vw, 28px)/1.5 "Hiragino Sans", sans-serif; }
+.em-ov .em-copy b { color: #cc0000; }
+.em-ov .em-txt { margin-top: 10px; font-size: clamp(13.5px, 3.7vw, 17px); line-height: 1.8; max-width: min(92vw, 560px); }
+.em-ov .em-top { position: relative; width: min(80vw, 300px); height: 70px; margin: 16px 0 10px; border-radius: 10px 10px 4px 4px; background: linear-gradient(#e9e9ea, #bfc0c3); box-shadow: 0 10px 20px rgba(0,0,0,.18); }
+.em-ov .em-btn { position: absolute; right: 22%; top: 16px; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(#fafafa, #9a9a9e); box-shadow: inset 0 -2px 3px rgba(0,0,0,.3); }
+.em-ov .em-sw { position: absolute; right: calc(22% - 46px); top: 20px; padding: 3px 7px; border-radius: 12px; font: 800 13px/1 "Hiragino Sans", sans-serif; color: #fff; background: #cc0000; box-shadow: 0 0 0 4px rgba(204,0,0,.25), 0 0 16px rgba(204,0,0,.7); animation: emBlink 1s steps(2) infinite; }
+.em-ov .em-sw small { display: block; font-size: 12px; font-weight: 600; margin-top: 2px; }
+.em-ov .em-menu { margin-top: 8px; font: 600 14px/1.5 ui-monospace, Menlo, monospace; color: #555; text-align: left; }
+.em-ov .em-menu div { padding-left: calc(var(--i) * 16px); }
+.em-ov .em-menu b { color: #cc0000; }
+.em-ov .em-bubs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: min(94vw, 620px); }
+.em-ov .em-bub { background: #fff; color: #222; font: 700 14.5px/1.5 "Hiragino Sans", sans-serif; padding: 9px 13px; border-radius: 16px; box-shadow: 0 6px 14px rgba(0,0,0,.4); opacity: 0; transform: scale(.5) rotate(var(--r)); }
+.em-ov.s3 .em-bub { animation: n1Note .35s cubic-bezier(.2,1.5,.4,1) forwards; }
+.em-ov .em-but { margin-top: 20px; font: 900 clamp(26px, 7vw, 46px)/1.2 "Hiragino Mincho ProN", "Yu Mincho", serif; }
+.em-ov .em-hit { font: 900 clamp(24px, 6.6vw, 44px)/1.3 "Hiragino Sans", sans-serif; color: #cc0000; text-shadow: 0 3px 0 #fff, 0 0 20px rgba(255,180,60,.8); opacity: 0; transform: scale(1.8); }
+.em-ov.s4 .em-hit { animation: nexHit .45s cubic-bezier(.2,1.5,.4,1) .3s forwards; }
+.em-ov .em-rank { margin-top: 10px; font: 700 clamp(13.5px, 3.7vw, 17px)/1.6 "Hiragino Sans", sans-serif; }
+.em-ov .em-rank b { display: inline-block; padding: 1px 8px; margin: 0 4px; border-radius: 4px; background: #cc0000; color: #fff; }
+.em-ov .em-note { margin-top: 8px; font-size: 13.5px; color: #7a5a30; }
+.em-ov .em-fin { margin-top: 18px; font: 900 clamp(20px, 5.6vw, 34px)/1.5 "Hiragino Mincho ProN", "Yu Mincho", serif; color: #fff; }
+.em-ov .em-sub { margin-top: 12px; max-width: min(92vw, 540px); font-size: 14px; line-height: 1.85; color: #b9bec6; }
+@keyframes emBlink { 50% { opacity: .55; } }
+/* ===== PENTAX Q：思いつき → 夢のカメラ登場 → 面白かった。……まぁ、そういうことに ===== */
+.pq-ov { position: fixed; inset: 0; z-index: 9000; pointer-events: none; overflow: hidden; background: #1b1d22; color: #eee; animation: dzTxt 32s ease forwards; }
+.pq-ov .pq-ph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; opacity: 0; visibility: hidden; transition: opacity .6s ease, background .6s ease; }
+.pq-ov.s1 .pq-p1, .pq-ov.s2 .pq-p2, .pq-ov.s3 .pq-p3 { opacity: 1; visibility: visible; }
+.pq-ov .pq-idea { font: 700 clamp(18px, 5vw, 28px)/1.6 "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif; color: #fff; opacity: 0; }
+.pq-ov .pq-idea2 { margin-top: 14px; font: 900 clamp(22px, 6.4vw, 40px)/1.4 "Hiragino Sans", sans-serif; color: #ffe066; text-shadow: 0 0 16px rgba(255,220,80,.6); opacity: 0; transform: scale(1.5); }
+.pq-ov.s1 .pq-idea { animation: nexIn .6s ease .3s forwards; }
+.pq-ov.s1 .pq-idea2 { animation: nexHit .45s cubic-bezier(.2,1.5,.4,1) 2.3s forwards; }
+.pq-ov .pq-p2 { background: radial-gradient(circle at 50% 40%, #fff 0, #fdf3e7 55%, #f3dcc4 100%); color: #222; }
+.pq-ov .pq-cam { position: relative; width: 120px; height: 66px; border-radius: 10px; background: linear-gradient(#e8473c, #b3261d); box-shadow: 0 10px 20px rgba(0,0,0,.25); opacity: 0; }
+.pq-ov .pq-cam::after { content: ''; position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px; border-radius: 50%; background: radial-gradient(circle, #3a5e8c 0 25%, #111 28% 62%, #999 64% 70%, #222 72%); }
+.pq-ov.s2 .pq-cam { animation: nexIn .6s ease .2s forwards; }
+.pq-ov .pq-lenses { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 4px; max-width: min(92vw, 460px); }
+.pq-ov .pq-l { width: 44px; text-align: center; font: 800 13px/1 ui-monospace, Menlo, monospace; color: #444; opacity: 0; }
+.pq-ov .pq-l i { display: block; width: 34px; height: 34px; margin: 0 auto 4px; border-radius: 50%; background: radial-gradient(circle, #345 0 30%, #111 33% 60%, var(--c) 62%); box-shadow: 0 3px 6px rgba(0,0,0,.25); }
+.pq-ov.s2 .pq-l { animation: pqPop .35s cubic-bezier(.2,1.6,.4,1) forwards; }
+.pq-ov.s3 .pq-l { opacity: 1; animation: pqFall .9s ease-in forwards; }
+.pq-ov .pq-copy { margin-top: 10px; font: 500 clamp(14px, 3.8vw, 18px)/1.7 "Hiragino Sans", sans-serif; opacity: 0; }
+.pq-ov .pq-name { margin-top: 8px; font: 900 clamp(34px, 10vw, 66px)/1 "Helvetica Neue", Arial, sans-serif; letter-spacing: .04em; opacity: 0; transform: scale(1.5); }
+.pq-ov .pq-name b { color: #d7261e; }
+.pq-ov .pq-fact { margin-top: 10px; font-size: 13px; line-height: 1.7; color: #777; opacity: 0; }
+.pq-ov.s2 .pq-copy { animation: nexIn .6s ease 2.4s forwards; }
+.pq-ov.s2 .pq-name { animation: nexHit .45s cubic-bezier(.2,1.5,.4,1) 3.3s forwards; }
+.pq-ov.s2 .pq-fact { animation: nexIn .6s ease 4s forwards; }
+.pq-ov .pq-p3 { background: #101114; }
+.pq-ov .pq-drop { position: absolute; top: 18%; left: 0; right: 0; display: flex; justify-content: center; gap: 8px; }
+.pq-ov .pq-say { font: 600 clamp(17px, 4.8vw, 26px)/1.7 "Hiragino Mincho ProN", "Yu Mincho", serif; color: #e8e8e8; opacity: 0; margin: 4px 0; }
+.pq-ov.s3 .pq-say { animation: nexIn .9s ease forwards; }
+.pq-ov .pq-say.last { color: #9aa0a8; font-size: clamp(15px, 4.2vw, 22px); }
+.pq-ov .pq-sub { margin-top: 16px; max-width: min(92vw, 540px); font-size: 14px; line-height: 1.85; color: #b0b5bd; opacity: 0; }
+.pq-ov.s3 .pq-sub { animation: nexIn .8s ease forwards; }
+.pq-ov .pq-but { font: 600 clamp(15px, 4.2vw, 21px)/1.7 "Hiragino Mincho ProN", "Yu Mincho", serif; color: #e8e8e8; opacity: 0; }
+.pq-ov.s3 .pq-but { animation: nexIn .8s ease .6s forwards; }
+.pq-ov .pq-facts { display: grid; gap: 6px; margin: 12px 0 6px; width: min(92vw, 540px); text-align: left; }
+.pq-ov .pq-f { font-size: 14px; line-height: 1.6; color: #d6d9de; background: rgba(255,255,255,.06); border-left: 3px solid #d7261e; padding: 5px 9px; opacity: 0; }
+.pq-ov .pq-f b { color: #ff8a80; margin-right: 6px; font-family: ui-monospace, Menlo, monospace; }
+.pq-ov.s3 .pq-f { animation: nexIn .5s ease forwards; }
+.pq-ov .pq-tele { margin-top: 8px; font: 700 clamp(14px, 3.9vw, 18px)/1.6 "Hiragino Sans", sans-serif; color: #ffe066; opacity: 0; }
+.pq-ov.s3 .pq-tele { animation: nexIn .7s ease forwards; }
+@keyframes pqPop { from { opacity: 0; transform: translateY(16px) scale(.5); } to { opacity: 1; transform: none; } }
+@keyframes pqFall { to { opacity: 0; transform: translateY(70vh) rotate(160deg); } }
+/* ===== Nikon 1：開発者インタビュー（想像）→ ユーザーの声 → 年表で答え合わせ ===== */
+.n1-ov { position: fixed; inset: 0; z-index: 9000; pointer-events: none; overflow: hidden; background: #15171b; color: #eee; animation: dzTxt 32s ease forwards; }
+.n1-ov .n1-ph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; opacity: 0; visibility: hidden; transition: opacity .5s ease; }
+.n1-ov.s1 .n1-p1, .n1-ov.s2 .n1-p2, .n1-ov.s3 .n1-p3, .n1-ov.s4 .n1-p4 { opacity: 1; visibility: visible; }
+.n1-ov .n1-in { opacity: 0; }
+.n1-ov.s1 .n1-p1 .n1-in, .n1-ov.s2 .n1-p2 .n1-in, .n1-ov.s3 .n1-p3 .n1-in, .n1-ov.s4 .n1-p4 .n1-in { animation: nexIn .6s ease forwards; }
+.n1-ov .n1-lead { font: 700 clamp(16px, 4.4vw, 22px)/1.6 "Hiragino Sans", sans-serif; margin-bottom: 14px; }
+.n1-ov .n1-lead b { color: #ffd400; }
+.n1-ov .n1-mag { width: min(92vw, 500px); background: #f7f5f0; color: #222; border-radius: 4px; padding: 16px 20px 12px; text-align: left; box-shadow: 0 16px 40px rgba(0,0,0,.5); }
+.n1-ov .n1-kick { font: 700 13px/1 "Hiragino Sans", sans-serif; letter-spacing: .2em; color: #b8860b; }
+.n1-ov .n1-ttl { margin: 6px 0 4px; font: 800 clamp(18px, 5vw, 26px)/1.3 "Hiragino Mincho ProN", "Yu Mincho", serif; }
+.n1-ov .n1-q { font: 600 clamp(15px, 4vw, 19px)/1.6 "Hiragino Mincho ProN", "Yu Mincho", serif; margin-top: 8px; }
+.n1-ov .n1-cap { margin-top: 10px; font-size: 13px; color: #999; }
+.n1-ov .n1-open { font: 600 clamp(15px, 4vw, 19px)/1.6 "Hiragino Sans", sans-serif; color: #cfd3da; }
+.n1-ov .n1-pt { margin-top: 8px; font: 700 clamp(15px, 4.2vw, 20px)/1.6 "Hiragino Sans", sans-serif; max-width: min(92vw, 560px); }
+.n1-ov .n1-pt b { color: #ffd400; }
+.n1-ov .n1-honest { margin-top: 18px; font-size: 14px; color: #aaa; }
+.n1-ov .n1-stamps { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 18px; }
+.n1-ov .n1-stamp { font: 900 clamp(15px, 4.2vw, 22px)/1.3 "Hiragino Sans", sans-serif; color: #ff4b4b; border: 3px solid #ff4b4b; border-radius: 6px; padding: 6px 12px; opacity: 0; transform: rotate(var(--r)) scale(2.4); }
+.n1-ov.s2 .n1-stamp { animation: n1Stamp .3s cubic-bezier(.2,1.6,.4,1) forwards; }
+.n1-ov .n1-notes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: min(94vw, 600px); }
+.n1-ov .n1-note { background: #fff59a; color: #333; font: 700 14px/1.5 "Hiragino Sans", sans-serif; padding: 12px 14px; width: 210px; box-shadow: 0 6px 14px rgba(0,0,0,.4); opacity: 0; transform: scale(.6) rotate(var(--r)); }
+.n1-ov.s3 .n1-note { animation: n1Note .35s cubic-bezier(.2,1.5,.4,1) forwards; }
+.n1-ov .n1-note small { display: block; font-weight: 400; font-size: 13px; color: #777; margin-top: 3px; }
+.n1-ov .n1-early { margin-top: 22px; font: 800 clamp(16px, 4.6vw, 24px)/1.6 "Hiragino Sans", sans-serif; }
+.n1-ov .n1-early b { display: block; font-size: 1.6em; color: #fff; text-shadow: 0 0 16px rgba(255,200,0,.6); }
+.n1-ov .n1-now { font: 800 clamp(18px, 5vw, 28px)/1.6 "Hiragino Sans", sans-serif; }
+.n1-ov .n1-res { margin-top: 12px; font-size: clamp(13.5px, 3.6vw, 16px); line-height: 1.9; color: #d8d8d8; max-width: min(92vw, 560px); }
+.n1-ov .n1-res b { color: #ffd400; }
+.n1-ov .n1-fin { margin-top: 20px; font: 900 clamp(20px, 5.6vw, 34px)/1.5 "Hiragino Mincho ProN", "Yu Mincho", serif; color: #fff; text-shadow: 0 0 18px rgba(255,200,0,.45); }
+.n1-ov .n1-sub { margin-top: 12px; max-width: min(92vw, 540px); font-size: 14px; line-height: 1.85; color: #b9bec6; }
+@keyframes n1Note { to { opacity: 1; transform: scale(1) rotate(var(--r)); } }
+@keyframes n1Stamp { to { opacity: 1; transform: rotate(var(--r)) scale(1); } }
+/* ===== NEX：まぶしい広告 → 第二のαショックが襲う → COMING SOON ===== */
+.nex-ov { position: fixed; inset: 0; z-index: 9000; pointer-events: none; overflow: hidden; color: #111; background: linear-gradient(160deg, #ffffff 0%, #eef1f5 55%, #d9dee6 100%); animation: dzTxt 36s ease forwards; transition: background .5s ease; }
+.nex-ov.s3 { background: #0a0a0c; }
+.nex-ov.s4 { background: radial-gradient(circle at 50% 45%, #3a2a14 0%, #120c06 70%); }
+.nex-ov .nx-ph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; opacity: 0; visibility: hidden; transition: opacity .5s ease; }
+.nex-ov.s1 .nx-p1, .nex-ov.s2 .nx-p2, .nex-ov.s3 .nx-p3, .nex-ov.s4 .nx-p4 { opacity: 1; visibility: visible; }
+.nex-ov .nx-in { opacity: 0; }
+.nex-ov.s1 .nx-p1 .nx-in, .nex-ov.s2 .nx-p2 .nx-in, .nex-ov.s3 .nx-p3 .nx-in, .nex-ov.s4 .nx-p4 .nx-in { animation: nexIn .6s ease forwards; }
+.nex-ov .nx-kick { font: 700 13px/1 "Hiragino Sans", sans-serif; letter-spacing: .18em; color: #6a7280; margin-bottom: 10px; }
+.nex-ov .nex-logo { font: 200 clamp(46px, 13vw, 104px)/1 "Helvetica Neue", Arial, sans-serif; letter-spacing: .32em; margin-right: -.32em; color: #111; }
+.nex-ov .nex-cam { display: block; width: min(72vw, 280px); height: auto; margin: 14px 0 0; overflow: visible; filter: drop-shadow(0 14px 16px rgba(0,0,0,.28)); }
+.nex-ov .nex-thin { margin-top: 30px; font: 600 13px/1 ui-monospace, Menlo, monospace; color: #6a7280; letter-spacing: .1em; }
+.nex-ov .nx-copy { margin-top: 8px; font: 700 clamp(15px, 4.2vw, 21px)/1.5 "Hiragino Sans", sans-serif; letter-spacing: .04em; }
+.nex-ov .nex-sure { margin-top: 12px; font: 900 clamp(20px, 5.6vw, 32px)/1.3 "Hiragino Sans", sans-serif; }
+.nex-ov .nx-eh { font: 600 clamp(15px, 4.2vw, 20px)/1.7 "Hiragino Sans", sans-serif; color: #444; }
+.nex-ov .nx-big { margin-top: 10px; font: 900 clamp(22px, 6.4vw, 38px)/1.3 "Hiragino Sans", sans-serif; }
+.nex-ov .nx-app { margin-top: 16px; font: 700 clamp(14px, 3.9vw, 19px)/1.6 "Hiragino Sans", sans-serif; max-width: min(92vw, 560px); }
+.nex-ov .nx-note { margin-top: 8px; font-size: 13.5px; color: #6a7280; }
+.nex-ov .nx-p3 { color: #eee; }
+.nex-ov .nx-dec { font: 600 clamp(15px, 4.2vw, 20px)/1.8 "Hiragino Mincho ProN", "Yu Mincho", serif; color: #dcdcdc; }
+.nex-ov .nx-quote { margin-top: 12px; font: 800 clamp(16px, 4.6vw, 24px)/1.6 "Hiragino Mincho ProN", "Yu Mincho", serif; color: #fff; }
+.nex-ov .nx-eh2 { margin-top: 8px; font: 700 clamp(15px, 4vw, 20px)/1.6 "Hiragino Sans", sans-serif; color: #aab; }
+.nex-ov .nex-hit { margin-top: 14px; font: 900 clamp(26px, 7.6vw, 60px)/1.2 "Hiragino Sans", sans-serif; color: #fff; text-shadow: 0 0 22px rgba(255,40,40,.85), 4px 4px 0 #b00; opacity: 0; transform: scale(2); }
+.nex-ov .nex-hit b { color: #ff3b3b; text-shadow: 0 0 18px rgba(255,60,60,.9), 3px 3px 0 #500; }
+.nex-ov .nex-soon { margin-top: 14px; font: 900 clamp(20px, 5.6vw, 36px)/1 Impact, "Arial Black", sans-serif; letter-spacing: .12em; color: #ffd400; border: 4px solid #ffd400; padding: 6px 14px; transform: rotate(-8deg) scale(3); opacity: 0; }
+.nex-ov.s3 .nex-hit { animation: nexHit .45s cubic-bezier(.2,1.5,.4,1) 5.2s forwards; }
+.nex-ov.s3 .nex-soon { animation: nexStamp .35s cubic-bezier(.2,1.6,.4,1) 6.4s forwards; }
+.nex-ov .nx-gone { margin-top: 24px; font-size: 14px; color: #9aa0a8; }
+.nex-ov .nx-p4 { color: #fff3dc; }
+.nex-ov .nx-forget { font: 600 clamp(15px, 4.2vw, 20px)/1.7 "Hiragino Mincho ProN", "Yu Mincho", serif; }
+.nex-ov .nx-thanks { margin-top: 12px; font: 900 clamp(20px, 5.6vw, 34px)/1.5 "Hiragino Sans", sans-serif; color: #fff; text-shadow: 0 0 18px rgba(255,190,80,.6); max-width: min(94vw, 640px); }
+.nex-ov .nx-clap { margin-top: 14px; font-size: 14px; color: #cdb894; }
+.nex-ov .nex-sub { margin-top: 12px; max-width: min(92vw, 540px); font-size: 14px; line-height: 1.85; color: #d9ccb4; }
+@keyframes nexIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes nexHit { to { opacity: 1; transform: scale(1); } }
+@keyframes nexStamp { to { opacity: 1; transform: rotate(-8deg) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .nex-ov.dark .nex-hit, .nex-ov.dark .nex-soon { animation-duration: .01s; } }
+/* ===== CCD is GOD：CCD機が3台そろうと、白塗りの軍団が砂丘から湧いて叫ぶ ===== */
+.cg-ov { position: fixed; inset: 0; z-index: 9000; pointer-events: none; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; padding: 20px 10px 28px;
+  background: linear-gradient(#2a0d04 0%, #7a2a08 38%, #d0661c 62%, #e8a24a 63%, #b8641f 100%); animation: dzTxt 10.4s ease forwards; }
+.cg-ov .cg-dust { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 80%, rgba(255,200,120,.35), transparent 60%); animation: cgDust 1.4s ease-in-out infinite alternate; }
+.cg-ov .cg-title { position: absolute; top: 9%; left: 0; right: 0; font: 900 clamp(44px, 12vw, 104px)/1 Impact, "Arial Black", sans-serif; letter-spacing: .04em;
+  background: linear-gradient(#ffffff 0%, #c9d2dc 38%, #5c6670 52%, #e9eef3 70%, #8d98a3 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 4px 0 #2a0d04) drop-shadow(0 0 18px rgba(255,140,30,.8)); opacity: 0; transform: scale(2.2); animation: cgPop .5s cubic-bezier(.2,1.5,.4,1) 4.6s forwards, cgShake .09s steps(2) 5.1s 10; }
+.cg-ov .cg-fire { position: absolute; top: calc(9% + clamp(48px, 13vw, 112px)); left: 0; right: 0; font: 800 clamp(13px, 3.4vw, 18px)/1.5 "Hiragino Sans", sans-serif; color: #ffe2b0; text-shadow: 0 2px 0 #2a0d04; opacity: 0; animation: dzTxt 4s ease 5.6s forwards; }
+.cg-ov .cg-army { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 0; width: min(100vw, 760px); }
+.cg-ov .cg-boy { position: relative; width: 11%; max-width: 78px; transform: translateY(120%); animation: cgRise .5s cubic-bezier(.2,1.3,.4,1) forwards, cgPump .42s ease-in-out infinite alternate; }
+.cg-ov .cg-boy svg { width: 100%; display: block; overflow: visible; }
+.cg-ov .cg-yell { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); font: 900 clamp(13px, 2.6vw, 16px)/1 Impact, "Arial Black", sans-serif; color: #fff; text-shadow: 0 0 6px #ff7a1a, 0 2px 0 #2a0d04; white-space: nowrap; opacity: 0; animation: cgYell .42s ease-out infinite; }
+.cg-ov .cg-sub { position: absolute; top: calc(9% + clamp(48px, 13vw, 112px) + 40px); left: 0; right: 0; margin: 0 auto; max-width: min(92vw, 540px); font-size: 14.5px; line-height: 1.9; color: #fff3e0; text-shadow: 0 1px 2px #000; background: rgba(30,10,2,.55); border-radius: 8px; padding: 6px 12px; opacity: 0; animation: dzTxt 3.6s ease 6.6s forwards; }
+@keyframes cgRise { to { transform: translateY(0); } }
+@keyframes cgPump { from { margin-bottom: 0; } to { margin-bottom: 7px; } }
+@keyframes cgYell { 0% { opacity: 0; transform: translate(-50%, 6px) scale(.8); } 30% { opacity: 1; transform: translate(-50%, -4px) scale(1.1); } 100% { opacity: 0; transform: translate(-50%, -16px) scale(1); } }
+@keyframes cgPop { to { opacity: 1; transform: scale(1); } }
+@keyframes cgShake { 0% { translate: -3px 2px; } 100% { translate: 3px -2px; } }
+@keyframes cgDust { to { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .cg-ov .cg-boy { animation: cgRise .01s forwards; } .cg-ov .cg-yell { animation: none; opacity: 1; } .cg-ov .cg-title { animation: cgPop .01s 4.6s forwards; } }
 /* ===== Foveon：3層センサーを拡大 → FFF きぼんぬ ===== */
 .fv-ov { position: fixed; inset: 0; z-index: 9000; pointer-events: none; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px;
   background: radial-gradient(circle at 50% 40%, rgba(16,18,34,.94), rgba(0,0,0,.97)); animation: dzTxt 7.8s ease forwards; }
-.fv-ov .fv-zoom { position: absolute; left: 14px; top: 14px; font: 700 12px/1.4 ui-monospace, Menlo, monospace; color: #9fb4d8; letter-spacing: .08em; text-align: left; opacity: 0; animation: dzTxt 3s ease .2s forwards; }
+.fv-ov .fv-zoom { position: absolute; left: 14px; top: 14px; font: 700 13.5px/1.4 ui-monospace, Menlo, monospace; color: #9fb4d8; letter-spacing: .08em; text-align: left; opacity: 0; animation: dzTxt 3s ease .2s forwards; }
 .fv-ov .fv-zoom b { color: #fff; font-size: 15px; }
 .fv-ov svg.fv-chip { width: min(78vw, 360px); overflow: visible; transform: scale(.22); animation: fvZoom 1.3s cubic-bezier(.5,0,.2,1) .3s forwards; }
 .fv-ov .fv-pkg { animation: fvFade .6s ease 1.5s forwards; }
@@ -292,12 +603,12 @@
 .fv-ov .fv-lr { transform: translateY(12px); animation: fvR .8s cubic-bezier(.3,1.4,.5,1) 1.7s forwards; }
 .fv-ov .fv-ray { stroke-dasharray: 300; stroke-dashoffset: 300; animation: fvRay .45s ease-in forwards; }
 .fv-ov .fv-hit { opacity: 0; transform-box: fill-box; transform-origin: center; animation: fvHit .5s ease-out forwards; }
-.fv-ov .fv-tag { opacity: 0; animation: fvFadeIn .4s ease forwards; font: 800 13px/1 "Helvetica Neue", Arial, sans-serif; }
+.fv-ov .fv-tag { opacity: 0; animation: fvFadeIn .4s ease forwards; font: 800 14px/1 "Helvetica Neue", Arial, sans-serif; }
 .fv-ov .fv-q { position: relative; margin-top: 6px; font-size: clamp(16px, 3.8vw, 24px); font-weight: 900; color: #e8eeff; opacity: 0; animation: dzTxt 4.6s ease 3.2s forwards; }
 .fv-ov .fv-fff { position: relative; margin-top: 10px; font: 900 clamp(38px, 10vw, 84px)/1 Impact, "Arial Black", sans-serif; color: #fff; letter-spacing: .02em;
   text-shadow: -4px 0 0 rgba(255,50,60,.85), 4px 0 0 rgba(60,110,255,.85), 0 3px 0 rgba(40,220,110,.75); opacity: 0; transform: scale(2.4); animation: fvPop .55s cubic-bezier(.2,1.5,.4,1) 4.1s forwards, fvJit .12s steps(2) 4.7s 6; }
-.fv-ov .fv-note { position: relative; margin-top: 8px; font-size: 12px; color: #aab8d8; opacity: 0; animation: dzTxt 3.4s ease 4.6s forwards; }
-.fv-ov .fv-sub { position: relative; max-width: min(92vw, 540px); margin-top: 12px; font-size: 13.5px; line-height: 1.9; color: #d8def0; opacity: 0; animation: dzTxt 3s ease 5.2s forwards; }
+.fv-ov .fv-note { position: relative; margin-top: 8px; font-size: 13.5px; color: #aab8d8; opacity: 0; animation: dzTxt 3.4s ease 4.6s forwards; }
+.fv-ov .fv-sub { position: relative; max-width: min(92vw, 540px); margin-top: 12px; font-size: 14.5px; line-height: 1.9; color: #d8def0; opacity: 0; animation: dzTxt 3s ease 5.2s forwards; }
 @keyframes fvZoom { 0% { transform: scale(.22); } 100% { transform: scale(1); } }
 @keyframes fvFade { to { opacity: 0; } }
 @keyframes fvFadeIn { to { opacity: 1; } }
@@ -318,8 +629,8 @@
 .ks-ov .ks-g1 { left: 6%; top: 14%; transform: rotate(-14deg); animation: ksPop .5s ease .35s forwards; }
 .ks-ov .ks-g2 { right: 6%; top: 22%; transform: rotate(12deg); animation: ksPop .6s ease .8s forwards; }
 .ks-ov .ks-q { position: relative; margin-top: 18px; font-size: clamp(22px, 5.4vw, 38px); font-weight: 900; color: #ffe1ea; text-shadow: 0 0 14px #ff1e4b; opacity: 0; animation: dzTxt 5.5s ease 1.4s forwards; }
-.ks-ov .ks-note { position: relative; margin-top: 6px; font-size: 12px; color: #ffb3c4; opacity: 0; animation: dzTxt 5s ease 1.9s forwards; }
-.ks-ov .ks-sub { position: relative; max-width: min(92vw, 540px); margin-top: 14px; font-size: 13.5px; line-height: 1.9; color: #f3d9df; opacity: 0; animation: dzTxt 4.6s ease 2.7s forwards; }
+.ks-ov .ks-note { position: relative; margin-top: 6px; font-size: 13.5px; color: #ffb3c4; opacity: 0; animation: dzTxt 5s ease 1.9s forwards; }
+.ks-ov .ks-sub { position: relative; max-width: min(92vw, 540px); margin-top: 14px; font-size: 14.5px; line-height: 1.9; color: #f3d9df; opacity: 0; animation: dzTxt 4.6s ease 2.7s forwards; }
 /* ===== 撒き餌イベント：沼にレンズがばらまかれ、カメラがパクんと咥えていく ===== */
 .mk-ov { position: fixed; inset: 0; z-index: 9000; pointer-events: none; overflow: hidden; text-align: center;
   background: linear-gradient(180deg, rgba(8,20,24,.94) 0%, rgba(10,32,30,.96) 58%, rgba(14,46,34,.98) 100%); animation: dzTxt 7.4s ease forwards; }
@@ -327,7 +638,7 @@
   border-top: 2px solid rgba(140,220,170,.35); }
 .mk-ov .mk-pond::before { content: ''; position: absolute; left: -10%; right: -10%; top: -8px; height: 16px; border-radius: 50%; border-top: 2px solid rgba(170,240,200,.3); animation: mkWave 2.4s ease-in-out infinite alternate; }
 .mk-ov .mk-l { position: absolute; width: clamp(38px, 9vw, 64px); transform: translate(-50%, -70vh) rotate(-200deg); animation: mkDrop .75s cubic-bezier(.4,0,.7,1.3) forwards; }
-.mk-ov .mk-l small { display: block; font: 700 9px/1.2 sans-serif; color: #cfe; margin-top: 2px; }
+.mk-ov .mk-l small { display: block; font: 700 12px/1.2 sans-serif; color: #cfe; margin-top: 2px; }
 .mk-ov .mk-rip { position: absolute; width: clamp(60px, 14vw, 110px); height: 18px; margin-left: calc(clamp(60px, 14vw, 110px) / -2); border: 2px solid rgba(180,250,210,.6); border-radius: 50%; opacity: 0; animation: mkRip 1.2s ease-out forwards; }
 .mk-ov .mk-eat { animation: mkDrop .75s cubic-bezier(.4,0,.7,1.3) forwards, mkGone .15s ease 2.62s forwards; }
 .mk-ov .mk-cam { position: absolute; left: 50%; bottom: 17%; width: clamp(130px, 30vw, 220px); transform: translateX(-260%); animation: mkCamIn .9s cubic-bezier(.3,1.3,.5,1) 1.55s forwards, mkCamOut .9s ease-in 3.05s forwards; }
@@ -335,9 +646,9 @@
 .mk-ov .mk-paku { position: absolute; left: 50%; bottom: 40%; transform: translateX(-50%) scale(.2); font: 900 clamp(34px, 9vw, 72px)/1 "Arial Black", sans-serif; color: #fff; opacity: 0;
   text-shadow: 0 0 18px rgba(255,120,170,.9), 3px 3px 0 #e0457b; animation: mkPaku .9s cubic-bezier(.2,1.8,.4,1) 2.6s forwards; }
 .mk-ov .mk-title { position: absolute; left: 50%; top: 9%; transform: translateX(-50%) scale(.6); width: min(92vw, 560px); opacity: 0; animation: mkTitle .6s cubic-bezier(.2,1.6,.4,1) 3.5s forwards; }
-.mk-ov .mk-rib { display: inline-block; font-size: 12px; letter-spacing: .3em; color: #3a2400; background: linear-gradient(90deg, #f6d36b, #fff1b8, #f6d36b); padding: 3px 14px; border-radius: 3px; }
+.mk-ov .mk-rib { display: inline-block; font-size: 13.5px; letter-spacing: .3em; color: #3a2400; background: linear-gradient(90deg, #f6d36b, #fff1b8, #f6d36b); padding: 3px 14px; border-radius: 3px; }
 .mk-ov .mk-name { margin-top: 10px; font-size: clamp(22px, 5.6vw, 40px); font-weight: 900; color: #ffd1e3; text-shadow: 0 0 16px rgba(255,90,150,.8), 0 2px 0 #7a1840; }
-.mk-ov .mk-sub { margin: 12px auto 0; max-width: min(92vw, 520px); font-size: 13px; line-height: 1.85; color: #e8fff2; opacity: 0; animation: dzTxt 1s ease 4.1s forwards; }
+.mk-ov .mk-sub { margin: 12px auto 0; max-width: min(92vw, 520px); font-size: 14px; line-height: 1.85; color: #e8fff2; opacity: 0; animation: dzTxt 1s ease 4.1s forwards; }
 .mk-ov .mk-heart { position: absolute; font-size: 22px; opacity: 0; animation: mkHeart 2.2s ease-out forwards; }
 @keyframes mkDrop { to { transform: translate(-50%, 0) rotate(0); } }
 @keyframes mkRip { 0% { opacity: .9; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.4); } }
@@ -369,7 +680,7 @@
 .gr-ov .gr-frame i:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; }
 .gr-ov .gr-frame i:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; }
 .gr-ov .gr-frame b { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px; border: 2px solid rgba(255,255,255,.6); }
-.gr-ov .gr-frame span { position: absolute; left: 0; bottom: -26px; font: 700 12px/1 ui-monospace, monospace; letter-spacing: .15em; color: rgba(255,255,255,.7); }
+.gr-ov .gr-frame span { position: absolute; left: 0; bottom: -26px; font: 700 13.5px/1 ui-monospace, monospace; letter-spacing: .15em; color: rgba(255,255,255,.7); }
 .gr-ov .gr-flash { position: absolute; inset: 0; background: #fff; opacity: 0; animation: grFlash .5s ease .15s; }
 .gr-ov .gr-l { position: relative; opacity: 0; font-weight: 800; letter-spacing: .08em; animation: dzTxt 7s ease forwards; }
 .gr-ov .gr-l1 { font-size: clamp(16px, 3.4vw, 24px); animation-delay: .7s; }
@@ -377,8 +688,8 @@
 .gr-ov .gr-l3 { font-size: clamp(15px, 3.2vw, 22px); animation-delay: 3.1s; }
 .gr-ov .gr-badge { position: relative; margin-top: 26px; opacity: 0; animation: grStamp .55s cubic-bezier(.2,1.6,.4,1) 4.5s forwards; }
 .gr-ov .gr-badge b { display: inline-block; padding: 6px 22px 8px; border: 3px solid #f2f2f2; font: 900 clamp(34px, 8vw, 64px)/1 "Helvetica Neue", Arial, sans-serif; letter-spacing: .06em; }
-.gr-ov .gr-badge small { display: block; margin-top: 8px; font-size: 13px; letter-spacing: .3em; opacity: .8; }
-.gr-ov .gr-sub { position: relative; max-width: min(92vw, 560px); margin-top: 16px; font-size: 13.5px; line-height: 1.9; opacity: 0; animation: dzTxt 4s ease 5.4s forwards; }
+.gr-ov .gr-badge small { display: block; margin-top: 8px; font-size: 14px; letter-spacing: .3em; opacity: .8; }
+.gr-ov .gr-sub { position: relative; max-width: min(92vw, 560px); margin-top: 16px; font-size: 14.5px; line-height: 1.9; opacity: 0; animation: dzTxt 4s ease 5.4s forwards; }
 @keyframes grGrain { 0% { transform: translate(0, 0); } 50% { transform: translate(-3%, 2%); } 100% { transform: translate(2%, -3%); } }
 @keyframes grFrame { 0% { opacity: 0; transform: scale(1.06); } 4% { opacity: 1; transform: none; } 88% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes grFlash { 0% { opacity: 0; } 20% { opacity: .9; } 100% { opacity: 0; } }
@@ -389,13 +700,13 @@
 .at-ov .at-stack { display: flex; flex-direction: column-reverse; align-items: center; }
 .at-ov .at-body { width: 170px; height: 70px; border-radius: 10px 10px 6px 6px; background: linear-gradient(180deg, #3a3a40, #16161a); border: 2px solid #55555e;
   display: flex; align-items: center; justify-content: center; color: #d8d8e0; font: 800 12px system-ui, sans-serif; letter-spacing: .08em; }
-.at-ov .at-ring { width: 120px; border-radius: 4px; margin-bottom: 2px; display: flex; align-items: center; justify-content: center; color: #111; font: 800 10px ui-monospace, Consolas, monospace;
+.at-ov .at-ring { width: 120px; border-radius: 4px; margin-bottom: 2px; display: flex; align-items: center; justify-content: center; color: #111; font: 800 12.5px ui-monospace, Consolas, monospace;
   background: linear-gradient(90deg, #6f737c, #e9ecf2 30%, #9a9fa8 55%, #eef1f6 75%, #6f737c); box-shadow: 0 2px 0 rgba(0,0,0,.5); animation: atDrop .45s cubic-bezier(.4,1.6,.5,1) both; }
 .at-ov .at-lens { width: 104px; height: 64px; border-radius: 8px 8px 4px 4px; background: linear-gradient(180deg, #1d1d20, #3b3b42); border: 2px solid #55555e; margin-bottom: 2px;
   display: flex; align-items: center; justify-content: center; color: #e9dcb4; font: 800 11px system-ui, sans-serif; animation: atDrop .5s cubic-bezier(.4,1.6,.5,1) both; }
 .at-ov .at-side { max-width: min(92vw, 420px); color: #ece6d8; }
 .at-ov .at-title { font-family: "Noto Serif JP", serif; font-weight: 900; font-size: clamp(26px, 5.6vw, 44px); letter-spacing: .1em; color: #fff; opacity: 0; animation: dzTxt 6s ease 1.2s forwards; }
-.at-ov .at-list { margin-top: 10px; font: 700 13px/1.7 ui-monospace, Consolas, monospace; color: #cfd6e2; opacity: 0; animation: dzTxt 6s ease 1.5s forwards; }
+.at-ov .at-list { margin-top: 10px; font: 700 14px/1.7 ui-monospace, Consolas, monospace; color: #cfd6e2; opacity: 0; animation: dzTxt 6s ease 1.5s forwards; }
 .at-ov .at-sum { margin-top: 6px; font-weight: 900; color: #ffd36a; font-size: 18px; opacity: 0; animation: dzTxt 5.6s ease 2s forwards; }
 .at-ov .at-sub { margin-top: 12px; font-size: 14px; line-height: 1.8; opacity: 0; animation: dzTxt 5.2s ease 2.6s forwards; }
 @keyframes atDrop { 0% { transform: translateY(-70vh) } 100% { transform: none } }
@@ -404,13 +715,13 @@
 .nf-ov { position: fixed; left: 50%; top: 50%; z-index: 9100; pointer-events: none; transform: translate(-50%, -50%); width: min(92vw, 560px);
   padding: 18px 22px 20px; border-radius: 14px; background: #fffdf5; color: #1a1a1a; box-shadow: 0 0 0 6px #d01f28, 0 20px 60px rgba(0,0,0,.6);
   text-align: center; animation: nfIn .45s cubic-bezier(.2,1.7,.4,1) both, nfOut .4s ease 4.6s forwards; }
-.nf-ov .nf-tag { display: inline-block; padding: 2px 12px; border-radius: 4px; background: #d01f28; color: #fff; font-weight: 900; letter-spacing: .3em; font-size: 13px; }
+.nf-ov .nf-tag { display: inline-block; padding: 2px 12px; border-radius: 4px; background: #d01f28; color: #fff; font-weight: 900; letter-spacing: .3em; font-size: 14px; }
 .nf-ov .nf-wrong { margin-top: 10px; font-size: clamp(20px, 4.6vw, 30px); font-weight: 800; color: #777; }
 .nf-ov .nf-wrong s { text-decoration-color: #d01f28; text-decoration-thickness: 4px; }
 .nf-ov .nf-right { margin-top: 4px; font-family: "Noto Serif JP", serif; font-weight: 900; font-size: clamp(34px, 8vw, 58px); line-height: 1.2; }
 .nf-ov .nf-right b { display: inline-block; color: #d01f28; border: 4px solid #d01f28; border-radius: 50%; padding: 0 .08em; margin: 0 .03em; line-height: 1.05;
   animation: nfPop .5s cubic-bezier(.2,1.8,.4,1) .45s both; }
-.nf-ov .nf-note { margin-top: 10px; font-size: 13px; line-height: 1.7; color: #333; }
+.nf-ov .nf-note { margin-top: 10px; font-size: 14px; line-height: 1.7; color: #333; }
 @keyframes nfIn { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.6) rotate(-4deg) } 100% { opacity: 1; transform: translate(-50%, -50%) } }
 @keyframes nfOut { to { opacity: 0; transform: translate(-50%, -60%) } }
 @keyframes nfPop { 0% { transform: scale(2.4); opacity: 0 } 100% { transform: none; opacity: 1 } }
@@ -423,7 +734,7 @@
 .fj-ov .fj-strip.top { top: 0 } .fj-ov .fj-strip.bot { bottom: 0; animation-direction: reverse }
 .fj-ov .fj-name { font: 900 clamp(26px, 6vw, 56px)/1.1 ui-monospace, "SFMono-Regular", Consolas, monospace; letter-spacing: .18em; color: #ffb02e;
   text-shadow: 0 0 14px rgba(255,150,30,.7), 0 2px 0 #000; padding: 8px 20px; background: rgba(0,0,0,.55); border-radius: 6px; }
-.fj-ov .fj-no { margin-top: 6px; font: 700 12px ui-monospace, Consolas, monospace; letter-spacing: .3em; color: #ffcf7a; text-shadow: 0 1px 0 #000; }
+.fj-ov .fj-no { margin-top: 6px; font: 700 13.5px ui-monospace, Consolas, monospace; letter-spacing: .3em; color: #ffcf7a; text-shadow: 0 1px 0 #000; }
 .fj-ov .fj-end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(0,0,0,.88); opacity: 0; transition: opacity .5s; }
 .fj-ov .fj-end.on { opacity: 1 }
 .fj-ov .fj-co { font-family: "Noto Serif JP", serif; font-weight: 900; font-size: clamp(34px, 8vw, 72px); letter-spacing: .08em; color: #fff; }
@@ -445,7 +756,7 @@
 .rn-ov .rn-face.haku::after { content: ''; width: 58%; height: 70%; border: 4px solid #3a6fd8; border-radius: 6px; }
 .rn-ov .rn-face.hatsu { color: #138a3c; }
 .rn-ov .rn-face.chun { color: #d01f28; }
-.rn-ov .rn-lens { margin-top: 14px; max-width: clamp(80px, 18vw, 150px); text-align: center; color: #e9f3e6; font-size: 11px; line-height: 1.35; }
+.rn-ov .rn-lens { margin-top: 14px; max-width: clamp(80px, 18vw, 150px); text-align: center; color: #e9f3e6; font-size: 13px; line-height: 1.35; }
 .rn-ov .rn-ron { position: absolute; top: 12%; font-family: "Noto Serif JP", serif; font-weight: 900; font-size: clamp(56px, 13vw, 120px); color: #fff; letter-spacing: .1em;
   -webkit-text-stroke: 3px #d01f28; text-shadow: 0 0 30px rgba(255,80,60,.8); opacity: 0; animation: rnRon .5s cubic-bezier(.2,1.8,.4,1) 1.5s forwards; }
 .rn-ov .rn-yaku { margin-top: 26px; font-family: "Noto Serif JP", serif; font-weight: 900; font-size: clamp(28px, 6vw, 54px); letter-spacing: .14em; color: #ffe38a;
@@ -509,7 +820,7 @@
 /* イベント演出は、最後まで出たら止まって待つ。クリック（タップ）で閉じる。放っておいても約25秒で閉じる */
 .fx-hold { pointer-events: auto !important; cursor: pointer; animation: fxHoldIn .35s ease forwards !important; }
 .fx-hold.fx-out { transition: opacity .35s ease; opacity: 0 !important; animation: none !important; }
-.fx-close-hint { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 9200; font-size: 11px; color: rgba(255,255,255,.7); background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.2);
+.fx-close-hint { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 9200; font-size: 13px; color: rgba(255,255,255,.7); background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.2);
   border-radius: 999px; padding: 4px 12px; pointer-events: none; opacity: 0; animation: dzTxt 1s ease 2.5s forwards; }
 @keyframes fxHoldIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes ashBg { 0% { opacity: 0 } 6% { opacity: 1 } 88% { opacity: 1 } 100% { opacity: 0 } }
@@ -521,11 +832,11 @@
 /* ===== デザイナーズカメラ演出：急にオシャレになる（使いやすさとは関係ない） ===== */
 .dz-ov { position: fixed; inset: 0; z-index: 9000; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none;
   background: radial-gradient(ellipse at var(--sx, 30%) 40%, rgba(255,250,235,.16), rgba(0,0,0,.86) 55%); animation: dzIn 5.6s ease forwards; }
-.dz-ov .dz-by { font-family: "Didot", "Bodoni 72", "Times New Roman", serif; font-size: 13px; letter-spacing: .6em; color: #d8cfb8; opacity: 0; animation: dzTxt 5.6s ease .3s forwards; }
+.dz-ov .dz-by { font-family: "Didot", "Bodoni 72", "Times New Roman", serif; font-size: 14px; letter-spacing: .6em; color: #d8cfb8; opacity: 0; animation: dzTxt 5.6s ease .3s forwards; }
 .dz-ov .dz-name { font-family: "Didot", "Bodoni 72", "Times New Roman", serif; font-size: clamp(28px, 6vw, 64px); letter-spacing: .18em; color: #fff; margin: 10px 0 4px; opacity: 0; animation: dzTxt 5.6s ease .6s forwards; text-align: center; }
 .dz-ov .dz-cam { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 15px; letter-spacing: .3em; color: #cbbf9f; opacity: 0; animation: dzTxt 5.6s ease 1s forwards; }
 .dz-ov .dz-line { width: 0; height: 1px; background: linear-gradient(90deg, transparent, #e9dcb4, transparent); margin: 18px 0; animation: dzLine 5.6s ease .8s forwards; }
-.dz-ov .dz-ochi { font-size: 13px; color: #9c968a; opacity: 0; animation: dzOchi 5.6s ease 2.9s forwards; text-align: center; max-width: 90vw; }
+.dz-ov .dz-ochi { font-size: 14px; color: #9c968a; opacity: 0; animation: dzOchi 5.6s ease 2.9s forwards; text-align: center; max-width: 90vw; }
 .dz-ov::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.12) 50%, transparent 60%); transform: translateX(-100%); animation: dzSweep 2.4s ease .4s 1 forwards; }
 @keyframes dzIn { 0% { opacity: 0; } 8% { opacity: 1; } 88% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes dzTxt { 0% { opacity: 0; transform: translateY(8px); } 15% { opacity: 1; transform: none; } 100% { opacity: 1; } }
@@ -1223,7 +1534,7 @@ body.view-list { background: #ecebe6 !important; }
 <header class="max-w-7xl mx-auto px-4 pt-6 pb-4">
   <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
     <div>
-      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <button type="button" data-clog class="text-[color:var(--red2)] underline decoration-dotted underline-offset-2" title="更新履歴を見る">v1.2.25</button></div>
+      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <button type="button" data-clog class="text-[color:var(--red2)] underline decoration-dotted underline-offset-2" title="更新履歴を見る">v1.2.26</button></div>
       <h1 class="serif text-2xl md:text-4xl font-black leading-tight">
         カメラ機材<span class="text-[color:var(--red2)]">SN比</span>診断
       </h1>
@@ -1570,7 +1881,7 @@ body.view-list { background: #ecebe6 !important; }
   <div class="redline max-w-xs mx-auto mb-4 opacity-60"></div>
   <div>※入力データはお使いのブラウザ内（localStorage）にのみ保存され、外部サーバーには送信されません。</div>
   <div>※アクセス数の集計に <a href="https://www.goatcounter.com/" target="_blank" rel="noopener" class="underline">GoatCounter</a> を使用しています（Cookieなし・個人を特定する情報は収集しません）。</div>
-  <div>カメラ機材SN比診断 v1.2.25 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
+  <div>カメラ機材SN比診断 v1.2.26 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
   <div><button type="button" data-clog class="underline text-[color:var(--brass2)]">📜 更新履歴</button></div>
 </footer>
 <div id="clogModal" class="clog-ov hidden" role="dialog" aria-modal="true" aria-labelledby="clogTitle">
@@ -1719,8 +2030,17 @@ const SENSOR_CFA = [
   {v:'foveon',   l:'Foveon（3層）', s:'Foveon'},
   {v:'mono',     l:'モノクロ専用（カラーフィルターなし）', s:'モノクロ専用'},
 ];
+/* 撮像素子の種類（任意）。書いていない機種は、構造・色の配列から分かる分だけ */
+const SENSOR_TECH = [
+  {v:'none',   l:'わからない', s:''},
+  {v:'ccd',    l:'CCD', s:'CCD'},
+  {v:'cmos',   l:'CMOS（Live MOS・裏面照射・積層も）', s:'CMOS'},
+  {v:'foveon', l:'Foveon（3層）', s:'Foveon'},
+  {v:'other',  l:'その他（LBCAST など）', s:'その他の撮像素子'},
+];
 const stOf = b => (b.st && b.st !== 'none') ? b.st : '';
 const cfaOf = b => (b.cfa && b.cfa !== 'none') ? b.cfa : (typeof isFoveonBody === 'function' && isFoveonBody(b) ? 'foveon' : '');
+const techOf = b => { if (!b || b.grade === 'film') return ''; if (b.tech && b.tech !== 'none') return b.tech; const c = cfaOf(b); return /^sccd/.test(c) ? 'ccd' : c === 'foveon' ? 'foveon' : stOf(b) ? 'cmos' : ''; };
 const CD_KINDS = [
   {v:'normal',  l:'普及型（ポケットコンデジ）', s:'普及コンデジ'},
   {v:'premium', l:'高級コンデジ（大きめセンサー・明るいズーム）', s:'高級コンデジ'},
@@ -1926,6 +2246,66 @@ const isLegendSlr = b => !!legendOf(b);
 const isNikonZBody = b => !!b && b.brand === 'nikon' && b.mount === 'nikon_z';
 /* キヤノン EOS R3。発売時の公式キャッチコピーは「無双。」 */
 const isMakieLens = l => l.type === 'prime' && !['tele', 'super'].includes(FOCAL_GROUP[l.focal]) && (l.grade === 'kit' || (l.price > 0 && l.price <= 3));   // 撒き餌：安い単焦点（撒き餌グレード or 3万円以下）。RF600mm F11 などの超望遠は除く
+/* CCD機：撮像素子の種類（入力・一覧）で判定。前の版で登録した機種は一覧の値を引く */
+/* ソニー NEX（2010〜2013年の E マウント機。のちに α5000／α6000 系へ名前が変わる） */
+/* Nikon 1（2011〜2018年。1型センサーのレンズ交換式） */
+/* PENTAX Q（2011〜。Qマウント、1/2.3型・1/1.7型のレンズ交換式） */
+/* キヤノン EOS M（2012〜。EF-Mマウント。日本では2018年から EOS Kiss M も） */
+/* ミラーレス七王国（2010年代初頭）と、征服者（初代 α7 世代） */
+const HEPT_KINGDOMS = [
+  {id: 'q', l: 'PENTAX Q', x: 95, y: 175, r: 30, fallen: 1, t: b => isPentaxQBody(b)},
+  {id: 'n1', l: 'Nikon 1', x: 300, y: 62, r: 40, fallen: 1, t: b => isNikon1Body(b)},
+  {id: 'nex', l: 'NEX', x: 520, y: 165, r: 42, fallen: 1, t: b => isNexBody(b)},
+  {id: 'eosm', l: 'EOS M', x: 300, y: 285, r: 50, fallen: 1, t: b => isEosMBody(b)},
+  {id: 'mft', l: 'MFT連合', x: 300, y: 172, r: 44, t: b => !!b && b.mount === 'mft' && b.grade !== 'film'},
+  {id: 'fx', l: '富士の国', x: 150, y: 70, r: 34, t: b => !!b && b.mount === 'fuji_x'},
+  {id: 'nx', l: 'サムスンNX', x: 505, y: 292, r: 28, fallen: 1, t: b => !!b && /^samsung_nx/.test(b.mount || '')},
+];
+const isConquerorBody = b => !!b && b.brand === 'sony' && /^α7(?:（初代）|R|S)$/.test(String(b.model || '').trim());
+const heptOwned = bodies => HEPT_KINGDOMS.filter(k => bodies.some(b => k.t(b)));
+const heptTest = m => { const own = heptOwned(m.everBodies); return own.some(k => k.fallen) && (own.length >= 2 || m.everBodies.some(isConquerorBody)); };
+/* ニコン F4（F4・F4S・F4E） */
+const isF4Body = b => !!b && b.brand === 'nikon' && /^F4[SE]?$/.test(String(b.model || '').trim());
+/* レンズスタイルカメラ（QX シリーズ・OLYMPUS AIR） */
+const isLensStyleBody = b => !!b && b.grade !== 'film' && /レンズスタイル|DSC-QX\d|ILCE-QX1|\bQX(?:10|30|100|1)\b|AIR\s?A01/i.test(`${b.model || ''} ${b.name || ''}`);
+/* 2018年組の人物紹介 */
+const HERO_2018 = {
+  hero_eosr: {t: b => !!b && /^EOS R$/.test(String(b.model || '').trim()), c1: '#c4161c', c2: '#ff6b61', mk: 'キヤノン｜2018年10月発売｜フルサイズミラーレス', nm: 'EOS R', ep: '― 未来をなぞる者 ―',
+    st: [['画素数', 80], ['RFレンズ', 95], ['手ブレ補正', 8], ['カード', 30]],
+    sk: ['必殺技：マルチファンクションバー', '親指でスッとなぞるだけで、設定が自在に変わる。……はずだった。'],
+    wk: ['頬が当たって、勝手に動く', '手袋だと反応しない', '今1段動いたのか、3段動いたのか分からない'],
+    af: ['民衆がたどり着いた最強の使い方は、これである。', '<em>機能をオフにして、ただの滑り止めにする。</em>', '後継の EOS R5／R6 から、この棒は何事もなかったかのように消えた。', '代わりに、おなじみのグリグリ棒（マルチコントローラー）が、何食わぬ顔で帰ってきた。'],
+    last: ['そして、誰も棒の話をしなくなった。', 'それでも、RFマウントの最初の1台は、この1台である。'], em: '🎚️', l: '人物紹介：EOS R「未来をなぞる者」'},
+  hero_z: {t: b => !!b && /^Z\s?[67]$/.test(String(b.model || '').trim()), c1: '#b38f00', c2: '#ffd400', mk: 'ニコン｜2018年9月（Z 7）・11月（Z 6）発売｜フルサイズミラーレス', nm: 'Z 7／Z 6', ep: '― 光の城門を持つ者 ―',
+    st: [['マウント径', 100], ['ファインダー', 92], ['グリップ', 90], ['スロット数', 12]],
+    sk: ['固有能力：マウント径55mm・フランジバック16mm', '世界最大級の城門。誰もが、ここから未来が始まると思った。'],
+    wk: ['記録メディアのスロットは<em>1つだけ</em>', 'しかも挿せるのは<em>XQD</em>という高級カードのみ', 'カードもリーダーも高い。旅先の家電量販店にも、まず置いていない'],
+    af: ['民衆は叫んだ。「結婚式でデータが飛んだらどうするんだ！」', 'のちにファームウェア更新で CFexpress（Type B）にも対応。', '次の Z 6II／Z 7II では、しれっと SD とのデュアルスロットになった。'],
+    last: ['「最初からこうしてくれよ」――それが、全ニコンファンの本音である。', 'いまも Z マウントの城門は、あの日のままの大きさで開いている。'], em: '🟨', l: '人物紹介：Z 7／Z 6「光の城門を持つ者」'},
+  hero_s1: {t: b => !!b && /^LUMIX S1[RH]?$/.test(String(b.model || '').trim()), c1: '#1e4fa8', c2: '#58a6ff', mk: 'パナソニック｜2018年9月発表・2019年3月発売｜フルサイズミラーレス', nm: 'LUMIX S1／S1R', ep: '― 一切妥協しない者 ―',
+    st: [['画質', 92], ['剛性', 100], ['放熱', 95], ['軽さ', 6]],
+    sk: ['信条：小さく、軽く。……だった', '「小さく、軽く」の LUMIX が、満を持してフルサイズへ。画質も剛性も放熱も、一切妥協しない。'],
+    wk: ['バッテリーとカード込みで、<em>約1,016g</em>', 'ニコン D850（約1,005g）とほぼ同じ', '「ミラーレスって、小さくするためのものじゃなかったのか……？」'],
+    af: ['のちに、小さな S5（2020年）や S9（2024年）で、ちゃんと軌道修正した。', 'だが、あの1kgの衝撃を、歴史は忘れない。'],
+    last: ['首と肩が、その歴史を覚えている。', '重さは、妥協しなかった証でもある。'], em: '🏋️', l: '人物紹介：LUMIX S1／S1R「一切妥協しない者」'},
+  hero_a73: {t: b => !!b && b.brand === 'sony' && /^α7R? III$/.test(String(b.model || '').trim()), c1: '#6b5a1e', c2: '#e9c46a', mk: 'ソニー｜2018年3月発売（α7 III）｜フルサイズミラーレス', nm: 'α7 III', ep: '― 戦場を制した王者 ―',
+    st: [['AF', 92], ['連写', 85], ['バッテリー', 95], ['価格', 90]],
+    sk: ['称号：ベーシックモデル（自称）', '瞳AF、秒10コマ、ボディ内手ブレ補正、SDのデュアルスロット、大容量バッテリー。弱点など、どこにもないかに見えた。'],
+    wk: ['……ただひとつ、<em>メニュー画面</em>を除いて', '横に果てしなく並ぶ、似た名前のタブとページ', 'さっき見つけた設定に、二度とたどり着けない'],
+    af: ['それはまさに、カメラの中に作られた迷宮であった。', '2020年、α7S III から、ついに新しいメニューへ刷新。', '長きにわたる迷宮は、ようやく攻略されたのである。'],
+    last: ['でも、マイメニューに全部入れた人だけは、最初から迷っていなかった。', 'それでも王者は王者。いまも現役で、たくさん写しています。'], em: '🏆', l: '人物紹介：α7 III「戦場を制した王者」'},
+};
+const heroIdOf = b => Object.keys(HERO_2018).find(id => HERO_2018[id].t(b)) || null;
+/* 第二部の主役（2018年）：α7 III・Z 7・Z 6・EOS R（初代） */
+const is2018Body = b => !!b && /^(?:α7 III|Z\s?6|Z\s?7|EOS R)$/.test(String(b.model || '').trim());
+const isEosM1Body = b => !!b && b.grade !== 'film' && /^(?:キヤノン\s*|canon\s*)?EOS\s?M$/i.test(String(b.model || b.name || '').trim());   // 初代 EOS M（2012）だけ
+const isLeicaMBody = b => !!b && /ライカ\s?M|Leica\s?M(?:\d|\s|$|（)/i.test(`${b.model || ''} ${b.name || ''}`);
+const isEosMBody = b => !!b && b.grade !== 'film' && (b.mount === 'efm' || /EOS\s?(?:Kiss\s?)?M(?:\d+|\b)/i.test(`${b.model || ''} ${b.name || ''}`));
+const isPentaxQBody = b => !!b && b.grade !== 'film' && (b.mount === 'pq' || /PENTAX\s?Q(?:\b|-S1|7|10)/i.test(`${b.model || ''} ${b.name || ''}`));
+const isNikon1Body = b => !!b && b.grade !== 'film' && (b.mount === 'nikon_1' || /Nikon\s?1\s/i.test(`${b.model || ''} ${b.name || ''} `));
+const isNexBody = b => !!b && b.grade !== 'film' && /\bNEX\b|NEX-/i.test(`${b.model || ''} ${b.name || ''}`);
+const isCcdBody = b => { if (!b || b.grade === 'film') return false; const t = techOf(b); if (t) return t === 'ccd';
+  try { const o = BODYDB && b.model ? BODYDB.find(x => x.name === b.model) : null; return !!(o && o.tech === 'ccd'); } catch (_) { return false; } };
 const isFoveonBody = b => { const t = `${b.model || ''} ${b.name || ''}`;   // Foveon（3層センサー）のシグマ機。fp・BFはベイヤーなので対象外
   return b.grade !== 'film' && (b.brand === 'sigma' || /SIGMA|シグマ|Foveon/i.test(t)) && /Foveon|Merrill|Quattro|\bS[Dd]\s?\d|\b[Dd][Pp]\s?\d/.test(t); };
 const isLumixBody = b => b.brand === 'pana' || /LUMIX|ルミックス/i.test(`${b.model || ''} ${b.name || ''}`);   // パナソニックのLUMIX
@@ -2298,11 +2678,13 @@ const LEDGER = {
        showIf: f => !f || !isFilmF(f), tagFn: it => short(SENSOR_ST, stOf(it))},
       {k:'cfa',    label:'センサーの色の配列（任意）', opts:SENSOR_CFA,
        showIf: f => !f || !isFilmF(f), tagFn: it => short(SENSOR_CFA, cfaOf(it))},
+      {k:'tech',   label:'撮像素子の種類（任意）', opts:SENSOR_TECH,
+       showIf: f => !f || !isFilmF(f), tagFn: it => short(SENSOR_TECH, techOf(it))},
       {k:'cdkind', label:'コンデジの特色', opts:CD_KINDS, cls:'brass',
        showIf: f => !!f && f.system === 'compact' && !mountOf(f)},
       buyField,
     ],
-    defaults: {mode:'db', model:null, detail:false, brand:'none', mount:'none', grade:'middle', system:'ml', sensor:'ff', film:'35', pixel:'std', st:'none', cfa:'none', cdkind:'normal', buy:'new', rank:'ace', leica:false},
+    defaults: {mode:'db', model:null, detail:false, brand:'none', mount:'none', grade:'middle', system:'ml', sensor:'ff', film:'35', pixel:'std', st:'none', cfa:'none', tech:'none', cdkind:'normal', buy:'new', rank:'ace', leica:false},
     autoBase: f => (brandOf(f) ? short(BRANDS, f.brand) + ' ' : '') + (isFilmF(f) ? `${short(FILM_FORMATS, f.film || '35')}・${short(SYSTEMS, f.system)}` : `${short(SENSORS, f.sensor)}・${short(SYSTEMS, f.system)}`),
     tagCls: (k, v) => (k === 'grade' && v === 'flagship') || (k === 'pixel' && (v === 'high' || v === 'ultra')) ? 'gold' : (k === 'grade' && v === 'film') || (k === 'buy' && v === 'loan') ? 'red' : '',
   },
@@ -2511,6 +2893,7 @@ function normalizeMeta(r) {
   if (r.fx && typeof r.fx === 'object') { d.fx = {}; Object.keys(r.fx).forEach(k => { if (/^[a-z0-9_]{1,30}$/.test(k)) d.fx[k] = Number(r.fx[k]) || Date.now(); }); }
   d.nightAlways = !!r.nightAlways; d.init = !!r.init;
   if (r.fogOff) d.fogOff = true;
+  if (r.debug) d.debug = 1;   // デバッグ用ボディで全開放した（QV-10を消しても残す）
   if (Array.isArray(r.yakuOff)) d.yakuOff = r.yakuOff.filter(k => typeof k === 'string' && /^[a-z]{1,12}$/.test(k));   // 札の種類ごとの表示OFF（読み込み直しても残す）   // 湿度の曇りを「終了」した（防湿庫の住人が5本未満になるまで）
   return d;
 }
@@ -3254,6 +3637,11 @@ const YAKU = [
   {id:'mk_foveon', name:'Foveonを待つ人', yomi:'らいねんでます', em:'待', kind:'tan', kl:'短冊', frame:'red', ribbon:'毎年', pri:39,
    desc:'シグマのボディを保有', test: m => bodyHas(m, b => b.brand === 'sigma'),
    h:'フルサイズFoveon、来年出ます。去年も来年出ると言っていました。その前の年も。待つことも、また写真です。', g:'唯一無二の画作りを求める、こだわりの強い人です。'},
+  {id:'ccd_aji', name:'CCDの味がわかる人', yomi:'しーしーでぃーのあじ', em:'濃', kind:'tan', kl:'短冊', frame:'red', ribbon:'味', pri:44,
+   desc:'CCDのデジカメを保有', test: m => bodyHas(m, isCcdBody),
+   dyn: m => m.bodies.filter(isCcdBody).length >= 3 ? {name: 'CCD沼の住人', yomi: 'すみあもあじ', kind: 'hikari', kl: '光札', frame: 'gold', ribbon: '沼', pri: 58, desc: 'CCDのデジカメを3台以上保有',
+     h: '「CCDの色」と言いながら、3台目を買った。どの機種も撮って出しの空が青すぎる。太陽を入れると縦に白い線が走る。それを見て、うれしそうにしている。', g: 'あの頃のデジカメの色を集める、記憶を大切にする人です。'} : {},
+   h:'「CCDは色が違う」と言う。違いを説明してと頼むと「味」と答える。ISO400から先は、誰も見ないことにしています。', g:'今のカメラでは出ない色を楽しめる、写真の遊び方を知っている人です。'},
   {id:'mk_hassel', name:'月面組', yomi:'つきにいったかめら', em:'月', kind:'hikari', kl:'光札', frame:'gold', ribbon:'月面', pri:64,
    desc:'ハッセルブラッドのボディを保有', test: m => bodyHas(m, b => b.brand === 'hassel'),
    h:'月に行ったカメラを持っている。あなたは月に行っていない。それでも、シャッターを切るたびに小さな一歩を感じています。', g:'人類の歴史に刻まれたカメラを使う人。その一枚には重みがあります。'},
@@ -3988,7 +4376,7 @@ function buildShareText(m) {
   const [g] = gradeOf(m.total);
   const yk = !feat('fuda') ? null   // 花札解放前は役名（煽りを含む）を出さない
     : m.confiscated ? `🔴 全役没収（ライカにより本来${m.confiscated.length}役）` : m.yaku.length ? m.yaku.map(y => y.name).join('／') : 'なし（ノーゲーム）';
-  return `【カメラ機材SN比診断 v1.2.25】
+  return `【カメラ機材SN比診断 v1.2.26】
 タイプ：${m.type.name}
 総合スコア：${Math.round(m.total)}点（${g}ランク）
 実質L/B比：${f2(m.eff)}（名目 ${f2(m.ratio)}）
@@ -4115,7 +4503,7 @@ function loadDbScript(src, gvar) {
   });
 }
 function loadLensDb() {
-  if (!lensDbLoading) lensDbLoading = loadDbScript('lenses.js?v=v1.2.25', '__LENSDB').then(d => {
+  if (!lensDbLoading) lensDbLoading = loadDbScript('lenses.js?v=v1.2.26', '__LENSDB').then(d => {
     LENSDB = d.rows.map(r => { const o = {}; LENSDB_COLS.forEach((k, i) => o[k] = r[i]); const raw = `${o.name} ${o.brand}`.toLowerCase(); o.key = normQ(`${o.name} ${o.brand} ${makerJa(o.brand)} ${short(LENS_MOUNTS, o.mount)} ${LENS_KANA.filter(([en]) => raw.includes(en)).map(([, ja]) => ja).join(' ')}`); return o; });
   }).catch(() => { lensDbFail = true; LENSDB = []; }).finally(() => { renderLensDb(); renderLensCand(); document.querySelectorAll('.dbn-lens').forEach(e => e.textContent = dbCount(LENSDB, 1750)); });
   return lensDbLoading;
@@ -4187,7 +4575,7 @@ function applyLensDb(o) {
 }
 /* ================= ボディ機種DB（bodies.json） ================= */
 let BODYDB = null, bodyDbLoading = null, bodyDbFail = false, bodyQ = '';
-const BODYDB_COLS = ['name', 'brand', 'mount', 'grade', 'system', 'sensor', 'film', 'pixel', 'cdkind', 'ref', 'refy', 'refk', 'st', 'cfa', 'mp'];
+const BODYDB_COLS = ['name', 'brand', 'mount', 'grade', 'system', 'sensor', 'film', 'pixel', 'cdkind', 'ref', 'refy', 'refk', 'st', 'cfa', 'mp', 'tech'];
 /* 本当の有効画素数（一覧の mp・MP単位）の表示と、画面で絞るための範囲 */
 const mpTxt = mp => mp > 0 ? `${Math.round(mp * 100)}万画素` : '';
 const MP_RANGES = [
@@ -4195,16 +4583,17 @@ const MP_RANGES = [
   {v: 'u30', l: '2000〜3000万', t: m => m >= 20 && m < 30}, {v: 'u40', l: '3000〜4000万', t: m => m >= 30 && m < 40},
   {v: 'u61', l: '4000〜6100万', t: m => m >= 40 && m <= 61}, {v: 'o61', l: '6100万超', t: m => m > 61},
 ];
-const BODY_KANA = [['instax', 'チェキ インスタックス'], ['iphone', 'アイフォン'], ['pixel', 'ピクセル'], ['galaxy', 'ギャラクシー'], ['gopro', 'ゴープロ'], ['coolpix', 'クールピクス'], ['powershot', 'パワーショット'], ['lumix', 'ルミックス'], ['eos', 'イオス'], ['gfx', 'ジーエフエックス'], ['osmo', 'オズモ'], ['mavic', 'マビック ドローン'], ['xiaomi', 'シャオミ'], ['yi m1', 'シャオイー シャオミ xiaoyi'], ['ヤシカ t4', 'スリムt tプルーフ 京セラ'], ['ヤシカ t3', 'tスコープ 京セラ'], ['finecam', 'ファインカム'], ['サムライ', 'samurai'], ['tvs', 'ティーブイエス'], ['270 auto focus', '270-af 270af オートフォーカス'], ['300 auto focus', '300-af 300af オートフォーカス'], ['ペンタマチック', 'pentamatic'], ['ハンザキヤノン', 'hansa canon ハンザ'], ['セイキキヤノン', 'seiki canon'], ['キヤノン exee', 'ex ee'], ['ixy digital', 'ixyデジタル イクシ'], ['digital ixus 800 is', 'ixy digital 800is ixyデジタル800is'], ['digital ixus 900 ti', 'ixy digital 1000 ixyデジタル1000'], ['digital ixus 960 is', 'ixy digital 2000is ixyデジタル2000is'], ['digital ixus 300 hs', 'ixy 30s'], ['powershot', 'パワーショット'], ['オートボーイ', 'autoboy sure shot prima'], ['キヤノネット', 'canonet'], ['ペリックス', 'pellix'], ['ポピュレール', 'populaire'], ['ダイヤル35', 'dial 35 ダイアル35'], ['スナッピィ', 'snappy'], ['キヤノデート', 'canodate'], ['キヤノネックス', 'canonex'], ['ソシアス', 'ソシウス socius'], ['アルティマ', 'ultima acclaim アクレーム'], ['ズームメイト', 'zoomate'], ['ミニスター', 'minister'], ['エレクトロ35', 'electro 35'], ['ペンタ j', 'penta j'], ['ヤシカマット', 'yashica mat']];
+const BODY_KANA = [['instax', 'チェキ インスタックス'], ['iphone', 'アイフォン'], ['pixel', 'ピクセル'], ['galaxy', 'ギャラクシー'], ['gopro', 'ゴープロ'], ['coolpix', 'クールピクス'], ['powershot', 'パワーショット'], ['lumix', 'ルミックス'], ['eos', 'イオス'], ['gfx', 'ジーエフエックス'], ['osmo', 'オズモ'], ['mavic', 'マビック ドローン'], ['xiaomi', 'シャオミ'], ['yi m1', 'シャオイー シャオミ xiaoyi'], ['ヤシカ t4', 'スリムt tプルーフ 京セラ'], ['ヤシカ t3', 'tスコープ 京セラ'], ['finecam', 'ファインカム'], ['サムライ', 'samurai'], ['tvs', 'ティーブイエス'], ['270 auto focus', '270-af 270af オートフォーカス'], ['300 auto focus', '300-af 300af オートフォーカス'], ['ペンタマチック', 'pentamatic'], ['eos kiss m2', 'eos m50 mark ii m50ii'], ['eos kiss m', 'eos m50 キスエム'], ['eos m', 'イオスエム'], ['ニュービス', 'nuvis ヌビス'], ['ニコマート', 'nikkormat nikomat ニッコールマート'], ['ニコレックス', 'nikkorex'], ['ライトタッチ', 'lite touch'], ['フォトミック', 'photomic'], ['ハンザキヤノン', 'hansa canon ハンザ'], ['セイキキヤノン', 'seiki canon'], ['キヤノン exee', 'ex ee'], ['ixy digital', 'ixyデジタル イクシ'], ['digital ixus 800 is', 'ixy digital 800is ixyデジタル800is'], ['digital ixus 900 ti', 'ixy digital 1000 ixyデジタル1000'], ['digital ixus 960 is', 'ixy digital 2000is ixyデジタル2000is'], ['digital ixus 300 hs', 'ixy 30s'], ['powershot', 'パワーショット'], ['オートボーイ', 'autoboy sure shot prima'], ['キヤノネット', 'canonet'], ['ペリックス', 'pellix'], ['ポピュレール', 'populaire'], ['ダイヤル35', 'dial 35 ダイアル35'], ['スナッピィ', 'snappy'], ['キヤノデート', 'canodate'], ['キヤノネックス', 'canonex'], ['ソシアス', 'ソシウス socius'], ['アルティマ', 'ultima acclaim アクレーム'], ['ズームメイト', 'zoomate'], ['ミニスター', 'minister'], ['エレクトロ35', 'electro 35'], ['ペンタ j', 'penta j'], ['ヤシカマット', 'yashica mat']];
 const BRAND_KANA = {canon: 'canon キヤノン キャノン', nikon: 'nikon ニコン', sony: 'sony ソニー', fuji: 'fujifilm 富士 フジ', om: 'om system omシステム オーエム オリンパス', olympus: 'olympus オリンパス', pana: 'panasonic lumix パナソニック ルミックス', pentax: 'pentax ricoh ペンタックス リコー', leica: 'leica ライカ', sigma: 'sigma シグマ', hassel: 'hasselblad ハッセル', yashica: 'yashica ヤシカ', kyocera: 'kyocera 京セラ', contax: 'contax コンタックス kyocera 京セラ'};
 function loadBodyDb() {
-  if (!bodyDbLoading) bodyDbLoading = loadDbScript('bodies.js?v=v1.2.25', '__BODYDB').then(d => {
+  if (!bodyDbLoading) bodyDbLoading = loadDbScript('bodies.js?v=v1.2.26', '__BODYDB').then(d => {
     BODYDB = d.rows.map(r => { const o = {}; BODYDB_COLS.forEach((k, i) => o[k] = r[i]); const raw = o.name.toLowerCase(); o.key = normQ(`${o.name} ${short(BRANDS, o.brand)} ${BRAND_KANA[o.brand] || ''} ${mountOf(o) ? short(LENS_MOUNTS, o.mount) : ''} ${BODY_KANA.filter(([en]) => raw.includes(en)).map(([, ja]) => ja).join(' ')}`); return o; });
-  }).catch(() => { bodyDbFail = true; BODYDB = []; }).finally(() => { renderBodyDb(); renderBodyCand(); document.querySelectorAll('.dbn-body').forEach(e => e.textContent = dbCount(BODYDB, 850)); });
+  }).catch(() => { bodyDbFail = true; BODYDB = []; }).finally(() => { renderBodyDb(); renderBodyCand(); document.querySelectorAll('.dbn-body').forEach(e => e.textContent = dbCount(BODYDB, 850));
+    try { if (META && META.fx && (!META.fx.ccd || !META.fx.ccd_god) && state.bodies.some(isCcdBody)) catchUpFx(compute()); } catch (_) {} });
   return bodyDbLoading;
 }
 const dbCount = (db, def) => db && db.length ? Math.floor(db.length / 10) * 10 : def;   // 型番リストの件数（読み込み前は目安）
-const bodyOptTags = o => [short(BRANDS, o.brand), o.mp > 0 ? mpTxt(o.mp) : '', isIntegrated(o) ? short(CD_KINDS, o.cdkind || 'normal') : '', o.grade === 'film' ? short(FILM_FORMATS, o.film) : short(SENSORS, o.sensor), short(SYSTEMS, o.system), mountOf(o) ? short(LENS_MOUNTS, o.mount) : (isIntegrated(o) ? 'レンズ一体型' : ''), short(SENSOR_ST, o.st || ''), short(SENSOR_CFA, o.cfa || '')].filter(Boolean).join('・');
+const bodyOptTags = o => [short(BRANDS, o.brand), o.mp > 0 ? mpTxt(o.mp) : '', isIntegrated(o) ? short(CD_KINDS, o.cdkind || 'normal') : '', o.grade === 'film' ? short(FILM_FORMATS, o.film) : short(SENSORS, o.sensor), short(SYSTEMS, o.system), mountOf(o) ? short(LENS_MOUNTS, o.mount) : (isIntegrated(o) ? 'レンズ一体型' : ''), short(SENSOR_ST, o.st || ''), short(SENSOR_CFA, o.cfa || ''), short(SENSOR_TECH, o.tech || '')].filter(Boolean).join('・');
 function renderBodyDb() {
   const box = $('bodyDbResults'); if (!box) return;
   if (!BODYDB) { box.innerHTML = '<div class="text-[11px] text-[color:var(--mute)]">機種リストを読み込み中…</div>'; loadBodyDb(); return; }
@@ -4228,7 +4617,7 @@ const BODY_ASK = [['sensor', 'センサーサイズ'], ['pixel', '画素数ク�
 const bodyMissing = f => isFilmF(f) ? [] : BODY_ASK.filter(([k]) => !f[k]).map(([, l]) => l);
 function applyBodyDb(o) {
   const f = forms.body;
-  Object.assign(f, {mode: 'db', model: o.name, detail: false, brand: o.brand, mount: o.mount, grade: o.grade, system: o.system, sensor: o.sensor, pixel: o.pixel, st: o.st || 'none', cfa: o.cfa || (isFoveonBody({model: o.name}) ? 'foveon' : 'none'), cdkind: o.cdkind || 'normal'});
+  Object.assign(f, {mode: 'db', model: o.name, detail: false, brand: o.brand, mount: o.mount, grade: o.grade, system: o.system, sensor: o.sensor, pixel: o.pixel, st: o.st || 'none', cfa: o.cfa || (isFoveonBody({model: o.name}) ? 'foveon' : 'none'), tech: o.tech || 'none', cdkind: o.cdkind || 'normal'});
   if (o.film) f.film = o.film;
   if (o.brand === 'leica') f.leica = true;
   const miss = bodyMissing(f);
@@ -4248,7 +4637,7 @@ function bodyStep1HTML(f, editing) {
   const cand = editing && !f.model ? `<div id="bodyCand" class="tplbox mb-2"></div>` : '';
   if (mode === 'manual') return cand + tabs;
   if (f.model) {
-    const tags = [short(BRANDS, f.brand), isIntegrated(f) ? short(CD_KINDS, f.cdkind || 'normal') : '', mountOf(f) ? short(LENS_MOUNTS, f.mount) : (isIntegrated(f) ? 'レンズ一体型' : ''), f.grade === 'film' ? short(FILM_FORMATS, f.film) : short(SENSORS, f.sensor), short(SYSTEMS, f.system), f.grade !== 'film' ? short(BODY_GRADES, f.grade) : 'フィルム', f.grade !== 'film' ? short(PIXELS, f.pixel) : '', f.grade !== 'film' ? short(SENSOR_ST, stOf(f)) : '', f.grade !== 'film' ? short(SENSOR_CFA, cfaOf(f)) : '', leicaOf('body', f) ? 'Leica' : '']
+    const tags = [short(BRANDS, f.brand), isIntegrated(f) ? short(CD_KINDS, f.cdkind || 'normal') : '', mountOf(f) ? short(LENS_MOUNTS, f.mount) : (isIntegrated(f) ? 'レンズ一体型' : ''), f.grade === 'film' ? short(FILM_FORMATS, f.film) : short(SENSORS, f.sensor), short(SYSTEMS, f.system), f.grade !== 'film' ? short(BODY_GRADES, f.grade) : 'フィルム', f.grade !== 'film' ? short(PIXELS, f.pixel) : '', f.grade !== 'film' ? short(SENSOR_ST, stOf(f)) : '', f.grade !== 'film' ? short(SENSOR_CFA, cfaOf(f)) : '', f.grade !== 'film' ? short(SENSOR_TECH, techOf(f)) : '', leicaOf('body', f) ? 'Leica' : '']
       .filter(Boolean).map(t => `<span class="tag">${esc(t)}</span>`).join('');
     return cand + tabs + `<div class="tplbox"><div class="text-sm">✅ <b>${esc(f.model)}</b></div><div class="flex flex-wrap gap-1 mt-1.5">${tags}</div>
       <div class="flex flex-wrap gap-2 mt-2"><button type="button" class="btn btn-ghost !text-xs !py-1" data-bclear="1">別の機種を探す</button>
@@ -4290,7 +4679,7 @@ function renderBodyCand() {
     <div class="flex flex-wrap gap-1">${['', ...brands].map(b => `<button type="button" class="chip !py-0.5 !px-2 !text-[11px] ${(f.candBrand || '') === b ? 'on' : ''}" data-bcbrand="${esc(b)}">${brandBadge(b)}${esc(b ? short(BRANDS, b) : 'すべて')}</button>`).join('')}</div>`;
 }
 /* 「その他」レンズで診断に必要な項目（内部判定が使うもの）と、任意の項目 */
-const BODY_OPT = ['brand', 'mount', 'pixel', 'st', 'cfa'];   // ボディの任意項目（メーカー系の役・マウント判定・画素数の役）。必須は デジタル/フィルム・格・方式・センサー/フィルム
+const BODY_OPT = ['brand', 'mount', 'pixel', 'st', 'cfa', 'tech'];   // ボディの任意項目（メーカー系の役・マウント判定・画素数の役）。必須は デジタル/フィルム・格・方式・センサー/フィルム
 const LENS_REQ = ['type', 'fmt', 'focal', 'tlen', 'grade', 'maker'];   // 種別・フォーマット・焦点距離（望遠単焦点）・明るさの格・メーカー区分
 const LENS_OPT = ['mount', 'line'];                                    // マウント（アダプター・博物館などの役）・高級ライン（赤ハチマキなどの役）
 /* ライカ・ロシアンはメーカー（と型番・名前）から自動で決める。手で付けるタグは廃止 */
@@ -4780,6 +5169,16 @@ function submitForm(kind) {
   const newR3 = kind === 'body' && isR3Body(data) && !(prev && isR3Body(prev));
   const newKiss = kind === 'body' && isKissBody(data) && !(prev && isKissBody(prev));
   const newFoveon = kind === 'body' && isFoveonBody(data) && !(prev && isFoveonBody(prev));
+  const newF4 = kind === 'body' && data.rank !== 'sold' && isF4Body(data) && !(prev && isF4Body(prev));
+  const newTsutsu = kind === 'body' && data.rank !== 'sold' && isLensStyleBody(data) && !(prev && isLensStyleBody(prev));
+  const newHero = kind === 'body' && data.rank !== 'sold' ? heroIdOf(data) : null;
+  const newEosM1 = kind === 'body' && data.rank !== 'sold' && isEosM1Body(data) && !(prev && isEosM1Body(prev));
+  const newEosM = kind === 'body' && data.rank !== 'sold' && isEosMBody(data) && !(prev && isEosMBody(prev));
+  const newPQ = kind === 'body' && data.rank !== 'sold' && isPentaxQBody(data) && !(prev && isPentaxQBody(prev));
+  const newN1 = kind === 'body' && data.rank !== 'sold' && isNikon1Body(data) && !(prev && isNikon1Body(prev));
+  const newNex = kind === 'body' && data.rank !== 'sold' && isNexBody(data) && !(prev && isNexBody(prev));
+  const newCcd = kind === 'body' && data.rank !== 'sold' && isCcdBody(data) && !(prev && isCcdBody(prev));
+  const ccdN = state.bodies.filter(b => b.rank !== 'sold' && isCcdBody(b)).length;   // 登録後の、手元のCCD機の台数
   const newLumix = kind === 'body' && isLumixBody(data) && !(prev && isLumixBody(prev));
   const newFilm = kind === 'body' && isFilmBody(data) && !(prev && isFilmBody(prev));
   const newCheki = kind === 'body' && isChekiBody(data) && !(prev && isChekiBody(prev));
@@ -4836,7 +5235,17 @@ function submitForm(kind) {
   else if (newGR && feat('fx')) setTimeout(() => grFx(data), 300);
   else if (newR3 && feat('fx')) setTimeout(() => musouFx(data), 300);
   else if (newKiss && feat('fx')) setTimeout(() => kissFx(data), 300);
+  else if (newF4 && feat('fx') && !(META.fx && META.fx.f4)) setTimeout(() => f4Fx(data), 300);   // 初めての F4
+  else if (newTsutsu && feat('fx') && !(META.fx && META.fx.tsutsu)) setTimeout(() => tsutsuFx(data), 300);   // 初めてのレンズスタイルカメラ
+  else if (newHero && feat('fx') && !(prev && heroIdOf(prev) === newHero) && !(META.fx && META.fx[newHero])) setTimeout(() => HERO_RUN[newHero](), 300);   // 2018年組：初めての1台で人物紹介
+  else if (newEosM1 && feat('fx') && META.fx && META.fx.eosm && !META.fx.two_m) setTimeout(() => twoMFx(data), 300);   // 初代 EOS M：EOS M のイベントを見たあとなら、ふたつのM
+  else if (newEosM && feat('fx') && !(META.fx && META.fx.eosm)) setTimeout(() => eosMFx(data), 300);   // 初めてのEOS Mのときだけ（Kiss M は Kiss のイベントが先、こちらはあとで取りこぼしから）
+  else if (newPQ && feat('fx') && !(META.fx && META.fx.pentaxq)) setTimeout(() => pentaxQFx(data), 300);   // 初めてのPENTAX Qのときだけ
+  else if (newN1 && feat('fx') && !(META.fx && META.fx.nikon1)) setTimeout(() => nikon1Fx(data), 300);   // 初めてのNikon 1のときだけ
+  else if (newNex && feat('fx') && !(META.fx && META.fx.nex)) setTimeout(() => nexFx(data), 300);   // 初めてのNEXのときだけ
   else if (newFoveon && feat('fx')) setTimeout(() => foveonFx(data), 300);
+  else if (newCcd && feat('fx') && ccdN >= CCD_GOD_N && !(META.fx && META.fx.ccd_god)) setTimeout(() => ccdGodFx(ccdN, data), 300);   // CCD機が3台そろったら CCD is GOD
+  else if (newCcd && feat('fx') && !(META.fx && META.fx.ccd)) setTimeout(() => ccdFx(data), 300);   // 初めてのCCD機のときだけ（2台目からは「思い出の演出」で再生できます）
   else if (newLumix && feat('fx')) setTimeout(() => lumixFx(data), 300);
   else if (newCheki && feat('fx')) setTimeout(() => chekiFx(data), 300);   // チェキはサニー16より優先
   else if (newFilm && feat('fx') && !newDz && !newLegend && !newK01 && !(META.fx && META.fx.sunny16)) setTimeout(() => sunnyFx(data), 300);   // ほかのフィルム機イベントがあるときはそちらを優先。初めてのフィルム機のときだけ（2台目からは「思い出の演出」で再生）
@@ -5316,6 +5725,68 @@ const sePlay = {
     [4.3, 4.9, 5.5, 6.1].forEach(at => seNoise({dur: 0.07, peak: 0.25, at, freq: 1500, q: 0.8}));
     seTone({f: 110, f2: 55, dur: 0.4, type: 'sine', peak: 0.5, at: 7.9}); seNoise({dur: 0.15, peak: 0.4, at: 7.9, freq: 700, q: 0.6});
     [[523, 8.05], [415, 8.25], [349, 8.5]].forEach(([f, at]) => seTone({f, dur: 0.22, type: 'triangle', peak: 0.18, at}));
+  },
+  eosm() {   // 華やかなファンファーレ → ざわざわ（文句）→ レジの「チーン」
+    [523, 659, 784, 1047].forEach((f, i) => seTone({f, dur: 0.35, type: 'triangle', peak: 0.1, at: 0.4 + i * 0.12}));
+    for (let i = 0; i < 30; i++) seNoise({dur: 0.15, peak: 0.05, at: 14.6 + i * 0.12, freq: 400 + Math.random() * 600, q: 0.7});
+    seTone({f: 2637, dur: 0.9, type: 'sine', peak: 0.16, at: 23.3}); seTone({f: 3136, dur: 0.9, type: 'sine', peak: 0.1, at: 23.33});
+  },
+  hept(stopAt) {   // 低いチェロ（のこぎり波＋ローパス）とティンパニ。征服の瞬間にぴたりと止まる
+    const notes = [65.4, 73.4, 77.8, 73.4, 65.4, 58.3, 61.7, 65.4];
+    for (let t = 0, i = 0; t < stopAt - 1; t += 3, i++) seTone({f: notes[i % notes.length], dur: Math.min(2.9, stopAt - t - 0.2), type: 'sawtooth', peak: 0.07, at: t, a: 0.4, lp: 420});
+    for (let t = 1.5; t < stopAt - 0.5; t += 6) { seTone({f: 55, f2: 40, dur: 0.5, type: 'sine', peak: 0.3, at: t}); seTone({f: 55, f2: 40, dur: 0.5, type: 'sine', peak: 0.22, at: t + 0.35}); }
+  },
+  f4(stopAt) {   // フィルム時代の重い和音。AA が出る前にぴたりと止まる（そのあとは無音）
+    const ch = [[110, 165, 220], [98, 147, 196], [87, 131, 175], [98, 147, 185]];
+    for (let t = 0, i = 0; t < stopAt - 0.3; t += 3, i++) ch[i % 4].forEach(f => seTone({f, dur: Math.min(2.8, stopAt - t - 0.1), type: 'sawtooth', peak: 0.05, at: t, a: 0.3, lp: 600}));
+  },
+  tsutsu(stopAt, sadAt) {   // オリジナルの、静かなピアノふうの和音（三角波）。「しかし」で止まり、最後に別の寂しい旋律
+    const prog = [[262, 330, 392], [220, 262, 330], [175, 220, 262], [196, 247, 294]];
+    for (let t = 0, i = 0; t < stopAt - 0.5; t += 2.4, i++) prog[i % 4].forEach((f, k) => seTone({f, dur: 2.2, type: 'triangle', peak: 0.07, at: t + k * 0.12, a: 0.01}));
+    const mel = [330, 294, 262, 247, 220, 247, 262, 196];
+    mel.forEach((f, i) => seTone({f, dur: 1.4, type: 'triangle', peak: 0.09, at: sadAt + i * 1.5, a: 0.02}));
+  },
+  hero(at) {   // 人物紹介：登場のファンファーレ → 弱点のハンコ → 結末の和音
+    [523, 659, 784, 1047].forEach((f, i) => seTone({f, dur: 0.22, type: 'square', peak: 0.12, at: 0.05 + i * 0.09, lp: 3200}));
+    seTone({f: 1047, dur: 0.9, type: 'triangle', peak: 0.2, at: 0.45});
+    seNoise({dur: 0.3, peak: 0.25, at: 0, freq: 2500, q: 0.6});
+    seTone({f: 98, f2: 60, dur: 0.35, type: 'square', peak: 0.25, at: at[0], lp: 900});
+    [0, 1, 2].forEach(i => seTone({f: 160, f2: 90, dur: 0.12, type: 'square', peak: 0.18, at: at[0] + 0.6 + i * 1.7, lp: 1200}));
+    [392, 494, 587].forEach(f => seTone({f, dur: 1.6, type: 'triangle', peak: 0.1, at: at[1], a: 0.05}));
+  },
+  hept2(t) {   // 第二部の音：[0]勇ましい行進 → [1]不協和音 → [2]止める（呼ぶ側で止める）→ 反撃の和音は rise()
+    const at0 = t[0], at1 = t[1], stop = t[2];
+    for (let x = at0; x < at1; x += 1.5) { seTone({f: 98, dur: 1.3, type: 'sawtooth', peak: 0.06, at: x, a: 0.1, lp: 700}); seTone({f: 147, dur: 1.3, type: 'sawtooth', peak: 0.04, at: x, a: 0.1, lp: 700}); seTone({f: 55, f2: 42, dur: 0.4, type: 'sine', peak: 0.25, at: x}); }
+    for (let x = at1; x < stop - 0.4; x += 2.4) { seTone({f: 98, dur: 2.2, type: 'sawtooth', peak: 0.05, at: x, a: 0.3, lp: 600}); seTone({f: 104, dur: 2.2, type: 'sawtooth', peak: 0.04, at: x, a: 0.3, lp: 600}); }
+  },
+  hept2rise() { [[65.4, 98, 131], [73.4, 110, 147], [82.4, 123, 165], [98, 147, 196]].forEach((ch, i) => ch.forEach(f => seTone({f, dur: 2.6, type: 'sawtooth', peak: 0.05, at: i * 2.4, a: 0.5, lp: 900}))); },
+  pentaxq() {   // ひらめき（キラーン）→ 楽しいマーチ → 最後はしぼむ音
+    [1568, 2093, 2637].forEach((f, i) => seTone({f, dur: 0.3, type: 'sine', peak: 0.1, at: 2.3 + i * 0.07}));
+    [523, 659, 784, 659, 784, 1047].forEach((f, i) => seTone({f, dur: 0.18, type: 'square', peak: 0.06, at: 5.6 + i * 0.16, lp: 2400}));
+    seTone({f: 392, f2: 196, dur: 1.4, type: 'triangle', peak: 0.1, at: 12.2});   // 「本当に面白かったんだが……」
+  },
+  nikon1() {   // 上品な和音 → 秒60コマの連写（カカカカ…）→ ハンコ2つ
+    [440, 554, 659].forEach((f, i) => seTone({f, dur: 1.4, type: 'triangle', peak: 0.08, at: 1.2 + i * 0.06}));   // インタビューの上品な和音
+    for (let i = 0; i < 60; i++) seNoise({dur: 0.012, peak: 0.22, at: 8.4 + i / 60, freq: 4200, q: 2});   // 「秒間60コマ」
+    [10.5, 11.2].forEach(at => seNoise({dur: 0.12, peak: 0.45, at, freq: 220, type: 'lowpass', q: 0.8}));   // ハンコ（ドン、ドン）
+  },
+  clap() {   // まばらな拍手が、だんだん増えて、また減る
+    for (let i = 0; i < 70; i++) { const t = Math.random() * 4; seNoise({dur: 0.02, peak: 0.12 + 0.1 * Math.sin(Math.PI * t / 4), at: t, freq: 1500 + Math.random() * 1500, q: 1}); }
+  },
+  nex() {   // 明るい広告のジングル
+    [523, 659, 784, 1047, 1319].forEach((f, i) => seTone({f, dur: 0.5, type: 'sine', peak: 0.12, at: 0.25 + i * 0.13}));
+    [1047, 1319, 1568].forEach((f, i) => seTone({f, dur: 1.2, type: 'triangle', peak: 0.07, at: 1.1 + i * 0.02}));
+  },
+  ccdgod() {   // 太鼓（ドンドン）と「シー・シー・ディー！」の三連 → 金属の和音
+    for (let i = 0; i < 16; i++) { seTone({f: 70, f2: 40, dur: 0.18, type: 'sine', peak: 0.42, at: 0.2 + i * 0.28}); if (i % 2) seNoise({dur: 0.06, peak: 0.18, at: 0.2 + i * 0.28, freq: 1800, q: 0.8}); }
+    [0, 1, 2].forEach(r => [196, 196, 262].forEach((f, j) => seTone({f, dur: 0.16, type: 'sawtooth', peak: 0.12, at: 1.4 + r * 1.1 + j * 0.24, lp: 1400})));
+    [131, 196, 262, 330, 392].forEach((f, i) => seTone({f, dur: 2.4, type: 'sawtooth', peak: 0.09, at: 4.6 + i * 0.02, lp: 2200}));
+    seNoise({dur: 0.5, peak: 0.3, at: 4.6, freq: 600, q: 0.5});
+  },
+  ccd() {   // 電荷を1段ずつ送るバケツリレー（チチチチ）→ スミアの「ピーッ」→ あたたかい和音
+    for (let i = 0; i < 14; i++) seTone({f: 2200 - i * 60, dur: 0.035, type: 'square', peak: 0.05, at: 0.3 + i * 0.07});
+    seTone({f: 3100, f2: 2600, dur: 0.4, type: 'sine', peak: 0.09, at: 1.5});
+    [392, 494, 587, 740].forEach((f, i) => seTone({f, dur: 1.8, type: 'triangle', peak: 0.13, at: 2.6 + i * 0.05}));
   },
   foveon() {   // ぎゅいーんと拡大 → 青・緑・赤が順に着弾 → 3色の和音
     seTone({f: 180, f2: 1400, dur: 1.1, type: 'sine', peak: 0.14, at: 0.3});
@@ -5964,8 +6435,8 @@ function sateiFx(n) {
   d.innerHTML = `<h4>買取査定票</h4><div>品名：コンパクトデジタルカメラ　${n}台（まとめて）</div>
     <div>状態：${esc(T('電池なし・充電器なし・レンズバリアが半開き', '大切に使われてきた形跡あり'))}</div>
     <div class="amt">${esc(yen)}</div>
-    <div style="font-size:11px;color:#666">${esc(T('※ 1台100円（ジャンク扱い）。付属のストラップにだけ値段がつきました。', '※ 思い出の詰まった機材に値段はつけられませんでした。'))}</div>
-    <div style="font-size:10px;color:#999;text-align:center;margin-top:6px">（クリックで閉じる）</div>`;
+    <div style="font-size:13px;color:#666">${esc(T('※ 1台100円（ジャンク扱い）。付属のストラップにだけ値段がつきました。', '※ 思い出の詰まった機材に値段はつけられませんでした。'))}</div>
+    <div style="font-size:12.5px;color:#999;text-align:center;margin-top:6px">（クリックで閉じる）</div>`;
   d.onclick = () => d.remove(); document.body.appendChild(d); setTimeout(() => d.remove(), 9000);
   sePlay.paper && sePlay.paper();
 }
@@ -6182,11 +6653,21 @@ function makieFx(l) {
   setTimeout(() => o.remove(), 7800);
   logEvent(`撒き餌レンズ「${nm}」を登録 → パクッ。称号「撒き餌で釣られたざーこざーこ💛」`, '🎣');
 }
+/* デバッグ開放の追従：読み込むたびに、あとから増えた役・階層も開放する（前の版で QV-10 を登録した人も、ログから拾う） */
+let debugSynced = false;
+function debugSync() {
+  if (!META.debug && (state.bodies.some(isDebugBody) || (state.events || []).some(e => /デバッグ用ボディ「/.test(e.text || '')))) META.debug = 1;
+  if (!META.debug) return;
+  let ch = !debugSynced; const now = Date.now();
+  if ((META.maxDepth || 0) < 500) { META.maxDepth = 500; ch = true; }
+  YAKU.forEach(y => { if (!META.seen[y.id]) { META.seen[y.id] = now; ch = true; } });
+  if (ch) { saveMeta(); debugSynced = true; }
+}
 function unlockAll(name) {   // デバッグ用ボディ（QV-10を100万円）：最深500m・全演出を再生一覧へ・全役を図鑑へ。演出は流さない
   const now = Date.now();
   META.maxDepth = Math.max(META.maxDepth || 0, 500);
   if (!META.fx) META.fx = {};
-  FX_REPLAY.forEach(x => { if (!META.fx[x.id]) META.fx[x.id] = now; });
+  META.debug = 1;   // 演出は「見た」にしない：再生一覧に赤い（未見）ボタンで全部並ぶ。あとで増えた演出も同じ
   YAKU.forEach(y => { if (!META.seen[y.id]) META.seen[y.id] = now; });
   saveMeta();
   logEvent(`デバッグ用ボディ「${name}」（100万円）を登録 → 全開放`, '🛠');
@@ -6236,7 +6717,7 @@ function omoKoboFx(l) {
   const svg = `<svg viewBox="0 0 240 120" aria-hidden="true">
     <rect class="ow-mat" x="6" y="84" width="228" height="30" rx="8"/>
     <g><rect x="150" y="40" width="54" height="46" rx="5" fill="#3a3f46" stroke="#1d2126" stroke-width="2.5"/>${[0, 1, 2, 3, 4, 5].map(i => `<line x1="${156 + i * 8}" y1="42" x2="${156 + i * 8}" y2="84" stroke="#6c737c" stroke-width="2.5"/>`).join('')}
-      <rect x="204" y="34" width="14" height="58" rx="3" fill="#b8bec6" stroke="#1d2126" stroke-width="2.5"/><text x="177" y="104" font-size="9" text-anchor="middle" fill="#2c3e2f" font-weight="700">ピント部</text></g>
+      <rect x="204" y="34" width="14" height="58" rx="3" fill="#b8bec6" stroke="#1d2126" stroke-width="2.5"/><text x="177" y="104" font-size="11" text-anchor="middle" fill="#2c3e2f" font-weight="700">ピント部</text></g>
     <g class="ow-b"><rect x="100" y="44" width="52" height="38" rx="4" fill="#24282e" stroke="#1d2126" stroke-width="2.5"/><rect x="104" y="48" width="10" height="30" rx="2" fill="#7fc3e8" stroke="#2b3a4a" stroke-width="1.5" class="ow-d"/></g>
     <g class="ow-a">${glass(60, 38, 42, 50, '#8fd3ff')}<g class="ow-a2">${glass(60, 38, 42, 50, '#ffc2e0')}<circle cx="81" cy="63" r="13" fill="#fff" opacity=".45"/></g><rect x="60" y="38" width="8" height="50" rx="3" fill="#24282e"/></g>
     <g class="ow-can"><rect x="196" y="96" width="26" height="22" rx="3" fill="#e8e8e8" stroke="#555" stroke-width="2"/><rect x="194" y="92" width="30" height="7" rx="2" fill="#333"/><text x="209" y="111" font-size="6" text-anchor="middle" fill="#555">135</text></g>
@@ -6362,6 +6843,435 @@ function lumixFx(b) {
   setTimeout(() => o.remove(), 10800);
   logEvent(`「${nm}」を登録 → 特攻野郎 Lチーム`, '🪖');
 }
+function hpHello(svg, x, y) {   // 新しい勢力が出てきたら、頭上にあいさつ
+  if (!svg) return; const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+  t.setAttribute('class', 'hp-hi fx-nofin'); t.setAttribute('x', x); t.setAttribute('y', Math.max(18, y)); t.textContent = '＼コンニチワ／';
+  svg.appendChild(t); setTimeout(() => t.remove(), 4800);
+}
+function heptarchyFx() {
+  const m = compute(), own = new Set(heptOwned(m.everBodies).map(k => k.id));
+  const o = document.createElement('div'); o.className = 'hp-ov';
+  const isl = 'M40,170 C40,90 120,30 230,28 C330,20 420,40 500,80 C580,115 610,180 585,250 C560,320 470,335 380,330 C300,345 200,340 130,310 C70,285 40,235 40,170 Z';
+  const kSvg = HEPT_KINGDOMS.map(k => `<g class="hp-k" data-k="${k.id}" style="opacity:0"><circle cx="${k.x}" cy="${k.y}" r="${k.r}" fill="#d9c08f" stroke="#7a5f36" stroke-width="2"/><text class="hp-lbl" x="${k.x}" y="${k.y + 5}">${esc(k.l)}</text>${own.has(k.id) ? `<text class="hp-you" x="${k.x}" y="${k.y + k.r + 14}">★あなたの国</text>` : ''}</g>`).join('');
+  o.innerHTML = `<div class="hp-cap">世界史資料映像</div><div class="hp-ttl">『ミラーレス七王国と、2013年のフルサイズ征服』</div>
+    <svg viewBox="0 0 640 360" aria-hidden="true"><rect width="640" height="360" fill="#2e4a5a"/><path d="${isl}" fill="#c8ad7a" stroke="#6b5432" stroke-width="3"/>
+      <g class="hp-arrow" stroke="#7a1d12" stroke-width="3" fill="none"><path d="M130,175 Q210,120 260,170"/><path d="M480,170 Q400,230 340,270"/><path d="M300,105 Q330,140 305,150"/><path d="M180,80 Q240,120 270,160"/></g>
+      <circle class="hp-ink" cx="640" cy="180" r="0" fill="#0c0b0a"/>${kSvg}</svg>
+    <div class="hp-sub"></div>
+    <div class="hp-end">完 ── そして時代は、フルサイズの戦国時代へ<small>${esc(T('あなたが推した王国は、教科書の1行になった。それでも防湿庫の中では、まだ王を名乗っている。', 'どの王国のカメラも、いまもちゃんと写ります。歴史の脚注を、ぜひ持ち出して撮ってください。'))}</small></div>`;
+  document.body.appendChild(o);
+  const sub = o.querySelector('.hp-sub'), K = id => o.querySelector(`.hp-k[data-k="${id}"]`);
+  const svg = o.querySelector('svg');
+  const show = id => { const g = K(id), k = HEPT_KINGDOMS.find(x => x.id === id); if (g) { g.style.opacity = 1; g.classList.add('on'); setTimeout(() => g.classList.remove('on'), 3000); if (k) hpHello(svg, k.x, k.y - k.r - 6); } };
+  /* 事実：Q（2011・1/2.3型）、Nikon 1（2011・秒60コマ・像面位相差AF）、NEX（2010・薄型、アプリは2012年のNEX-5R／NEX-6から）、EOS M（2012。Kiss M は2018年）、
+     MFT（2008〜）、富士X（2012〜）、サムスンNX（2010〜。2015年ごろに撤退）。初代 α7／α7R は2013年。NEX の名前は α に統一。MFT と富士Xは今も続く */
+  const L = [
+    ['西暦2010年代初頭。'],
+    ['一眼レフという巨大帝国の片隅で、ちっぽけな島国「コンパクト・ミラーレス諸島」は、群雄割拠の時代を迎えていた。'],
+    ['諸王たちは限られた領土を巡り、日夜、奇妙な小競り合いを繰り返した。', () => o.classList.add('war')],
+    ['西の果てには、コンデジと同じ豆粒の領土（1/2.3型）でありながら、玩具のような武器を並べて独立を宣言した小国、PENTAX Q。', () => show('q')],
+    ['北の海からは、秒間60コマという異常な速度の騎馬隊を揃えながら、本国（Fマウント）への配慮ゆえに、1型という狭い土地に留まり続けた謎の国家、Nikon 1。', () => show('n1')],
+    ['東の海岸では、極薄の城壁と「アプリ」という呪術で勢力を広げた新興国、NEX。', () => show('nex')],
+    ['そして南の大地には、動画切り替えのスイッチという不可解な法律を敷きながら、のちに「Kiss」の御旗の下で民衆の圧倒的支持を得る大王国、EOS M。', () => show('eosm')],
+    ['ほかにも、中央の高原を治めるマイクロフォーサーズ連合、北西の富士の国、南東の海に浮かぶサムスンNX。七つの王国が、この島にひしめいていた。', () => { show('mft'); show('fx'); show('nx'); }],
+    ['誰が覇権を握るのか。民衆も、そして諸王自身も、この島国での勝敗こそが歴史のすべてであると信じて疑わなかった。'],
+    ['――しかし、2013年。', () => { o.classList.remove('war'); }],
+    ['海の向こうから、まったく異なる次元の兵力を持つ一団が上陸する。'],
+    ['のちに歴史家たちが「ノルマン・コンクエスト（フルサイズ征服）」と呼ぶことになる、初代α7の来航である。', () => { o.classList.add('conq'); hpHello(svg, 560, 120); }],
+    ['征服者たちは、七王国の小さなルールや領土争いなど、一切関心がなかった。圧倒的なセンサーサイズという重装騎兵で、島国を丸ごと飲み込んだのである。'],
+    ['こうして、あれほど白熱した七王国時代は、歴史の小さな脚注へと追いやられた。'],
+    ['東の海岸で栄えたNEXは、征服者の一族（α）に吸収されてその名を消し、南の大王国EOS Mは、民衆に愛されたまま静かに滅びた。'],
+    ['西の小国Qと、北の謎の国家Nikon 1も、いつしか地図から消えた。サムスンNXは、海の向こうへ去った。'],
+    ['ただ、中央の高原と北西の富士の国だけは、黒く塗られた地図の上で、いまも小さな旗を立て続けている。', () => ['mft', 'fx'].forEach(id => K(id).classList.add('alive'))],
+    ['今日、あの頃のミラーレス七王国の勝敗を覚えている者は、ほとんどいない。'],
+  ];
+  let t = 1200, stopAt = 0;
+  L.forEach(([txt, fn], i) => {
+    if (i === 9) stopAt = t / 1000;
+    setTimeout(() => { sub.classList.add('fade'); setTimeout(() => { sub.textContent = txt; sub.classList.remove('fade'); if (fn) fn(); }, 350); }, t);
+    t += 1400 + txt.length * 70;
+  });
+  sePlay.hept(stopAt);
+  setTimeout(() => { seTone({f: 41, f2: 30, dur: 2.5, type: 'sine', peak: 0.35, at: 0}); }, stopAt * 1000 + 6000);   // 征服者の上陸（低い地鳴り）
+  setTimeout(() => o.classList.add('fin'), t + 600);
+  setTimeout(() => o.remove(), t + 9000);
+  o.style.animationDuration = `${(t + 9000) / 1000}s`;
+  logEvent('ミラーレス七王国の機材がそろう → 世界史資料映像『ミラーレス七王国と、2013年のフルサイズ征服』', '📜');
+}
+function f4Fx(b) {
+  const o = document.createElement('div'); o.className = 'f4-ov';
+  const sp = x => `<i>${x}</i>`;
+  o.innerHTML = `<div class="f4-ttl">ショート小ネタ　ニコン F4『つや消しの果て』</div>
+    <svg viewBox="0 0 300 190" aria-hidden="true">
+      <defs><linearGradient id="f4B" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2c2f"/><stop offset="1" stop-color="#121213"/></linearGradient>
+        <linearGradient id="f4Gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+      <rect x="62" y="44" width="34" height="14" rx="3" fill="#222"/><rect x="204" y="44" width="40" height="14" rx="3" fill="#222"/><ellipse cx="224" cy="45" rx="16" ry="4" fill="#3a3a3d"/>
+      <path d="M112,58 L124,14 L176,14 L188,58 Z" fill="url(#f4B)" stroke="#000" stroke-width="2"/>
+      <text x="150" y="44" fill="#e8e8e8" font-size="15" font-weight="700" font-style="italic" font-family="Arial Black, Arial, sans-serif" text-anchor="middle">Nikon</text>
+      <rect x="18" y="56" width="264" height="104" rx="12" fill="url(#f4B)" stroke="#000" stroke-width="2"/>
+      <path d="M18,70 Q18,56 32,56 L70,56 Q82,56 82,72 L82,146 Q82,160 68,160 L32,160 Q18,160 18,146 Z" fill="#161617"/>
+      <circle cx="160" cy="108" r="46" fill="#1b1b1d" stroke="#000" stroke-width="2"/><circle cx="160" cy="108" r="38" fill="#0e0e10" stroke="#444" stroke-width="2"/>
+      <circle cx="160" cy="108" r="26" fill="#14203a"/><ellipse cx="151" cy="99" rx="8" ry="4" fill="#9fb4e8" opacity=".3" transform="rotate(-30 151 99)"/>
+      <text x="252" y="80" fill="#cfcfcf" font-size="12" font-weight="700" font-family="Arial, sans-serif" text-anchor="middle">F4</text>
+      <g class="f4-shine" fill="none" stroke-linecap="round">
+        <path d="M124,15 L176,15" stroke="#d9d9de" stroke-width="3"/><path d="M113,57 L124,16" stroke="#bdbdc4" stroke-width="2.5"/><path d="M187,57 L176,16" stroke="#9a9aa1" stroke-width="2"/>
+        <path d="M30,57 L70,57" stroke="#e2e2e8" stroke-width="3"/><path d="M19,70 L19,146" stroke="#c9c9cf" stroke-width="3"/><path d="M22,152 Q26,159 34,159" stroke="#aaaab2" stroke-width="2.5"/>
+        <path d="M84,57 L270,57" stroke="#8d8d94" stroke-width="2"/><path d="M281,70 L281,146" stroke="#b2b2ba" stroke-width="2.5"/>
+        <ellipse cx="38" cy="100" rx="9" ry="26" fill="#ffffff" fill-opacity=".14" stroke="none"/><ellipse cx="224" cy="44" rx="12" ry="2.5" stroke="#e9e9ef" stroke-width="2"/>
+      </g>
+      <rect class="f4-glint" x="0" y="10" width="40" height="160" fill="url(#f4Gl)" opacity="0" transform="skewX(-18)"/></svg>
+    <div class="f4-sub"></div>
+    <div class="f4-aa"><pre>                ${sp('+')}
+          ∧＿∧ ${sp('+')}
+        （0ﾟ・∀・） <b>ﾜｸﾜｸﾃｶﾃｶ</b>
+        （0ﾟ∪ ∪ ${sp('+')}
+        と＿_）__） ${sp('+')}
+              ${sp('+')}  ${sp('+')}</pre></div>`;
+  document.body.appendChild(o);
+  const sub = o.querySelector('.f4-sub');
+  /* 事実：F4 は1988年発売のフラッグシップ機、デザインはジウジアーロ（Italdesign）。外装の材質は確かめていないので「つや消しの黒いボディ」とだけ書く */
+  const L = [
+    ['1988年。'],
+    ['プロフェッショナルの現場に現れた、ニコンのフラッグシップ機、F4。'],
+    ['ジウジアーロが手がけた、端正な、つや消しの黒いボディ。'],
+    ['――だが、現場で使い込まれた個体は、みな同じ運命をたどる。'],
+    ['塗装が擦れ、角が光り、やがて新品の面影を失うほどに……', () => o.classList.add('shine')],
+  ];
+  let t = 900;
+  L.forEach(([txt, fn]) => {
+    setTimeout(() => { sub.classList.add('fade'); setTimeout(() => { sub.textContent = txt; sub.classList.remove('fade'); if (fn) fn(); }, 400); }, t);
+    t += 1500 + txt.length * 75;
+  });
+  t += 2200;   // 光っていくのを、少し見せる
+  sePlay.f4(t / 1000);
+  setTimeout(() => o.classList.add('s2'), t);   // 暗転して AA。ここからは無音
+  setTimeout(() => o.remove(), t + 9000);
+  o.style.animationDuration = `${(t + 9000) / 1000}s`;
+  logEvent(`${(b && (b.model || b.name)) || 'ニコン F4'} を登録 → ショート小ネタ『つや消しの果て』（ﾜｸﾜｸﾃｶﾃｶ）`, '✨');
+}
+function tsutsuFx(b) {
+  const o = document.createElement('div'); o.className = 'ts-ov';
+  o.innerHTML = `<div class="ts-tl"></div><div class="ts-ttl">ドキュメント『筒をつくった男たち ― 画面を捨てた技術者 ―』</div>
+    <svg viewBox="0 0 300 200" aria-hidden="true">
+      <g class="ts-ph"><rect x="30" y="40" width="80" height="150" rx="12" fill="#1c1f26" stroke="#888" stroke-width="3"/><rect x="38" y="52" width="64" height="122" rx="4" fill="#3a4a5a"/></g>
+      <ellipse cx="190" cy="70" rx="58" ry="18" fill="#2a2a2a" stroke="#777" stroke-width="2"/><rect x="132" y="70" width="116" height="90" fill="#222"/><ellipse cx="190" cy="160" rx="58" ry="18" fill="#333" stroke="#777" stroke-width="2"/>
+      <ellipse cx="190" cy="70" rx="40" ry="12" fill="#0d1b2a"/><ellipse cx="182" cy="67" rx="10" ry="3" fill="#7fb3ff" opacity=".7"/>
+      <text x="190" y="122" fill="#cfcfcf" font-size="13" font-family="sans-serif" text-anchor="middle">LENS STYLE</text></svg>
+    <div class="ts-sub"></div>
+    <div class="ts-end">『画面を捨てた男たちが、最後に見たもの。』<br>『それは、3眼になったスマホの背中だった。』<small>${esc(T('あなたの防湿庫には、まだその「筒」が眠っている。スマホの機種変更、もう何回目ですか。', 'いまでも、つながれば、ちゃんと写ります。古いスマホに入れておくと、案外いい相棒です。'))}</small><i>※ 会議室のセリフは、再現イメージです。</i></div>`;
+  document.body.appendChild(o);
+  const sub = o.querySelector('.ts-sub'), tl = o.querySelector('.ts-tl');
+  const TL = x => () => { tl.textContent = x; tl.classList.add('on'); };
+  /* 事実：DSC-QX100（1型・カール ツァイス、2013年秋）／ILCE-QX1（APS-C・Eマウント、2014年10月）／OLYMPUS AIR A01（オープンプラットフォームカメラ、SDK公開、2015年3月）。
+     2018年には背面3眼のスマホ（HUAWEI P20 Pro）。AIR の生産終了の時期は確かめられていないので、年は書かない */
+  const L = [
+    ['2013年。東京。', TL('2013年　東京')],
+    ['スマートフォンの波が、カメラ業界を飲み込もうとしていた。'],
+    ['会議室に、重い沈黙が流れる。<small>「……もう、誰もコンデジを買わない」</small>'],
+    ['その時、ひとりの男が口を開いた。<small>「だったら、液晶画面を捨てよう。……ただの『筒』を作るんだ」</small>'],
+    ['その名は、レンズスタイルカメラ。DSC-QX100。', TL('2013年　DSC-QX100')],
+    ['1型センサーと、カール ツァイスのレンズを筒に詰め込み、Wi-Fiで、スマホと合体させる。', () => o.classList.add('ph')],
+    ['前代未聞の挑戦だった。'],
+    ['翌年。技術者たちの情熱は、ついに一線を越えた。APS-Cセンサーを積み、Eマウントのレンズを付け替えられる筒、QX1。', TL('2014年　ILCE-QX1')],
+    ['そして、撮影の仕組みを開発者に開放した、自由すぎる筒。OLYMPUS AIR A01。', TL('2015年　OLYMPUS AIR A01')],
+    ['誰も止めることは、できなかった。'],
+    ['――しかし。', () => { tl.classList.remove('on'); o.classList.add('cold'); }],
+    ['運命の日は、静かにやってきた。'],
+    ['シャッターチャンスが来てから、スマホとつながるまで、数秒。つながった頃には、猫はもう、いなかった。'],
+    ['映像はカクつき、カメラとスマホの電池が、別々に減っていく。'],
+    ['大きなレンズを付けてみれば、スマホにカメラが付いているのか、レンズにスマホがぶら下がっているのか、分からない姿になっていた。'],
+    ['そして、スマホのカメラは、異常な速さで進化した。2018年には、背中にカメラが3つ並ぶスマホが現れる。', TL('2018年')],
+    ['人々は気づいた。<small>「……普通に、スマホで撮ればいい」</small>', () => tl.classList.remove('on')],
+    ['新しい筒が生まれたのは、2013年からの、わずか数年だった。筒たちは、いつしか静かに、店頭から姿を消した。'],
+  ];
+  let t = 1200, stopAt = 0, sadAt = 0;
+  L.forEach(([txt, fn], i) => {
+    if (i === 10) stopAt = t / 1000;
+    if (i === 15) sadAt = t / 1000;
+    setTimeout(() => { sub.classList.add('fade'); setTimeout(() => { sub.innerHTML = txt; sub.classList.remove('fade'); if (fn) fn(); }, 400); }, t);
+    t += 1500 + txt.replace(/<[^>]+>/g, '').length * 75;
+  });
+  sePlay.tsutsu(stopAt, sadAt);
+  setTimeout(() => o.classList.add('fin'), t + 600);
+  setTimeout(() => o.remove(), t + 10000);
+  o.style.animationDuration = `${(t + 10000) / 1000}s`;
+  logEvent(`${(b && (b.model || b.name)) || 'レンズスタイルカメラ'} を登録 → ドキュメント『筒をつくった男たち』`, '🥫');
+}
+function heroFx(id) {
+  const h = HERO_2018[id]; if (!h) return;
+  const o = document.createElement('div'); o.className = 'hr-ov s0';
+  o.style.setProperty('--c1', h.c1); o.style.setProperty('--c2', h.c2);
+  o.innerHTML = `<div class="hr-bg"></div><div class="hr-flash"></div><div class="hr-in">
+    <div class="hr-file">CHARACTER FILE ／ 2018</div><div class="hr-ep">${esc(h.ep)}</div><div class="hr-nm">${esc(h.nm)}</div><div class="hr-mk">${esc(h.mk)}</div>
+    <div class="hr-box">
+      <div class="hr-p hr-p2"><div class="hr-st">${h.st.map(([k, v]) => `<span>${esc(k)}</span><i style="width:${v}%"></i>`).join('')}</div><div class="hr-sk"><b>${esc(h.sk[0])}</b>${esc(h.sk[1])}</div></div>
+      <div class="hr-p hr-p3"><div class="hr-wk">弱点</div><div class="hr-wl">${h.wk.map((w, i) => `<div style="animation-delay:${0.6 + i * 1.7}s">${w}</div>`).join('')}</div></div>
+      <div class="hr-p hr-p4"><div class="hr-af">${h.af.map((w, i) => `<div style="animation-delay:${i * 1.9}s">${w}</div>`).join('')}</div><div class="hr-last" style="animation:nexIn .6s ease ${h.af.length * 1.9 + 0.4}s both">${esc(T(h.last[0], h.last[1]))}</div><div class="hr-note">※ 開発者や民衆のセリフ、ネットの声は、言い回しをイメージで書いています。</div></div>
+    </div></div>`;
+  document.body.appendChild(o);
+  const p3 = 11500, p4 = p3 + 1500 + h.wk.length * 1700 + 1500, end = p4 + h.af.length * 1900 + 5500;
+  setTimeout(() => o.classList.replace('s0', 's1'), 60);
+  setTimeout(() => o.classList.replace('s1', 's2'), 4200);
+  setTimeout(() => o.classList.replace('s2', 's3'), p3);
+  setTimeout(() => o.classList.replace('s3', 's4'), p4);
+  sePlay.hero([p3 / 1000, p4 / 1000]);
+  setTimeout(() => o.remove(), end);
+  o.style.animationDuration = `${end / 1000}s`;
+  logEvent(`${h.nm} を登録 → 人物紹介「${h.ep.replace(/[―\s]/g, '')}」`, h.em);
+}
+function hept2Fx() {
+  const o = document.createElement('div'); o.className = 'hp-ov';
+  const isl = 'M40,170 C40,90 120,30 230,28 C330,20 420,40 500,80 C580,115 610,180 585,250 C560,320 470,335 380,330 C300,345 200,340 130,310 C70,285 40,235 40,170 Z';
+  o.innerHTML = `<div class="hp-cap">世界史資料映像・第二部</div><div class="hp-ttl">『2018年・二大帝国の反撃と、静かなるα7 III』</div>
+    <svg viewBox="0 0 640 360" aria-hidden="true"><rect width="640" height="360" fill="#2e4a5a"/><path d="${isl}" fill="#0c0b0a" stroke="#6b5432" stroke-width="3"/>
+      <text x="320" y="200" fill="#f1e6cf" font-size="64" text-anchor="middle" font-family="serif">α</text>
+      <g class="h2-ar"><path d="M320,0 L320,95" stroke="#f2c200" stroke-width="18"/><path d="M290,85 L320,130 L350,85 Z" fill="#f2c200"/><text x="360" y="40" fill="#f2c200" font-size="18" font-weight="700">ニコン Z</text></g>
+      <g class="h2-ar"><path d="M320,360 L320,265" stroke="#d7261e" stroke-width="18"/><path d="M290,275 L320,230 L350,275 Z" fill="#d7261e"/><text x="360" y="335" fill="#ff6b61" font-size="18" font-weight="700">キヤノン EOS R</text></g>
+      <g class="h2-a3"><circle cx="230" cy="185" r="26" fill="#e9c46a" stroke="#fff2c4" stroke-width="3"/><text x="230" y="190" fill="#2a1d0c" font-size="14" font-weight="800" text-anchor="middle">α7 III</text></g>
+      <g class="h2-l"><circle cx="560" cy="210" r="18" fill="#3a7bd5" stroke="#cfe0ff" stroke-width="2"/><text x="560" y="245" fill="#cfe0ff" font-size="14" font-weight="700" text-anchor="middle">S1R</text></g></svg>
+    <div class="hp-sub"></div>
+    <div class="hp-end">完 ── 2020年・反撃の狼煙へ<small>${esc(T('あの年、いちばん正しい買い物をしたのは、何も待たなかった人だった。', 'どの国のカメラを選んでも、その後の戦いでちゃんと強くなっていきました。'))}</small></div>`;
+  document.body.appendChild(o);
+  const sub = o.querySelector('.hp-sub'), svg = o.querySelector('svg'), C = (c, ...hi) => () => { o.classList.add(c); hi.forEach(([x, y]) => hpHello(svg, x, y)); };
+  /* 事実：α7 III（2018年3月・瞳AF・秒10コマ・ボディ内手ブレ補正・SD 2スロット・NP-FZ100・約23万円）。Z 7（2018年9月）／Z 6（11月）：マウント径55mm・XQD 1スロット・瞳AFはのちのファームウェアで。
+     EOS R（2018年10月）：ボディ内手ブレ補正なし・SD 1スロット・マルチファンクションバー（後継機には載らず）。カメラグランプリ2019 大賞はパナソニック S1R。EOS R5／R6（2020）、Z 9（2021） */
+  const L = [
+    ['2018年。'],
+    ['フルサイズ征服（ノルマン・コンクエスト）から5年。ソニー「α」の独走が続く戦場に、ついに眠れる二大帝国が兵を挙げた。'],
+    ['ニコン「Z 7／Z 6」、そしてキヤノン「EOS R」である。', C('arm', [400, 22], [430, 314])],
+    ['世界中の民衆が沸き立った。「巨人が目覚めた！」「これぞフルサイズミラーレス元年！」 熱い一年が、始まるはずだった――。'],
+    ['しかし、戦場に現れたのは、いささか奇妙な装備をした軍勢だった。', C('stall')],
+    ['北の王国・ニコン「Z」は、世界最大級のマウント径（55mm）という無敵の城門を携えていたが、兵站（カードスロット）はまさかのシングル。しかも高価なXQDのみ。'],
+    ['さらに主力のAFはどこか煮え切らず、瞳を追う術すら、まだ持っていなかった。（のちにファームウェアで習得する）'],
+    ['南の帝国・キヤノン「EOS R」は、伝説の「R」の名を冠しながら、ボディ内手ブレ補正を持たず、兵站はやはりシングルだった。'],
+    ['そして背中には「マルチファンクションバー」という謎の古代兵器を背負っていた。（この兵器は、のちに歴史の闇へと葬られる）'],
+    ['……その年の春。ソニーはすでに、戦場に一体の兵を置いていた。', C('a3', [230, 150])],
+    ['「α7 III」。瞳AF、秒10コマ、ボディ内手ブレ補正、デュアルスロット、大容量バッテリー。それで約23万円の、完璧なる重装歩兵である。'],
+    ['あれほど熱く語り合われた2018年の戦いは、年末、民衆の静かなる一言によって幕を閉じた。'],
+    ['「……うーん、α7 IIIの勝ちだね。」'],
+    ['（なお翌年、カメラグランプリの大賞を持っていったのは、同じ2018年の秋に名乗りを上げた第三の国、パナソニックの S1R だった）', C('lmt', [560, 182])],
+    ['だが、歴史を知る者は知っている。これは敗北ではなかった。', () => { o.classList.remove('stall'); o.classList.add('back'); sePlay.hept2rise(); }],
+    ['キヤノンは「EOS R5／R6」で王座の奪還へと動き出し、ニコンはのちに「Z 9」という怪物を生む。'],
+    ['そう――戦いは、まだ始まったばかりなのである。'],
+  ];
+  let t = 1200; const at = [];
+  L.forEach(([txt, fn], i) => {
+    at[i] = t / 1000;
+    setTimeout(() => { sub.classList.add('fade'); setTimeout(() => { sub.textContent = txt; sub.classList.remove('fade'); if (fn) fn(); }, 350); }, t);
+    t += 1400 + txt.length * 70;
+  });
+  sePlay.hept2([at[0], at[4], at[9]]);
+  setTimeout(() => o.classList.add('fin'), t + 600);
+  setTimeout(() => o.remove(), t + 9000);
+  o.style.animationDuration = `${(t + 9000) / 1000}s`;
+  logEvent('2018年の機材を登録 → 世界史資料映像・第二部『2018年・二大帝国の反撃と、静かなるα7 III』', '📜');
+}
+function twoMFx(b) {
+  const nm = b ? (b.model || b.name || 'EOS M') : 'EOS M';
+  const both = state.bodies.some(x => x.rank !== 'sold' && isLeicaMBody(x));
+  const o = document.createElement('div'); o.className = 'tm-ov s1';
+  const d = t => `style="animation-delay:${t}s"`;
+  /* 事実：EOS M は2012年7月発表・9月発売。ライカは1954年の M3 から「M」。2012年9月のフォトキナで、番号のない「ライカM」（Typ 240）を発表。
+     ライカがキヤノンに名前で文句を言ったという記録は見つからない（噂・ネタの域） */
+  o.innerHTML = `<div class="tm-ph tm-p1">
+      <div class="tm-t tm-in" ${d(0.3)}>2012年7月。キヤノンが、初めてのミラーレスを発表した。</div>
+      <div class="tm-t tm-in" ${d(1.6)}>名前は──<b>「EOS M」</b>。</div>
+      <div class="tm-t tm-in" ${d(3.2)}>そのころドイツには、1954年の M3 から<br>58年間「M」を名乗ってきたカメラがあった。</div></div>
+    <div class="tm-ph tm-p2">
+      <div class="tm-t tm-in" ${d(0.3)}>そして同じ2012年の9月。そのカメラは番号を捨てて、ただの「M」になった。</div>
+      <div class="tm-plates tm-in" ${d(1.6)}><div class="tm-plate tm-c">EOS <span class="tm-m">M</span><small>2012年9月 発売</small></div><div class="tm-plate tm-l">LEICA <span class="tm-m">M</span><small>2012年9月 発表（Typ 240）</small></div></div>
+      <div class="tm-q tm-in" ${d(3.4)}>ライカは、怒ったのか？</div></div>
+    <div class="tm-ph tm-p3">
+      <div class="tm-rumor tm-in" ${d(0.3)}>言われたとか、言われてないとか。</div>
+      <div class="tm-rumor tm-in" ${d(1.7)}>……でも、そんな記録は、どこにも見つからない。</div>
+      <div class="tm-fin tm-in" ${d(3.2)}>「M」の字は、誰のものでもない。</div>
+      ${both ? `<div class="tm-both tm-in" ${d(4.4)}>あなたの防湿庫には、両方の「M」がある。</div>` : ''}
+      <div class="tm-sub tm-in" ${d(5.4)}>${esc(nm)}<br>${esc(T('片方は家電量販店のワゴンに、もう片方は銀座のショーケースに。同じ「M」でも、値札の桁が違う。', '同じ年に生まれた、ふたつの「M」。どちらも、写真を撮るための大事な道具です。'))}</div></div>`;
+  document.body.appendChild(o);
+  if (sePlay.pashi) sePlay.pashi();
+  setTimeout(() => o.classList.replace('s1', 's2'), 7200);
+  setTimeout(() => { seTone({f: 220, f2: 110, dur: 0.6, type: 'sawtooth', peak: 0.08, at: 0, lp: 900}); }, 7200 + 3400);
+  setTimeout(() => o.classList.replace('s2', 's3'), 14200);
+  setTimeout(() => o.remove(), 30000);
+  logEvent(`「${nm}」を登録 → ふたつのM（EOS M とライカM）`, 'Ⓜ️');
+}
+function eosMFx(b) {
+  const nm = b ? (b.model || b.name || 'EOS M') : 'EOS M';
+  const o = document.createElement('div'); o.className = 'em-ov s1';
+  const d = t => `style="animation-delay:${t}s"`;
+  /* 事実：EOS M は2012年9月、キヤノン初のミラーレス。CMは「Hello ミラーレス」。上面は撮影モード切り替え（オート／静止画／動画）、P・Av・Tv・M は画面のメニューから。
+     初代はAFの遅さも言われた（のちにファームで改善）。2018年は EOS Kiss M がミラーレスのシリーズ別年間販売台数シェア1位（BCN）。新機種は M50 Mark II（2020）まで */
+  const bubs = ['「いや、そんなに動画にすぐ切り替えるか？」', '「スチルで本気で撮らせる気ないだろ」', '「AF、遅くない？」', '「キヤノン、これ本気で出したのか？」'];
+  o.innerHTML = `<div class="em-ph em-p1">
+      <div class="em-lead em-in" ${d(0.2)}>キヤノンから、ついにレンズ交換式ミラーレスが登場！</div>
+      <div class="em-name em-in" ${d(0.9)}>EOS <b>M</b></div>
+      <div class="em-copy em-in" ${d(1.8)}>「<b>Hello</b> ミラーレス」</div>
+      <div class="em-txt em-in" ${d(2.8)}>2012年。人気俳優をそろえたCMで、鳴り物入りのデビュー……のはずだった。</div></div>
+    <div class="em-ph em-p2">
+      <div class="em-lead em-in" ${d(0.2)}>なのに蓋を開けてみれば、UIが妙に煮え切らない。</div>
+      <div class="em-top em-in" ${d(1)}><div class="em-btn"></div><div class="em-sw">動画<small>切り替え</small></div></div>
+      <div class="em-txt em-in" ${d(1.8)}>シャッター周りの一等地には「動画切り替え」のスイッチ。</div>
+      <div class="em-menu em-in" ${d(3)}><div style="--i:0">MENU</div><div style="--i:1">└ 撮影モード</div><div style="--i:2">　└ <b>P・Av・Tv・M</b>（なぜか奥底）</div></div></div>
+    <div class="em-ph em-p3">
+      <div class="em-bubs">${bubs.map((t, i) => `<div class="em-bub" style="--r:${[-3, 2, -2, 3][i]}deg;animation-delay:${0.3 + i * 0.7}s">${esc(t)}</div>`).join('')}</div>
+      <div class="em-txt em-in" ${d(3.4)}>――カメラ好きは、口々に文句を言った。</div>
+      <div class="em-but em-in" ${d(5)}>……が。</div></div>
+    <div class="em-ph em-p4">
+      <div class="em-hit">商業的には、大ヒット。</div>
+      <div class="em-rank em-in" ${d(1.2)}>2018年、ミラーレスの年間販売台数で<b>1位</b>「EOS Kiss M」（BCN調べ）</div>
+      <div class="em-txt em-in" ${d(2.4)}>結局、「EOS Kiss」の名前と手頃な値段が、このカメラの価値をすべて決めてしまったのだ。</div>
+      <div class="em-note em-in" ${d(3.6)}>（EF-Mレンズがほとんど増えなくても、日本の家電量販店では飛ぶように売れた）</div></div>
+    <div class="em-ph em-p5">
+      <div class="em-txt em-in" ${d(0.3)}>そして今、EOS M は静かに姿を消し、時代は EOS R シリーズへ。</div>
+      <div class="em-fin em-in" ${d(1.8)}>……まぁ、結果よければすべてよし、である。</div>
+      <div class="em-sub em-in" ${d(3.2)}>${esc(nm)}<br>${esc(T('カメラ好きの文句は、売り上げには一票も入らなかった。家族写真を撮る人たちが、黙ってレジに並んだからだ。', '手頃で小さくて、ちゃんと写る。それをたくさんの人に届けた、えらいカメラです。'))}</div></div>`;
+  document.body.appendChild(o);
+  sePlay.eosm();
+  setTimeout(() => o.classList.replace('s1', 's2'), 6200);
+  setTimeout(() => o.classList.replace('s2', 's3'), 13600);
+  setTimeout(() => o.classList.replace('s3', 's4'), 23000);
+  setTimeout(() => o.classList.replace('s4', 's5'), 30000);
+  setTimeout(() => o.remove(), 38000);
+  logEvent(`「${nm}」を登録 → 結果よければすべてよし（EOS M）`, '🟥');
+}
+function pentaxQFx(b) {
+  const nm = b ? (b.model || b.name || 'PENTAX Q') : 'PENTAX Q';
+  const o = document.createElement('div'); o.className = 'pq-ov s1';
+  const lens = ['#d7261e', '#2f7de1', '#f2b705', '#2fa84f', '#a64ac9', '#ff7a1a', '#555', '#1cb5c9'];
+  const ls = d => lens.map((c, i) => `<div class="pq-l" style="--c:${c};animation-delay:${d + i * 0.14}s"><i></i>0${i + 1}</div>`).join('');
+  /* 事実：初代Q＝1/2.3型・マグネシウム外装・レンズキット店頭予想7万円前後。Q10（2012）で樹脂外装（100色のオーダーカラーのため）。Q7（2013）で1/1.7型。Q-S1（2014）が最後。初代QとQ7は電池を抜くと時計を忘れやすい（オーナーの報告） */
+  const facts = [['2011', '中身はコンデジと同じ1/2.3型センサー。なのにレンズキットは約7万円。'], ['2012', 'Q10で外装はマグネシウムから樹脂に。100色から選べるようになった。'],
+    ['2013', 'Q7でセンサーを1/1.7型に。やっと「本来の姿」──と思ったら、ボディは樹脂のまま。'], ['2014', 'Q-S1は、ほぼ外装の変更だけ。進化はここで止まった。'],
+    ['いま', '電池を抜くと日付を忘れて、時計が過去へタイムスリップする。愛おしい。']];
+  o.innerHTML = `<div class="pq-ph pq-p1"><div class="pq-idea">「コンパクトカメラのレンズが交換できたら、面白くね？」</div>
+      <div class="pq-idea2">「やべえ、それ絶対面白いかも」</div></div>
+    <div class="pq-ph pq-p2"><div class="pq-cam"></div><div class="pq-lenses">${ls(0.8)}</div>
+      <div class="pq-copy">手のひらサイズのボディで、レンズ交換して楽しめる。<br>そんな夢のカメラが登場した。</div>
+      <div class="pq-name">PENTAX <b>Q</b></div>
+      <div class="pq-fact">2011年。レンズ交換式で世界最小・最軽量（発売当時）／レンズは「01」から「08」まで</div></div>
+    <div class="pq-ph pq-p3"><div class="pq-drop">${ls(0)}</div>
+      <div class="pq-but">面白かった。本当に面白かったんだが……</div>
+      <div class="pq-facts">${facts.map(([y, t], i) => `<div class="pq-f" style="animation-delay:${2 + i * 1.6}s"><b>${esc(y)}</b>${esc(t)}</div>`).join('')}</div>
+      <div class="pq-tele" style="animation-delay:${2 + facts.length * 1.6 + 0.6}s">……でも300mmのレンズを付けると、換算1400mm相当（Q7・Q-S1にKマウントアダプター）。まだ許せる。</div>
+      <div class="pq-say" style="animation-delay:${2 + facts.length * 1.6 + 2.6}s">うん。</div>
+      <div class="pq-say last" style="animation-delay:${2 + facts.length * 1.6 + 3.8}s">まぁ、そういうことに。</div>
+      <div class="pq-sub" style="animation-delay:${2 + facts.length * 1.6 + 5}s">${esc(nm)}<br>${esc(T('ボケないセンサーのために、ボケを作る機能（ボケコントロール）まで載せた。それでも手放せないのが、このカメラのずるいところ。', '手のひらに乗るレンズ交換式。いま手に取っても、やっぱり面白いカメラです。'))}</div></div>`;
+  document.body.appendChild(o);
+  sePlay.pentaxq();
+  setTimeout(() => o.classList.replace('s1', 's2'), 4800);
+  setTimeout(() => o.classList.replace('s2', 's3'), 11600);
+  setTimeout(() => o.remove(), 32000);
+  logEvent(`「${nm}」を登録 → 面白かった。（PENTAX Q）`, '🔴');
+}
+function nikon1Fx(b) {
+  const nm = b ? (b.model || b.name || 'Nikon 1') : 'Nikon 1';
+  const yrs = Math.max(15, new Date().getFullYear() - 2011);
+  const o = document.createElement('div'); o.className = 'n1-ov s1';
+  const d = t => `style="animation-delay:${t}s"`;
+  o.innerHTML = `<div class="n1-ph n1-p1">
+      <div class="n1-lead n1-in" ${d(0.3)}>ニコンのレンズ交換式ミラーレスの先駆け、<b>Nikon 1</b>（2011年）。</div>
+      <div class="n1-mag n1-in" ${d(1.2)}><div class="n1-kick">DEVELOPER INTERVIEW</div><div class="n1-ttl">開発者インタビューは、美辞麗句で飾られていた。</div>
+        <div class="n1-q n1-in" ${d(2.4)}>「小型化と高速性の理想形」</div><div class="n1-q n1-in" ${d(3.4)}>「新しい映像表現の提案」──。</div>
+        <div class="n1-cap">※言い回しはイメージです</div></div></div>
+    <div class="n1-ph n1-p2">
+      <div class="n1-open n1-in" ${d(0.2)}>でも、蓋を開けてみれば──</div>
+      <div class="n1-pt n1-in" ${d(1.0)}>APS-Cでもマイクロフォーサーズでもなく、<b>あえての1型センサー</b>。</div>
+      <div class="n1-pt n1-in" ${d(2.2)}>なのにAFと連写だけ<b>秒間20〜60コマ</b>という、異次元のオーバースペック。</div>
+      <div class="n1-honest n1-in" ${d(3.6)}>正直に言おう。あれは──</div>
+      <div class="n1-stamps"><div class="n1-stamp" style="--r:-6deg;animation-delay:4.3s">一眼レフを食わないための忖度</div><div class="n1-stamp" style="--r:5deg;animation-delay:5s">像面位相差AFの実験機</div></div></div>
+    <div class="n1-ph n1-p3">
+      <div class="n1-notes"><div class="n1-note" style="--r:-3deg;animation-delay:.3s">ベストショットを自動で選ぶ<small>スマートフォトセレクター</small></div>
+        <div class="n1-note" style="--r:4deg;animation-delay:.9s">スロー動画と静止画を同時に残す<small>モーションスナップショット</small></div></div>
+      <div class="n1-early n1-in" ${d(2)}>買ったユーザーは、みんな言った。<b>「コンセプトが早すぎる」</b></div></div>
+    <div class="n1-ph n1-p4">
+      <div class="n1-now n1-in" ${d(0.3)}>そして${yrs}年経った今になって見ても、まだ早すぎる。</div>
+      <div class="n1-res n1-in" ${d(1.8)}>結果、同じ1型センサーでレンズを固定したライバル（<b>RX100</b>）だけが大成功し、Nikon 1 は2018年に、静かに消えた。</div>
+      <div class="n1-fin n1-in" ${d(4.2)}>先進性が飛び抜けているのも、考え物である。</div>
+      <div class="n1-sub n1-in" ${d(5.6)}>${esc(nm)}<br>${esc(T('忖度で小さくして、実験で速くした。その答え合わせは、7年後に大きなセンサーのZマウントで行われた。', '小さなボディに、速さの夢を詰めこんだカメラ。いま使っても、AFの速さと連写は十分に楽しめます。'))}</div></div>`;
+  document.body.appendChild(o);
+  sePlay.nikon1();
+  setTimeout(() => o.classList.replace('s1', 's2'), 6200);
+  setTimeout(() => o.classList.replace('s2', 's3'), 13600);
+  setTimeout(() => o.classList.replace('s3', 's4'), 19400);
+  setTimeout(() => o.remove(), 32000);
+  logEvent(`「${nm}」を登録 → 先進性が飛び抜けているのも考え物（Nikon 1）`, '1️⃣');
+}
+function nexFx(b) {
+  const nm = b ? (b.model || b.name || 'NEX') : 'NEX';
+  const o = document.createElement('div'); o.className = 'nex-ov s1';
+  const d = t => `style="animation-delay:${t}s"`;
+  /* 事実：NEX-3／NEX-5（2010）は APS-C。カメラアプリ（PlayMemories Camera Apps）は2023年に有償販売、2025年8月にダウンロードを終了。α7（2013）でフルサイズのEマウント。NEXの名前は α5000／α6000 などの「α」に統一されて消えた */
+  o.innerHTML = `<div class="nx-ph nx-p1">
+      <div class="nx-kick nx-in" ${d(0.1)}>ソニー・NEXシリーズ 追悼＆感謝イベント</div>
+      <div class="nex-logo nx-in" ${d(0.4)}>NEX</div>
+      <svg class="nex-cam nx-in" ${d(0.8)} viewBox="0 0 240 160" aria-hidden="true"><defs><linearGradient id="nxB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55585e"/><stop offset=".08" stop-color="#2b2d31"/><stop offset="1" stop-color="#141518"/></linearGradient><radialGradient id="nxG" cx=".38" cy=".34" r=".75"><stop offset="0" stop-color="#6a7fb8"/><stop offset=".35" stop-color="#1d2a4a"/><stop offset=".7" stop-color="#07090f"/><stop offset="1" stop-color="#0f1116"/></radialGradient><linearGradient id="nxS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2f3f5"/><stop offset=".5" stop-color="#9ea2a8"/><stop offset="1" stop-color="#dfe1e4"/></linearGradient></defs><rect x="22" y="6" width="26" height="8" rx="3" fill="#8d9096"/><ellipse cx="35" cy="6.5" rx="9" ry="2.6" fill="#c9ccd1"/><rect x="8" y="13" width="224" height="104" rx="14" fill="url(#nxB)"/><path d="M8,27 Q8,13 22,13 L58,13 Q66,13 66,24 L66,106 Q66,117 56,117 L22,117 Q8,117 8,103 Z" fill="#1b1c1f"/><g stroke="#2a2b2f" stroke-width="1"><line x1="14" y1="26" x2="60" y2="26"/><line x1="14" y1="31" x2="60" y2="31"/><line x1="14" y1="36" x2="60" y2="36"/><line x1="14" y1="41" x2="60" y2="41"/><line x1="14" y1="46" x2="60" y2="46"/><line x1="14" y1="51" x2="60" y2="51"/><line x1="14" y1="56" x2="60" y2="56"/><line x1="14" y1="61" x2="60" y2="61"/><line x1="14" y1="66" x2="60" y2="66"/><line x1="14" y1="71" x2="60" y2="71"/><line x1="14" y1="76" x2="60" y2="76"/><line x1="14" y1="81" x2="60" y2="81"/><line x1="14" y1="86" x2="60" y2="86"/><line x1="14" y1="91" x2="60" y2="91"/><line x1="14" y1="96" x2="60" y2="96"/><line x1="14" y1="101" x2="60" y2="101"/><line x1="14" y1="106" x2="60" y2="106"/><line x1="14" y1="111" x2="60" y2="111"/></g><rect x="20" y="14" width="200" height="2" rx="1" fill="#6d7076" opacity=".7"/><g fill="#0c0c0e"><circle cx="118" cy="19" r=".9"/><circle cx="121" cy="19" r=".9"/><circle cx="124" cy="19" r=".9"/><circle cx="127" cy="19" r=".9"/><circle cx="130" cy="19" r=".9"/></g><text x="219" y="30" fill="#d9dbe0" font-size="11" font-weight="700" font-family="Helvetica Neue, Arial, sans-serif" text-anchor="end" letter-spacing="1">SONY</text><circle cx="76" cy="26" r="3.2" fill="#3b2a1a" stroke="#666" stroke-width=".8"/><circle cx="146" cy="80" r="66" fill="url(#nxS)"/><circle cx="146" cy="80" r="62" fill="#141518"/><g stroke="#2a2c30" stroke-width="2.2"><circle cx="146" cy="80" r="60" fill="none"/><circle cx="146" cy="80" r="57" fill="none"/><circle cx="146" cy="80" r="54" fill="none"/></g><circle cx="146" cy="80" r="50" fill="#1e2024" stroke="#3a3c40" stroke-width="1"/><path id="nxT" d="M106,80 A40,40 0 0 1 186,80" fill="none"/><text fill="#cfd2d8" font-size="7.5" font-family="Helvetica Neue, Arial, sans-serif" letter-spacing=".6"><textPath href="#nxT" startOffset="50%" text-anchor="middle">E 3.5-5.6/18-55 OSS</textPath></text><circle cx="146" cy="80" r="36" fill="url(#nxG)" stroke="#000" stroke-width="2"/><ellipse cx="133" cy="67" rx="11" ry="6" fill="#c7d6ff" opacity=".35" transform="rotate(-30 133 67)"/><circle cx="158" cy="92" r="4" fill="#8a5cff" opacity=".35"/></svg><div class="nex-thin nx-in" ${d(1.1)}>← マウントがはみ出る →</div>
+      <div class="nx-copy nx-in" ${d(1.6)}>先進の未来デザイン！</div>
+      <div class="nx-copy nx-in" ${d(2.2)}>最先端の大型APS-Cセンサー！</div>
+      <div class="nx-copy nx-in" ${d(2.8)}>マウントがはみ出るほどの、圧倒的な薄型ボディ！</div>
+      <div class="nex-sure nx-in" ${d(3.8)}>――これが売れないわけがない！！</div></div>
+    <div class="nx-ph nx-p2">
+      <div class="nx-eh nx-in" ${d(0.3)}>え？「手前の被写体じゃなくて、背景にピントが合う」？</div>
+      <div class="nx-big nx-in" ${d(1.6)}>そんなの、些細な問題です！</div>
+      <div class="nx-app nx-in" ${d(3)}>カメラにアプリを入れて、新しい楽しみ方もどんどん提供していきますよ！</div>
+      <div class="nx-note nx-in" ${d(4.2)}>（※アプリのストアは、のちに終了）</div></div>
+    <div class="nx-ph nx-p3">
+      <div class="nx-dec nx-in" ${d(0.3)}>……さあ、世界を驚かせたNEX。<br>勢いに乗ったソニーは、ここで歴史的な決断を下します。</div>
+      <div class="nx-quote nx-in" ${d(2.3)}>「デザインをオールドっぽくして、フルサイズをメインにします」</div>
+      <div class="nx-eh2 nx-in" ${d(3.9)}>……えっ？</div>
+      <div class="nex-hit">第二の<b>αショック</b>（α7）が、<br>NEXを襲う！！</div>
+      <div class="nex-soon">COMING SOON!!</div>
+      <div class="nx-gone nx-in" ${d(7.4)}>（そしてNEXの名前は、α6000などの「α」に吸収されて消えた）</div></div>
+    <div class="nx-ph nx-p4">
+      <div class="nx-forget nx-in" ${d(0.4)}>……でも、本当に忘れないでください。</div>
+      <div class="nx-thanks nx-in" ${d(1.8)}>今のソニーの圧倒的な躍進は、<br>間違いなくNEXがあればこそだ！！</div>
+      <div class="nx-clap nx-in" ${d(3.4)}>（拍手と、少しの哀愁で閉幕）</div>
+      <div class="nex-sub nx-in" ${d(4.6)}>${esc(nm)}<br>${esc(T('名前は消えても、Eマウントは残った。あなたの手元にあるのは、いまのαの踏み台です。踏み台は、いまもちゃんと写ります。', 'Eマウントの歴史はここから始まりました。いまのαシリーズに続く道を最初に切り開いた、記念すべきカメラです。'))}</div></div>`;
+  document.body.appendChild(o);
+  sePlay.nex();
+  setTimeout(() => o.classList.replace('s1', 's2'), 6600);
+  setTimeout(() => o.classList.replace('s2', 's3'), 12800);
+  setTimeout(() => { if (sePlay.boom) sePlay.boom(); shakeScreen(); }, 12800 + 5200);
+  setTimeout(() => o.classList.replace('s3', 's4'), 22400);
+  setTimeout(() => { if (sePlay.clap) sePlay.clap(); }, 22400 + 3200);
+  setTimeout(() => o.remove(), 36000);
+  logEvent(`「${nm}」を登録 → NEXシリーズ 追悼＆感謝イベント`, '🆖');
+}
+const CCD_GOD_N = 3;
+function ccdGodFx(n, b) {
+  const nm = b ? (b.model || b.name || 'CCD機') : 'CCD機';
+  const o = document.createElement('div'); o.className = 'cg-ov';
+  /* 白塗りの軍団：両腕を上げ、頭の上で指を組む V8 ポーズ。目のまわりは黒くすすけている */
+  const boy = (i, s) => `<div class="cg-boy" style="animation-delay:${0.25 + (i % 3) * 0.35 + Math.floor(i / 3) * 0.12}s, ${1 + i * 0.07}s;transform-origin:50% 100%;scale:${s}">
+      <div class="cg-yell" style="animation-delay:${1.4 + (i % 4) * 0.11}s">${['CCD!', 'CCD!!', 'シーシーディー!', 'CCD!'][i % 4]}</div>
+      <svg viewBox="0 0 40 90" aria-hidden="true"><g fill="#f4f1ea" stroke="#3a2a20" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M13 34 L5 19 L16 7 M27 34 L35 19 L24 7" fill="none" stroke="#3a2a20" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 34 L5 19 L16 7 M27 34 L35 19 L24 7" fill="none" stroke="#f4f1ea" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="1" width="12" height="9" rx="3"/><path d="M17 2 v7 M20 2 v7 M23 2 v7" stroke="#9a8a78" stroke-width="1"/>
+        <circle cx="20" cy="24" r="7"/><ellipse cx="17" cy="23.5" rx="2.6" ry="2" fill="#1a1a1a" stroke="none"/><ellipse cx="23" cy="23.5" rx="2.6" ry="2" fill="#1a1a1a" stroke="none"/><path d="M16 28 q4 3 8 0" fill="#7a1010" stroke="#222" stroke-width="1"/>
+        <path d="M13 32 h14 l2 28 h-18z"/><path d="M14 60 l-2 28 M26 60 l2 28" stroke="#f4f1ea" stroke-width="5" stroke-linecap="round"/>
+        <path d="M17 38 h6 M17 43 h6 M17 48 h6" stroke="#9a8a78" stroke-width="1"/></g></svg></div>`;
+  const sizes = [0.82, 0.95, 1.08, 0.9, 1.15, 0.9, 1.08, 0.95, 0.82];
+  o.innerHTML = `<div class="cg-dust"></div>
+    <div class="cg-title">CCD is GOD</div>
+    <div class="cg-fire">${esc(`手元のCCD機、${n}台。スミアは祝福、色のにじみは聖痕。`)}</div>
+    <div class="cg-army">${sizes.map((s, i) => boy(i, s)).join('')}</div>
+    <div class="cg-sub">${esc(nm)}<br>${esc(T('CMOSの時代に、わざわざ電池を食う古いセンサーを3台も集めた。白塗りの軍団があなたを讃えています。家族は讃えていません。', 'あの頃のセンサーの色を、3台ぶん集めた人だけが見られる景色です。CCDの色で、今日も撮りに行きましょう。'))}</div>`;
+  document.body.appendChild(o);
+  sePlay.ccdgod();
+  setTimeout(() => o.remove(), 10400);
+  logEvent(`「${nm}」を登録 → CCD is GOD（CCD機 ${n}台）`, '🔥');
+}
+function ccdFx(b) {
+  const nm = b ? (b.model || b.name || 'CCD機') : 'CCD機';
+  const o = document.createElement('div'); o.className = 'ccd-ov';
+  const pts = [['色', '濃い。空が青すぎる'], ['階調', '硬い。白はすぐ飛ぶ'], ['高感度', 'ISO400からザラザラ'], ['太陽', '縦に白い線（スミア）']];
+  o.innerHTML = `<div class="ccd-shot"><div class="ccd-smear"></div><div class="ccd-sun"></div><div class="ccd-lab">スミア</div><div class="ccd-date">'05 8 14</div></div>
+    <div class="ccd-title">CCDの味</div>
+    <div class="ccd-tbl">${pts.map(([k, v], i) => `<div class="ccd-c" style="animation-delay:${3.6 + i * 0.4}s"><b>${esc(k)}</b>${esc(v)}</div>`).join('')}</div>
+    <div class="ccd-sub">${esc(nm)}<br>${esc(T('ノイズも白とびも縦の線も、ぜんぶ「味」と呼べば欠点ではなくなる。中古で数千円だったあの機種が、いまは数万円。味は、相場まで濃くした。', '撮って出しの濃い色は、あの頃のデジカメにしか出せない。色の記憶を持ったセンサーで、今日の景色を撮ってください。'))}</div>`;
+  document.body.appendChild(o);
+  sePlay.ccd();
+  setTimeout(() => o.remove(), 9400);
+  logEvent(`「${nm}」を登録 → CCDの味`, '🟧');
+}
 function foveonFx(b) {
   const nm = b ? (b.model || b.name || 'SIGMA') : 'SIGMA';
   const o = document.createElement('div'); o.className = 'fv-ov';
@@ -6453,6 +7363,17 @@ function grFx(b) {
 }
 /* 更新履歴。t: new=追加 chg=変更 fix=修正 secret=伏字のイベント・役。本文の〔…〕は伏字になる（中の文字は表示しない） */
 const CHANGELOG = [
+  {v: 'v1.2.26', d: '2026-12-18', items: [
+    ['new', 'ニコンのボディを212機種追加：COOLPIX 163機種、フイルムの一眼レフ・レンジファインダー、ニュービス、E2〜E3s、Z の ZR'],
+    ['new', 'ボディに撮像素子の種類（CCD・CMOS・Foveon）を追加'],
+    ['new', 'EF-Mレンズを追加（EF-M18-55mm・18-200mm、シグマ 16・30・56mm F1.4、VILTROX AF 23・33・56mm F1.4）と、レンズスタイルカメラ（QX30・QX1・OLYMPUS AIR A01）'],
+    ['secret', '〔CCDのデジカメ〕を登録すると、新しいイベントと称号が。〔何台か〕そろえると、さらに……'],
+    ['secret', '〔2010年代はじめの小さなミラーレスたち〕を登録すると、それぞれ新しいイベントが起きるように'],
+    ['secret', '〔あの年のフルサイズミラーレス〕や〔画面のないカメラ〕〔テカるフラッグシップ〕にも、新しいイベントを'],
+    ['chg', 'イベントの演出は、クリック（タップ）で次の場面へ進めるように。最後まで行ったらクリックで閉じます（閉じると音楽も止まります）'],
+    ['chg', 'イベントの小さい文字を大きく。NEXのイベントのカメラの絵を描き直しました'],
+    ['fix', '「思い出の演出」の一覧で、αのイベントのマークが「αα」に見えていたのを修正'],
+  ]},
   {v: 'v1.2.25', d: '2026-12-18', items: [
     ['new', 'キヤノンのボディを300機種以上追加：PowerShot（A・S・SX・N ほか）と IXY DIGITAL／IXY の全機種、オートボーイ・キヤノネット・デミ・スナッピィ・110・APSのIXY、FL・FD・Rマウントの一眼レフ、L39のレンジファインダー、フイルムEOS、EOS DCS3 など'],
     ['new', 'マウントを追加：ヤシカ ペンタマチック、キヤノン戦前バヨネット（ハンザキヤノン）、キヤノンJ、キヤノンEX。ボディとレンズも一緒に入れました'],
@@ -6826,6 +7747,18 @@ const CATCHUP_FX = [
   {id: 'sunny16',     test: m => m.everBodies.some(isFilmBody), run: m => sunnyFx(firstOf(m.everBodies, isFilmBody))},
   {id: 'lumix',       test: m => m.everBodies.some(isLumixBody), run: m => lumixFx(firstOf(m.everBodies, isLumixBody))},
   {id: 'foveon',      test: m => m.everBodies.some(isFoveonBody), run: m => foveonFx(firstOf(m.everBodies, isFoveonBody))},
+  {id: 'eosm',        test: m => m.everBodies.some(isEosMBody), run: m => eosMFx(firstOf(m.everBodies, isEosMBody))},
+  {id: 'heptarchy',   test: heptTest, run: () => heptarchyFx()},   // 七王国のうち滅びた国を持っていて、ほかの国か初代α7世代もある
+  {id: 'f4',          test: m => m.everBodies.some(isF4Body), run: () => f4Fx(m0Find(isF4Body))},
+  {id: 'tsutsu',      test: m => m.everBodies.some(isLensStyleBody), run: () => tsutsuFx(m0LensStyle())},
+  ...Object.keys(HERO_2018).map(id => ({id, test: m => m.everBodies.some(HERO_2018[id].t), run: () => HERO_RUN[id]()})),   // 2018年組の人物紹介
+  {id: 'hept2018',    test: m => m.everBodies.some(is2018Body), run: () => hept2Fx()},   // 第二部：α7 III・Z 7・Z 6・EOS R のどれか
+  {id: 'two_m',       test: m => m.everBodies.some(isEosM1Body), run: m => twoMFx(firstOf(m.everBodies, isEosM1Body))},
+  {id: 'pentaxq',     test: m => m.everBodies.some(isPentaxQBody), run: m => pentaxQFx(firstOf(m.everBodies, isPentaxQBody))},
+  {id: 'nikon1',      test: m => m.everBodies.some(isNikon1Body), run: m => nikon1Fx(firstOf(m.everBodies, isNikon1Body))},
+  {id: 'nex',         test: m => m.everBodies.some(isNexBody), run: m => nexFx(firstOf(m.everBodies, isNexBody))},
+  {id: 'ccd',         test: m => m.everBodies.some(isCcdBody), run: m => ccdFx(firstOf(m.everBodies, isCcdBody))},
+  {id: 'ccd_god',     test: m => m.bodies.filter(isCcdBody).length >= CCD_GOD_N, run: m => ccdGodFx(m.bodies.filter(isCcdBody).length, firstOf(m.bodies, isCcdBody))},
   {id: 'makie',       test: m => m.everLenses.some(isMakieLens), run: m => makieFx(firstOf(m.everLenses, isMakieLens))},
   {id: 'omoikoshi',   test: m => m.everBodies.some(isLegendSlr), run: m => omoiKoshiFx(firstOf(m.everBodies, isLegendSlr))},
   {id: 'koikoi',      test: m => m.yaku.some(y => y.id === 'goko_prime'), run: m => koikoiFx(m)},
@@ -6849,29 +7782,78 @@ const FX_UNLOCK = Object.assign(Object.fromEntries(CATCHUP_FX.map(e => [e.id, e.
   levelup: () => levelOf(META.maxDepth) > 0,
   gedatsu: () => gedatsuN(META.maxDepth) >= 1,
 });
-const FX_OVERLAYS = '.ap-ov, .ow-ov, .ck-ov, .s16-ov, .lt-ov, .fv-ov, .mk-ov, .ks-ov, .ok-ov, .ms-ov, .gr-ov, .award, .dz-ov, .ash-ov, .fm-ov, .hk-ov, .rn-ov, .fj-ov, .cp-ov, .nf-ov, .at-ov, .tc-ov, .gt-ov, .invoice.in';
-const FX_HOLD_SEL = '.ap-ov, .ow-ov, .ck-ov, .s16-ov, .lt-ov, .fv-ov, .mk-ov, .ks-ov, .ok-ov, .ms-ov, .gr-ov, .dz-ov, .ash-ov, .fm-ov, .hk-ov, .rn-ov, .fj-ov, .cp-ov, .nf-ov, .at-ov, .tc-ov, .gt-ov';
+const FX_OVERLAYS = '.f4-ov, .ts-ov, .hr-ov, .hp-ov, .tm-ov, .em-ov, .pq-ov, .n1-ov, .nex-ov, .cg-ov, .ccd-ov, .ap-ov, .ow-ov, .ck-ov, .s16-ov, .lt-ov, .fv-ov, .mk-ov, .ks-ov, .ok-ov, .ms-ov, .gr-ov, .award, .dz-ov, .ash-ov, .fm-ov, .hk-ov, .rn-ov, .fj-ov, .cp-ov, .nf-ov, .at-ov, .tc-ov, .gt-ov, .invoice.in';
+const FX_HOLD_SEL = '.f4-ov, .ts-ov, .hr-ov, .hp-ov, .tm-ov, .em-ov, .pq-ov, .n1-ov, .nex-ov, .cg-ov, .ccd-ov, .ap-ov, .ow-ov, .ck-ov, .s16-ov, .lt-ov, .fv-ov, .mk-ov, .ks-ov, .ok-ov, .ms-ov, .gr-ov, .dz-ov, .ash-ov, .fm-ov, .hk-ov, .rn-ov, .fj-ov, .cp-ov, .nf-ov, .at-ov, .tc-ov, .gt-ov';
 const FX_HOLD_MS = 25000;   // 演出が終わってからも、この時間は出したまま（ふつうはクリックで閉じる）
+/* 演出のクリック送り：演出が仕掛けたタイマーを覚えておき、クリックで次の場面まで飛ばす。最後まで行ったらクリックで閉じる */
+const FXT = {cur: null, list: new Map(), rawST: window.setTimeout.bind(window), rawCT: window.clearTimeout.bind(window)};
+function fxtRun(o, f) { const prev = FXT.cur; FXT.cur = o; try { return f(); } finally { FXT.cur = prev; } }
+window.setTimeout = function (fn, ms, ...a) {
+  const o = FXT.cur;
+  if (!o || typeof fn !== 'function') return FXT.rawST(fn, ms, ...a);
+  const rec = {o, fn, a, due: performance.now() + (+ms || 0)};
+  const id = FXT.rawST(() => { FXT.list.delete(id); fxtRun(o, () => fn(...a)); }, ms);
+  rec.id = id; FXT.list.set(id, rec); return id;
+};
+window.clearTimeout = function (id) { FXT.list.delete(id); return FXT.rawCT(id); };
+{ const rawAppend = document.body.appendChild;
+  document.body.appendChild = function (n) {
+    const r = rawAppend.call(this, n);
+    try { if (n && n.nodeType === 1 && n.matches(FX_HOLD_SEL)) { FXT.cur = n; queueMicrotask(() => { if (FXT.cur === n) FXT.cur = null; }); } } catch (_) {}
+    return r;
+  }; }
+function seCut() {   // 先に予約してあった効果音・BGMを止める（飛ばしたとき・閉じたとき）
+  try { if (!SE.ctx || !SE.master) return; const old = SE.master, t = SE.ctx.currentTime;
+    old.gain.cancelScheduledValues(t); old.gain.setValueAtTime(old.gain.value, t); old.gain.linearRampToValueAtTime(0.0001, t + 0.12);
+    FXT.rawST(() => { try { old.disconnect(); } catch (_) {} }, 300);
+    SE.master = SE.ctx.createGain(); SE.master.gain.setValueAtTime(seMasterGain(), t); SE.master.connect(SE.ctx.destination);
+  } catch (_) {} }
+function fxPending(o) { return [...FXT.list.values()].filter(r => r.o === o).sort((x, y) => x.due - y.due); }
+function fxAnimsLeft(o) {   // 表示中の、終わりのある CSS アニメ（遅れて出る文字など）で、まだ終わっていないもの
+  try { return o.getAnimations({subtree: true}).filter(an => { const e = an.effect; if (!e || e.target === o || an.playState === 'finished' || (e.target.closest && e.target.closest('.fx-nofin'))) return false;
+    const ct = e.getComputedTiming(); return isFinite(ct.endTime) && ct.endTime - (an.currentTime || 0) > 300; }); } catch (_) { return []; }
+}
 function fxHold(o) {
   if (o.__held) return; o.__held = true;
   const realRemove = o.remove.bind(o);
-  const hint = document.createElement('div'); hint.className = 'fx-close-hint'; hint.textContent = 'クリック（タップ）で閉じる';
-  let done = false, timer = null;
-  const close = () => { if (done) return; done = true; clearTimeout(timer); o.classList.add('fx-out'); hint.remove(); setTimeout(realRemove, 360); };
+  const hint = document.createElement('div'); hint.className = 'fx-close-hint'; hint.textContent = 'クリック（タップ）で次へ';
+  let done = false, timer = null, ended = false;
+  const close = () => { if (done) return; done = true; FXT.rawCT(timer); fxPending(o).forEach(r => { FXT.rawCT(r.id); FXT.list.delete(r.id); }); seCut(); o.classList.add('fx-out'); hint.remove(); FXT.rawST(realRemove, 360); };
+  const markEnd = () => { ended = true; hint.textContent = 'クリック（タップ）で閉じる'; };
   o.classList.add('fx-hold'); document.body.appendChild(hint);
-  o.remove = () => { if (!done && !timer) timer = setTimeout(close, FX_HOLD_MS); };   // 演出側の「消す」は、待ち時間の開始に変える
-  o.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); close(); });
+  o.remove = () => { if (!done && !timer) { markEnd(); timer = FXT.rawST(close, FX_HOLD_MS); } };   // 演出側の「消す」は、待ち時間の開始に変える
+  const step = () => {
+    if (ended) return close();
+    const an = fxAnimsLeft(o);
+    if (an.length) { an.forEach(a => { try { a.finish(); } catch (_) {} }); return; }   // まず、いまの場面の残りを一気に出す
+    const pend = fxPending(o);
+    if (!pend.length) return close();
+    const grp = [pend[0]];   // 次の場面：間が 0.7 秒未満で続くタイマーはひとかたまり
+    for (let i = 1; i < pend.length && pend[i].due - grp[grp.length - 1].due < 700; i++) grp.push(pend[i]);
+    seCut();
+    const fire = r => { FXT.rawCT(r.id); FXT.list.delete(r.id); try { fxtRun(o, () => r.fn(...r.a)); } catch (e) { console.error(e); } };
+    grp.forEach(fire);
+    for (let k = 0; k < 30 && !ended; k++) {   // 場面の切り替えに付いてくる短い待ち（字幕のフェードなど）も、続けて片づける
+      const now = performance.now(), near = fxPending(o).filter(r => r.due - now < 700);
+      if (!near.length) break; near.forEach(fire);
+    }
+    fxAnimsLeft(o).forEach(a => { try { a.finish(); } catch (_) {} });   // 新しい場面は、出きった姿で見せる
+    if (!ended && !fxPending(o).length) markEnd();
+  };
+  o.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); step(); });
 }
 new MutationObserver(ms => ms.forEach(mu => mu.addedNodes.forEach(n => { if (n.nodeType === 1 && n.matches && n.matches(FX_HOLD_SEL)) fxHold(n); })))
   .observe(document.body, {childList: true});
 let catchUpTimer = null, catchUpLast = 0, catchUpCount = 0;
 const CATCHUP_GAP = 9000, CATCHUP_MAX = 3;   // 取りこぼしの演出は1つずつ・9秒以上あけて・1回の表示で3つまで（残りは再生パネルの「未見」か次回）
 function catchUpFx(m) {
+  try { debugSync(); } catch (_) {}
   renderFxReplay(m);
+  if (META.debug) return;   // デバッグ開放中は自動で流さない（未見は赤いボタンから）
   if (!feat('fx') || catchUpCount >= CATCHUP_MAX) return;
-  clearTimeout(catchUpTimer);
+  FXT.rawCT(catchUpTimer);
   const wait = Math.max(2600, catchUpLast + CATCHUP_GAP - Date.now());
-  catchUpTimer = setTimeout(() => {
+  catchUpTimer = FXT.rawST(() => {
     if (new URLSearchParams(location.search).get('view')) return;
     const cm = compute(), seen = (META && META.fx) || {};
     const x = CATCHUP_FX.find(e => !seen[e.id] && e.test(cm));
@@ -7622,6 +8604,20 @@ grFx = fxRec('gr', grFx);
 musouFx = fxRec('musou', musouFx);
 kissFx = fxRec('kiss', kissFx);
 foveonFx = fxRec('foveon', foveonFx);
+eosMFx = fxRec('eosm', eosMFx);
+twoMFx = fxRec('two_m', twoMFx);
+heptarchyFx = fxRec('heptarchy', heptarchyFx);
+hept2Fx = fxRec('hept2018', hept2Fx);
+tsutsuFx = fxRec('tsutsu', tsutsuFx);
+f4Fx = fxRec('f4', f4Fx);
+function m0Find(fn) { try { return compute().everBodies.find(fn) || null; } catch (_) { return null; } }
+function m0LensStyle() { try { return compute().everBodies.find(isLensStyleBody) || null; } catch (_) { return null; } }
+const HERO_RUN = Object.fromEntries(Object.keys(HERO_2018).map(id => [id, fxRec(id, () => heroFx(id))]));
+pentaxQFx = fxRec('pentaxq', pentaxQFx);
+nikon1Fx = fxRec('nikon1', nikon1Fx);
+nexFx = fxRec('nex', nexFx);
+ccdFx = fxRec('ccd', ccdFx);
+ccdGodFx = fxRec('ccd_god', ccdGodFx);
 lumixFx = fxRec('lumix', lumixFx);
 chekiFx = fxRec('cheki', chekiFx);
 omoKoboFx = fxRec('omokobo', omoKoboFx);
@@ -7678,10 +8674,22 @@ const FX_REPLAY = [
   {id: 'sunny16', em: '☀️', l: 'いい天気だ、サニー16（フィルム機）', run: () => sunnyFx(firstOf(compute().everBodies, isFilmBody))},
   {id: 'lumix', em: '🪖', l: '特攻野郎 Lチーム（パナソニックのLUMIX）', run: () => lumixFx(firstOf(compute().everBodies, isLumixBody))},
   {id: 'foveon', em: '🔺', l: 'FFF きぼんぬ（シグマのFoveon機）', run: () => foveonFx(firstOf(compute().everBodies, isFoveonBody))},
+  {id: 'ccd', em: '🟧', l: 'CCDの味（CCDのデジカメ）', run: () => ccdFx(firstOf(compute().everBodies, isCcdBody))},
+  {id: 'ccd_god', em: '🔥', l: 'CCD is GOD（CCD機を3台）', run: () => { const m = compute(), xs = m.everBodies.filter(isCcdBody); ccdGodFx(Math.max(xs.length, CCD_GOD_N), xs[0]); }},
   {id: 'makie', em: '🎣', l: '撒き餌で釣られた（安い単焦点）', run: () => makieFx(firstOf(compute().everLenses, isMakieLens))},
   {id: 'omoikoshi', em: '⚖️', l: '重い腰の名機（D850など）', run: () => omoiKoshiFx(firstOf(compute().bodies, isLegendSlr))},
   {id: 'k01', em: '📦', l: 'PENTAX K-01', run: () => k01Fx()},
-  {id: 'alpha', em: 'α', l: 'αショック（ソニー）', run: () => alphaShockFx(state.bodies.find(b => b.rank !== 'sold' && isAlphaBody(b)) || null)},
+  {id: 'heptarchy', em: '📜', l: '世界史資料映像『ミラーレス七王国』', run: () => heptarchyFx()},
+  {id: 'f4', em: '✨', l: 'ショート小ネタ『つや消しの果て』（ニコン F4）', run: () => f4Fx(m0Find(isF4Body))},
+  {id: 'tsutsu', em: '🥫', l: 'ドキュメント『筒をつくった男たち』（レンズスタイルカメラ）', run: () => tsutsuFx(m0LensStyle())},
+  ...Object.keys(HERO_2018).map(id => ({id, em: HERO_2018[id].em, l: HERO_2018[id].l, run: () => HERO_RUN[id]()})),
+  {id: 'hept2018', em: '📜', l: '世界史資料映像・第二部『2018年・二大帝国の反撃』', run: () => hept2Fx()},
+  {id: 'two_m', em: 'Ⓜ️', l: 'ふたつのM（初代 EOS M とライカM）', run: () => twoMFx(firstOf(compute().everBodies, isEosM1Body))},
+  {id: 'eosm', em: '🟥', l: '結果よければすべてよし（EOS M）', run: () => eosMFx(firstOf(compute().everBodies, isEosMBody))},
+  {id: 'pentaxq', em: '🔴', l: '面白かった。（PENTAX Q）', run: () => pentaxQFx(firstOf(compute().everBodies, isPentaxQBody))},
+  {id: 'nikon1', em: '1️⃣', l: '先進性が飛び抜けているのも考え物（Nikon 1）', run: () => nikon1Fx(firstOf(compute().everBodies, isNikon1Body))},
+  {id: 'nex', em: '🆖', l: 'NEXシリーズ 追悼＆感謝イベント（ソニー）', run: () => nexFx(firstOf(compute().everBodies, isNexBody))},
+  {id: 'alpha', em: '📰', l: 'αショック（ソニー）', run: () => alphaShockFx(state.bodies.find(b => b.rank !== 'sold' && isAlphaBody(b)) || null)},
   {id: 'kmount', em: '🟢', l: '不滅のKマウント（ペンタックス）', run: () => kMountFx(state.lenses.find(l => l.rank !== 'sold' && isKLens(l)) || null)},
   {id: 'fmount', em: '🟡', l: '不滅のFマウント（ニコン）', run: () => fMountFx(state.bodies.find(b => b.rank !== 'sold' && isNikonSlr(b)) || null)},
   {id: 'designer', em: '🎩', l: 'デザイナーズカメラ', run: () => { const b = state.bodies.find(x => x.rank !== 'sold' && designerOf(x)); designerFx(b ? designerOf(b) : null, b ? (b.model || b.name) : ''); }},
@@ -7697,9 +8705,9 @@ function renderFxReplay0(m) {
   const seenOf = x => META.fx && META.fx[x.id];
   const seen = FX_REPLAY.filter(seenOf);
   let open = [];
-  try { m = m || compute(); open = FX_REPLAY.filter(x => !seenOf(x) && FX_UNLOCK[x.id] && FX_UNLOCK[x.id](m)); } catch (_) {}
+  try { m = m || compute(); open = FX_REPLAY.filter(x => !seenOf(x) && (META.debug || (FX_UNLOCK[x.id] && FX_UNLOCK[x.id](m)))); } catch (_) {}   // デバッグ開放中は、見ていない演出を全部出す
   const left = FX_REPLAY.length - seen.length - open.length;
-  box.innerHTML = (open.length ? open.map(x => `<button type="button" class="chip on" data-fxreplay="${x.id}" title="条件を満たしています。まだ見ていません">✨ ${x.em} ${esc(x.l)}（未見）</button>`).join('') : '')
+  box.innerHTML = (open.length ? open.map(x => `<button type="button" class="chip on" data-fxreplay="${x.id}" title="${META.debug ? 'デバッグ開放中。まだ見ていません' : '条件を満たしています。まだ見ていません'}">✨ ${x.em} ${esc(x.l)}（未見）</button>`).join('') : '')
     + (seen.length ? seen.map(x => `<button type="button" class="chip" data-fxreplay="${x.id}" title="初回：${new Date(META.fx[x.id]).toLocaleDateString()}">▶ ${x.em} ${esc(x.l)}</button>`).join('')
     : (open.length ? '' : '<span class="text-[11px] text-[color:var(--mute)]">まだ特別イベントは起きていません</span>'))
     + (left ? `<span class="text-[11px] text-[color:var(--mute)] self-center ml-1">未体験 ${left}件（？？？）</span>` : '');
@@ -7988,10 +8996,11 @@ function contribCandidate(kind, f, data, typed, prev) {
   if (!o.sensor && data.sensor) items.push({field: 'sensor', value: data.sensor});
   if (!o.st && data.st && data.st !== 'none') items.push({field: 'st', value: data.st});
   if (!o.cfa && data.cfa && data.cfa !== 'none' && !isFoveonBody({model: o.name})) items.push({field: 'cfa', value: data.cfa});
+  if (!o.tech && data.tech && data.tech !== 'none') items.push({field: 'tech', value: data.tech});
   const k = `fill\u0001${o.name}\u0001${items.map(x => x.field).join(',')}`;
   return items.length && !contribSeen()[k] ? {type: 'fill', kind, key: k, name: o.name, items} : null;
 }
-const FILL_LABEL = {pixel: '画素数', sensor: 'センサーサイズ', st: 'センサーの構造', cfa: 'センサーの色の配列', ref: '発売時の価格'};
+const FILL_LABEL = {pixel: '画素数', sensor: 'センサーサイズ', st: 'センサーの構造', cfa: 'センサーの色の配列', tech: '撮像素子の種類', ref: '発売時の価格'};
 function offerContrib(c, tries = 0) {
   if (document.querySelector(FX_OVERLAYS) || $('dbReq') || $('dbFill')) { if (tries < 40) setTimeout(() => offerContrib(c, tries + 1), 1500); return; }   // 演出が終わってから
   const old = $('contribAsk'); if (old) old.remove();
@@ -8013,7 +9022,7 @@ function openFillInput(c) {
   const old = $('dbFill'); if (old) old.remove();
   const row = x => x.field === 'pixel'
     ? fld(`画素数（選んだクラス：${esc(short(PIXELS, x.cls))}）— わかればMPで（例：24.2）`, `<input id="fiMp" type="number" min="0.1" max="999" step="0.01" placeholder="空欄なら、クラスだけ送ります">`)
-    : `<div class="tplbox !py-1.5">${esc(FILL_LABEL[x.field])}：<b>${esc(x.field === 'sensor' ? short(SENSORS, x.value) : x.field === 'st' ? short(SENSOR_ST, x.value) : short(SENSOR_CFA, x.value))}</b></div>`;
+    : `<div class="tplbox !py-1.5">${esc(FILL_LABEL[x.field])}：<b>${esc(x.field === 'sensor' ? short(SENSORS, x.value) : x.field === 'st' ? short(SENSOR_ST, x.value) : x.field === 'tech' ? short(SENSOR_TECH, x.value) : short(SENSOR_CFA, x.value))}</b></div>`;
   const el = document.createElement('div'); el.id = 'dbFill';
   el.className = 'fixed inset-0 z-[8000] flex items-center justify-center bg-black/70 p-3';
   el.innerHTML = `<div class="panel p-4 w-full max-w-md max-h-[92vh] overflow-y-auto space-y-2.5">
@@ -8096,7 +9105,7 @@ function renderCollection() {
   </div>
   <div class="cv-paper">
     <h1>機材台帳 — 手持ちリスト</h1>
-    <div class="cv-sub">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 現在${firstYm ? `　／　記録の始まり：${ymJa(firstYm)}` : ''}　／　カメラ機材SN比診断 v1.2.25</div>
+    <div class="cv-sub">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 現在${firstYm ? `　／　記録の始まり：${ymJa(firstYm)}` : ''}　／　カメラ機材SN比診断 v1.2.26</div>
     <div class="cv-stats">
       <div class="cv-stat"><span>現役ボディ</span><b>${sum(curB, it => qtyOf(it))}台</b><span>${f1(sum(curB, it => it.price))}万円</span></div>
       <div class="cv-stat"><span>現役レンズ</span><b>${curL.length}本</b><span>${f1(sum(curL, it => it.price))}万円</span></div>
@@ -8215,6 +9224,7 @@ const FILL_FIELDS = {
     {k: 'pixel', l: '画素数', miss: o => o.film === '' && !(o.mp > 0)},
     {k: 'sensor', l: 'センサーサイズ', miss: o => o.film === '' && !o.sensor},
     {k: 'st', l: 'センサーの構造', miss: o => o.film === '' && !o.st && o.system !== 'compact'},
+    {k: 'tech', l: '撮像素子の種類（CCD・CMOS）', miss: o => o.film === '' && !o.tech},
     {k: 'ref', l: '発売時の価格', miss: o => !o.ref && o.film === ''},
   ],
   lens: [
@@ -8236,6 +9246,7 @@ function fillValText(q) {
   if (q.field === 'other') return typeof v === 'string' && v.trim().length >= 3 ? `訂正：${v.trim().slice(0, 80)}` : '';
   if (q.field === 'sensor') return SENSORS.some(o => o.v === v) ? short(SENSORS, v) : '';
   if (q.field === 'st') return SENSOR_ST.some(o => o.v === v && (v !== 'none' || q.fix)) ? lab(SENSOR_ST, v) : '';
+  if (q.field === 'tech') return SENSOR_TECH.some(o => o.v === v && (v !== 'none' || q.fix)) ? lab(SENSOR_TECH, v) : '';
   if (q.field === 'ref') return typeof v === 'number' && v > 0 && v < 10000 ? `${v}万円${/^(19|20)\d\d$/.test(String(q.year)) ? `（${q.year}年）` : ''}` : '';
   return '';
 }
@@ -8265,7 +9276,7 @@ function initDbView() {
   $('dbView').classList.remove('hidden');
   document.title = 'みんなでつくる機材DB — カメラ機材SN比診断';
   $('dbView').innerHTML = `<div class="dbv-paper"><div class="text-sm">読み込み中…</div></div>`;
-  Promise.all([loadDbScript('bodies.js?v=v1.2.25', '__BODYDB'), loadDbScript('lenses.js?v=v1.2.25', '__LENSDB')]).then(([b, l]) => {
+  Promise.all([loadDbScript('bodies.js?v=v1.2.26', '__BODYDB'), loadDbScript('lenses.js?v=v1.2.26', '__LENSDB')]).then(([b, l]) => {
     const rows = (d, cols) => d.rows.map(r => { const o = {}; cols.forEach((k, i) => o[k] = r[i]); return o; });
     DBV.rows.body = rows(b, b.cols || BODYDB_COLS); DBV.rows.lens = rows(l, l.cols || LENSDB_COLS);
     renderDbView(); loadKari();
@@ -8354,7 +9365,7 @@ function renderDbList() {
   const kind = DBV.kind, fd = dbvField(), all = fd.k === 'all';
   const hits = dbvTargets(), list = hits.slice(0, DBV.shown);
   const known = o => kind === 'body'
-    ? [dbvBrandOf(kind, o), short(SYSTEMS, o.system), o.sensor ? short(SENSORS, o.sensor) : '', o.mp > 0 ? mpTxt(o.mp) : o.pixel ? short(PIXELS, o.pixel) : '', o.st ? short(SENSOR_ST, o.st) : '', o.ref ? `${o.ref}万円` : ''].filter(Boolean).join('・')
+    ? [dbvBrandOf(kind, o), short(SYSTEMS, o.system), o.sensor ? short(SENSORS, o.sensor) : '', o.mp > 0 ? mpTxt(o.mp) : o.pixel ? short(PIXELS, o.pixel) : '', o.tech ? short(SENSOR_TECH, o.tech) : '', o.st ? short(SENSOR_ST, o.st) : '', o.ref ? `${o.ref}万円` : ''].filter(Boolean).join('・')
     : [dbvBrandOf(kind, o), short(LENS_MOUNTS, o.mount), short(TYPES, o.type), o.ref ? `${o.ref}万円` : ''].filter(Boolean).join('・');
   $('dbvList').innerHTML = !hits.length ? `<div class="dbv-empty">${all ? '' : 'この項目がわからない'}${kind === 'body' ? '機種' : 'レンズ'}で、条件に合うものはありません。</div>`
     : `<div class="dbv-count">${hits.length}件</div><div class="dbv-rows">${list.map(({o, i}) => {
@@ -8374,6 +9385,7 @@ const EDIT_FIELDS = {
     {k: 'sensor', l: 'センサーサイズ', dig: 1, cur: o => o.sensor ? short(SENSORS, o.sensor) : ''},
     {k: 'st', l: 'センサーの構造', dig: 1, cur: o => o.st ? short(SENSOR_ST, o.st) : ''},
     {k: 'cfa', l: '色の配列', dig: 1, cur: o => o.cfa ? short(SENSOR_CFA, o.cfa) : ''},
+    {k: 'tech', l: '撮像素子の種類', dig: 1, cur: o => o.tech ? short(SENSOR_TECH, o.tech) : ''},
     {k: 'grade', l: 'クラス（格）', dig: 1, cur: o => short(BODY_GRADES, o.grade)},
     {k: 'system', l: '方式', cur: o => short(SYSTEMS, o.system)},
     {k: 'mount', l: 'マウント', cur: o => o.mount && o.mount !== 'none' ? short(LENS_MOUNTS, o.mount) : 'なし（レンズ一体型）'},
@@ -8387,7 +9399,7 @@ const EDIT_FIELDS = {
 };
 const editFieldsOf = (kind, o) => EDIT_FIELDS[kind].filter(x => !x.dig || o.film === '');
 const FILL_OPTS = {
-  sensor: () => SENSORS, st: () => SENSOR_ST, cfa: () => SENSOR_CFA,
+  sensor: () => SENSORS, st: () => SENSOR_ST, cfa: () => SENSOR_CFA, tech: () => SENSOR_TECH,
   grade: () => BODY_GRADES.filter(x => x.v !== 'film'), system: () => SYSTEMS,
   mount: () => LENS_MOUNTS.map(x => x.v === 'none' ? {v: 'none', l: 'なし（レンズ一体型）'} : x),
 };
@@ -8410,7 +9422,7 @@ function openFill(kind, idx, field) {
   const curOf = () => fields.find(x => x.k === $('flField').value);
   const draw = () => {
     const k = $('flField').value, fd = curOf(), now = fd.cur(o);
-    const curV = k === 'st' || k === 'cfa' ? (o[k] || 'none') : o[k];
+    const curV = k === 'st' || k === 'cfa' || k === 'tech' ? (o[k] || 'none') : o[k];
     $('flBox').innerHTML = (now ? `<div class="text-[11px] text-[color:var(--mute)]">今の値：${esc(now)} → 正しい値を入れてください</div>` : '')
       + (k === 'pixel' ? fld('有効画素数（MP。例：24.2）', `<input id="flVal" type="number" min="0.1" max="999" step="0.01">`)
       : FILL_OPTS[k] ? fld(fd.l, selHTML('flVal', FILL_OPTS[k]().map(x => ({v: x.v, l: x.l})), curV || ''))
@@ -8427,7 +9439,7 @@ function openFill(kind, idx, field) {
     if (field === 'pixel' || field === 'ref') { value = Number(raw); if (!(value > 0)) { toast(`${fd.l}を数字で入れてください`); return; } }
     if (field === 'ref') { year = Number($('flYear').value); if (!(year >= 1900 && year <= 2100)) { toast('発売年を入れてください'); return; } }
     if (field === 'other' && raw.length < 3) { toast('どこが違うかを書いてください'); return; }
-    if (FILL_OPTS[field] && String(value) === String(field === 'st' || field === 'cfa' ? (o[field] || 'none') : o[field])) { toast('今の値と同じです'); return; }
+    if (FILL_OPTS[field] && String(value) === String(field === 'st' || field === 'cfa' || field === 'tech' ? (o[field] || 'none') : o[field])) { toast('今の値と同じです'); return; }
     if (!/^https?:\/\/\S+\.\S+/.test(src)) { toast('出典のURLを入れてください（https:// から）'); $('flSrc').focus(); return; }
     const q = {kind: 'fill', target: kind, name: o.name, field, value: field === 'other' ? raw.slice(0, 300) : value, src: src.slice(0, 300), note: $('flNote').value.trim().slice(0, 200)};
     if (now) { q.fix = true; q.was = now.slice(0, 60); }
