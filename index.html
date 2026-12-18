@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>カメラ機材SN比診断 v1.2.26 — 実質L/B比＆機材役カルテ</title>
+<title>カメラ機材SN比診断 v1.2.27 — 実質L/B比＆機材役カルテ</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -838,6 +838,28 @@
 .dz-ov .dz-line { width: 0; height: 1px; background: linear-gradient(90deg, transparent, #e9dcb4, transparent); margin: 18px 0; animation: dzLine 5.6s ease .8s forwards; }
 .dz-ov .dz-ochi { font-size: 14px; color: #9c968a; opacity: 0; animation: dzOchi 5.6s ease 2.9s forwards; text-align: center; max-width: 90vw; }
 .dz-ov::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.12) 50%, transparent 60%); transform: translateX(-100%); animation: dzSweep 2.4s ease .4s 1 forwards; }
+/* ジウジアーロ（ニコンのプロ機）：よくわかんないけど、赤いラインが入るようになったんだって！ */
+.dz-ov.dz-red { background: radial-gradient(ellipse at 50% 45%, rgba(18, 16, 14, .94), rgba(4, 4, 4, .97)); }
+.dz-ov.dz-red .dz-by { font-size: 12px; letter-spacing: .4em; }
+.dz-ov.dz-red .dz-q { margin-top: 14px; font: 800 clamp(17px, 4.8vw, 26px)/1.6 "Hiragino Sans", "Yu Gothic UI", sans-serif; color: #fff; text-align: center; opacity: 0; animation: dzTxt 6s ease .9s forwards; max-width: 92vw; }
+.dz-ov.dz-red .dz-q small { display: block; font-size: .62em; font-weight: 600; color: #cbbf9f; }
+.dz-ov.dz-red .dz-rl { width: 0; height: 7px; border-radius: 4px; background: #d7261e; box-shadow: 0 0 14px rgba(215, 38, 30, .8); margin: 20px 0 16px; animation: dzLine 6s cubic-bezier(.2, .9, .2, 1) 2.2s forwards; }
+.dz-ov.dz-red .dz-ochi { animation-delay: 3.2s; }
+.dz-ov .dz-sh { width: 64px; height: 64px; margin: 18px 0 14px; border: 4px solid #e9dcb4; opacity: 0; }
+.dz-g-round .dz-sh { border-radius: 6px; animation: dzRound 3.4s ease 2s forwards; }
+@keyframes dzRound { 0% { opacity: 0; border-radius: 6px; } 15% { opacity: 1; border-radius: 6px; } 60% { border-radius: 50% 44% 52% 40%; transform: scale(1.1, .92); } 100% { opacity: 1; border-radius: 50% 44% 52% 40%; transform: none; } }
+.dz-g-box .dz-sh { border-radius: 50%; animation: dzBox 3.4s ease 2s forwards; }
+@keyframes dzBox { 0% { opacity: 0; border-radius: 50%; } 15% { opacity: 1; } 55% { border-radius: 4px; transform: scale(1.15); } 100% { opacity: 1; border-radius: 4px; transform: none; } }
+.dz-ov .dz-sp { position: relative; width: min(360px, 70vw); height: 44px; margin: 14px 0 10px; opacity: 0; animation: fvFadeIn .3s ease 2s forwards; }
+.dz-ov .dz-sp i { position: absolute; left: 0; right: 40px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, transparent, #e9dcb4); animation: dzSpd .5s linear 2s 5; transform-origin: right; }
+.dz-ov .dz-sp i:nth-child(1) { top: 10px; } .dz-ov .dz-sp i:nth-child(2) { top: 21px; animation-delay: 2.15s; } .dz-ov .dz-sp i:nth-child(3) { top: 32px; animation-delay: 2.3s; }
+@keyframes dzSpd { from { transform: scaleX(0); opacity: 1; } to { transform: scaleX(1); opacity: 0; } }
+.dz-ov .dz-sp b { position: absolute; right: 0; top: 4px; font-size: 30px; font-weight: 400; transform: scaleX(-1); }
+.dz-ov .dz-au { display: flex; align-items: center; gap: 12px; margin: 14px 0 10px; opacity: 0; animation: fvFadeIn .3s ease 2s forwards; }
+.dz-ov .dz-au b { font-size: 34px; font-weight: 400; transform-origin: 80% 80%; animation: dzHam .35s ease 2.3s 3 alternate; }
+@keyframes dzHam { from { transform: rotate(0); } to { transform: rotate(-35deg); } }
+.dz-ov .dz-au span { font: 900 clamp(22px, 6vw, 34px)/1 "Didot", "Bodoni 72", "Times New Roman", serif; color: #ffd76a; text-shadow: 0 0 14px rgba(255, 210, 100, .6); opacity: 0; animation: nexStamp .4s cubic-bezier(.2, 1.6, .4, 1) 3.1s forwards; }
+.dz-ov .dz-pk { font-size: 40px; margin: 10px 0 6px; opacity: 0; animation: nexStamp .45s cubic-bezier(.2, 1.6, .4, 1) 2s forwards; }
 @keyframes dzIn { 0% { opacity: 0; } 8% { opacity: 1; } 88% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes dzTxt { 0% { opacity: 0; transform: translateY(8px); } 15% { opacity: 1; transform: none; } 100% { opacity: 1; } }
 @keyframes dzLine { 0% { width: 0; } 20% { width: min(420px, 70vw); } 100% { width: min(420px, 70vw); } }
@@ -1534,7 +1556,7 @@ body.view-list { background: #ecebe6 !important; }
 <header class="max-w-7xl mx-auto px-4 pt-6 pb-4">
   <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
     <div>
-      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <button type="button" data-clog class="text-[color:var(--red2)] underline decoration-dotted underline-offset-2" title="更新履歴を見る">v1.2.26</button></div>
+      <div class="text-[10px] tracking-[.35em] text-[color:var(--brass)] mb-1">LENS / BODY SIGNAL-TO-NOISE ANALYZER <button type="button" data-clog class="text-[color:var(--red2)] underline decoration-dotted underline-offset-2" title="更新履歴を見る">v1.2.27</button></div>
       <h1 class="serif text-2xl md:text-4xl font-black leading-tight">
         カメラ機材<span class="text-[color:var(--red2)]">SN比</span>診断
       </h1>
@@ -1881,7 +1903,7 @@ body.view-list { background: #ecebe6 !important; }
   <div class="redline max-w-xs mx-auto mb-4 opacity-60"></div>
   <div>※入力データはお使いのブラウザ内（localStorage）にのみ保存され、外部サーバーには送信されません。</div>
   <div>※アクセス数の集計に <a href="https://www.goatcounter.com/" target="_blank" rel="noopener" class="underline">GoatCounter</a> を使用しています（Cookieなし・個人を特定する情報は収集しません）。</div>
-  <div>カメラ機材SN比診断 v1.2.26 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
+  <div>カメラ機材SN比診断 v1.2.27 — 診断結果は偏見と愛でできています。機材購入の最終判断はご自身の財布と相談してください。</div>
   <div><button type="button" data-clog class="underline text-[color:var(--brass2)]">📜 更新履歴</button></div>
 </footer>
 <div id="clogModal" class="clog-ov hidden" role="dialog" aria-modal="true" aria-labelledby="clogTitle">
@@ -2265,6 +2287,7 @@ const isConquerorBody = b => !!b && b.brand === 'sony' && /^α7(?:（初代）|R
 const heptOwned = bodies => HEPT_KINGDOMS.filter(k => bodies.some(b => k.t(b)));
 const heptTest = m => { const own = heptOwned(m.everBodies); return own.some(k => k.fallen) && (own.length >= 2 || m.everBodies.some(isConquerorBody)); };
 /* ニコン F4（F4・F4S・F4E） */
+const firstOwn = pred => state.bodies.filter(b => b.rank !== 'sold' && pred(b)).length === 1;   // いま登録したのが、手元で初めての1台か（「思い出の演出」で見たかどうかは関係なし）
 const isF4Body = b => !!b && b.brand === 'nikon' && /^F4[SE]?$/.test(String(b.model || '').trim());
 /* レンズスタイルカメラ（QX シリーズ・OLYMPUS AIR） */
 const isLensStyleBody = b => !!b && b.grade !== 'film' && /レンズスタイル|DSC-QX\d|ILCE-QX1|\bQX(?:10|30|100|1)\b|AIR\s?A01/i.test(`${b.model || ''} ${b.name || ''}`);
@@ -4376,7 +4399,7 @@ function buildShareText(m) {
   const [g] = gradeOf(m.total);
   const yk = !feat('fuda') ? null   // 花札解放前は役名（煽りを含む）を出さない
     : m.confiscated ? `🔴 全役没収（ライカにより本来${m.confiscated.length}役）` : m.yaku.length ? m.yaku.map(y => y.name).join('／') : 'なし（ノーゲーム）';
-  return `【カメラ機材SN比診断 v1.2.26】
+  return `【カメラ機材SN比診断 v1.2.27】
 タイプ：${m.type.name}
 総合スコア：${Math.round(m.total)}点（${g}ランク）
 実質L/B比：${f2(m.eff)}（名目 ${f2(m.ratio)}）
@@ -4503,7 +4526,7 @@ function loadDbScript(src, gvar) {
   });
 }
 function loadLensDb() {
-  if (!lensDbLoading) lensDbLoading = loadDbScript('lenses.js?v=v1.2.26', '__LENSDB').then(d => {
+  if (!lensDbLoading) lensDbLoading = loadDbScript('lenses.js?v=v1.2.27', '__LENSDB').then(d => {
     LENSDB = d.rows.map(r => { const o = {}; LENSDB_COLS.forEach((k, i) => o[k] = r[i]); const raw = `${o.name} ${o.brand}`.toLowerCase(); o.key = normQ(`${o.name} ${o.brand} ${makerJa(o.brand)} ${short(LENS_MOUNTS, o.mount)} ${LENS_KANA.filter(([en]) => raw.includes(en)).map(([, ja]) => ja).join(' ')}`); return o; });
   }).catch(() => { lensDbFail = true; LENSDB = []; }).finally(() => { renderLensDb(); renderLensCand(); document.querySelectorAll('.dbn-lens').forEach(e => e.textContent = dbCount(LENSDB, 1750)); });
   return lensDbLoading;
@@ -4586,7 +4609,7 @@ const MP_RANGES = [
 const BODY_KANA = [['instax', 'チェキ インスタックス'], ['iphone', 'アイフォン'], ['pixel', 'ピクセル'], ['galaxy', 'ギャラクシー'], ['gopro', 'ゴープロ'], ['coolpix', 'クールピクス'], ['powershot', 'パワーショット'], ['lumix', 'ルミックス'], ['eos', 'イオス'], ['gfx', 'ジーエフエックス'], ['osmo', 'オズモ'], ['mavic', 'マビック ドローン'], ['xiaomi', 'シャオミ'], ['yi m1', 'シャオイー シャオミ xiaoyi'], ['ヤシカ t4', 'スリムt tプルーフ 京セラ'], ['ヤシカ t3', 'tスコープ 京セラ'], ['finecam', 'ファインカム'], ['サムライ', 'samurai'], ['tvs', 'ティーブイエス'], ['270 auto focus', '270-af 270af オートフォーカス'], ['300 auto focus', '300-af 300af オートフォーカス'], ['ペンタマチック', 'pentamatic'], ['eos kiss m2', 'eos m50 mark ii m50ii'], ['eos kiss m', 'eos m50 キスエム'], ['eos m', 'イオスエム'], ['ニュービス', 'nuvis ヌビス'], ['ニコマート', 'nikkormat nikomat ニッコールマート'], ['ニコレックス', 'nikkorex'], ['ライトタッチ', 'lite touch'], ['フォトミック', 'photomic'], ['ハンザキヤノン', 'hansa canon ハンザ'], ['セイキキヤノン', 'seiki canon'], ['キヤノン exee', 'ex ee'], ['ixy digital', 'ixyデジタル イクシ'], ['digital ixus 800 is', 'ixy digital 800is ixyデジタル800is'], ['digital ixus 900 ti', 'ixy digital 1000 ixyデジタル1000'], ['digital ixus 960 is', 'ixy digital 2000is ixyデジタル2000is'], ['digital ixus 300 hs', 'ixy 30s'], ['powershot', 'パワーショット'], ['オートボーイ', 'autoboy sure shot prima'], ['キヤノネット', 'canonet'], ['ペリックス', 'pellix'], ['ポピュレール', 'populaire'], ['ダイヤル35', 'dial 35 ダイアル35'], ['スナッピィ', 'snappy'], ['キヤノデート', 'canodate'], ['キヤノネックス', 'canonex'], ['ソシアス', 'ソシウス socius'], ['アルティマ', 'ultima acclaim アクレーム'], ['ズームメイト', 'zoomate'], ['ミニスター', 'minister'], ['エレクトロ35', 'electro 35'], ['ペンタ j', 'penta j'], ['ヤシカマット', 'yashica mat']];
 const BRAND_KANA = {canon: 'canon キヤノン キャノン', nikon: 'nikon ニコン', sony: 'sony ソニー', fuji: 'fujifilm 富士 フジ', om: 'om system omシステム オーエム オリンパス', olympus: 'olympus オリンパス', pana: 'panasonic lumix パナソニック ルミックス', pentax: 'pentax ricoh ペンタックス リコー', leica: 'leica ライカ', sigma: 'sigma シグマ', hassel: 'hasselblad ハッセル', yashica: 'yashica ヤシカ', kyocera: 'kyocera 京セラ', contax: 'contax コンタックス kyocera 京セラ'};
 function loadBodyDb() {
-  if (!bodyDbLoading) bodyDbLoading = loadDbScript('bodies.js?v=v1.2.26', '__BODYDB').then(d => {
+  if (!bodyDbLoading) bodyDbLoading = loadDbScript('bodies.js?v=v1.2.27', '__BODYDB').then(d => {
     BODYDB = d.rows.map(r => { const o = {}; BODYDB_COLS.forEach((k, i) => o[k] = r[i]); const raw = o.name.toLowerCase(); o.key = normQ(`${o.name} ${short(BRANDS, o.brand)} ${BRAND_KANA[o.brand] || ''} ${mountOf(o) ? short(LENS_MOUNTS, o.mount) : ''} ${BODY_KANA.filter(([en]) => raw.includes(en)).map(([, ja]) => ja).join(' ')}`); return o; });
   }).catch(() => { bodyDbFail = true; BODYDB = []; }).finally(() => { renderBodyDb(); renderBodyCand(); document.querySelectorAll('.dbn-body').forEach(e => e.textContent = dbCount(BODYDB, 850));
     try { if (META && META.fx && (!META.fx.ccd || !META.fx.ccd_god) && state.bodies.some(isCcdBody)) catchUpFx(compute()); } catch (_) {} });
@@ -5235,17 +5258,20 @@ function submitForm(kind) {
   else if (newGR && feat('fx')) setTimeout(() => grFx(data), 300);
   else if (newR3 && feat('fx')) setTimeout(() => musouFx(data), 300);
   else if (newKiss && feat('fx')) setTimeout(() => kissFx(data), 300);
-  else if (newF4 && feat('fx') && !(META.fx && META.fx.f4)) setTimeout(() => f4Fx(data), 300);   // 初めての F4
-  else if (newTsutsu && feat('fx') && !(META.fx && META.fx.tsutsu)) setTimeout(() => tsutsuFx(data), 300);   // 初めてのレンズスタイルカメラ
-  else if (newHero && feat('fx') && !(prev && heroIdOf(prev) === newHero) && !(META.fx && META.fx[newHero])) setTimeout(() => HERO_RUN[newHero](), 300);   // 2018年組：初めての1台で人物紹介
+  else if (newF4 && feat('fx') && firstOwn(isF4Body)) {   // 手元で初めての F4（デザイナーの演出は、そのあとに）
+    setTimeout(() => f4Fx(data), 300);
+    if (newDz && newDz !== prevDz) { const go = () => (sfxBusy() || document.querySelector(FX_OVERLAYS)) ? setTimeout(go, 700) : designerFx(newDz, data.model || data.name); setTimeout(go, 1500); }
+  }
+  else if (newTsutsu && feat('fx') && firstOwn(isLensStyleBody)) setTimeout(() => tsutsuFx(data), 300);   // 初めてのレンズスタイルカメラ
+  else if (newHero && feat('fx') && !(prev && heroIdOf(prev) === newHero) && firstOwn(b => heroIdOf(b) === newHero)) setTimeout(() => HERO_RUN[newHero](), 300);   // 2018年組：初めての1台で人物紹介
   else if (newEosM1 && feat('fx') && META.fx && META.fx.eosm && !META.fx.two_m) setTimeout(() => twoMFx(data), 300);   // 初代 EOS M：EOS M のイベントを見たあとなら、ふたつのM
-  else if (newEosM && feat('fx') && !(META.fx && META.fx.eosm)) setTimeout(() => eosMFx(data), 300);   // 初めてのEOS Mのときだけ（Kiss M は Kiss のイベントが先、こちらはあとで取りこぼしから）
-  else if (newPQ && feat('fx') && !(META.fx && META.fx.pentaxq)) setTimeout(() => pentaxQFx(data), 300);   // 初めてのPENTAX Qのときだけ
-  else if (newN1 && feat('fx') && !(META.fx && META.fx.nikon1)) setTimeout(() => nikon1Fx(data), 300);   // 初めてのNikon 1のときだけ
-  else if (newNex && feat('fx') && !(META.fx && META.fx.nex)) setTimeout(() => nexFx(data), 300);   // 初めてのNEXのときだけ
+  else if (newEosM && feat('fx') && firstOwn(isEosMBody)) setTimeout(() => eosMFx(data), 300);   // 初めてのEOS Mのときだけ（Kiss M は Kiss のイベントが先、こちらはあとで取りこぼしから）
+  else if (newPQ && feat('fx') && firstOwn(isPentaxQBody)) setTimeout(() => pentaxQFx(data), 300);   // 初めてのPENTAX Qのときだけ
+  else if (newN1 && feat('fx') && firstOwn(isNikon1Body)) setTimeout(() => nikon1Fx(data), 300);   // 初めてのNikon 1のときだけ
+  else if (newNex && feat('fx') && firstOwn(isNexBody)) setTimeout(() => nexFx(data), 300);   // 初めてのNEXのときだけ
   else if (newFoveon && feat('fx')) setTimeout(() => foveonFx(data), 300);
-  else if (newCcd && feat('fx') && ccdN >= CCD_GOD_N && !(META.fx && META.fx.ccd_god)) setTimeout(() => ccdGodFx(ccdN, data), 300);   // CCD機が3台そろったら CCD is GOD
-  else if (newCcd && feat('fx') && !(META.fx && META.fx.ccd)) setTimeout(() => ccdFx(data), 300);   // 初めてのCCD機のときだけ（2台目からは「思い出の演出」で再生できます）
+  else if (newCcd && feat('fx') && (ccdN === CCD_GOD_N || (ccdN > CCD_GOD_N && !(META.fx && META.fx.ccd_god)))) setTimeout(() => ccdGodFx(ccdN, data), 300);   // CCD機が3台そろったら CCD is GOD
+  else if (newCcd && feat('fx') && firstOwn(isCcdBody)) setTimeout(() => ccdFx(data), 300);   // 初めてのCCD機のときだけ（2台目からは「思い出の演出」で再生できます）
   else if (newLumix && feat('fx')) setTimeout(() => lumixFx(data), 300);
   else if (newCheki && feat('fx')) setTimeout(() => chekiFx(data), 300);   // チェキはサニー16より優先
   else if (newFilm && feat('fx') && !newDz && !newLegend && !newK01 && !(META.fx && META.fx.sunny16)) setTimeout(() => sunnyFx(data), 300);   // ほかのフィルム機イベントがあるときはそちらを優先。初めてのフィルム機のときだけ（2台目からは「思い出の演出」で再生）
@@ -7363,6 +7389,11 @@ function grFx(b) {
 }
 /* 更新履歴。t: new=追加 chg=変更 fix=修正 secret=伏字のイベント・役。本文の〔…〕は伏字になる（中の文字は表示しない） */
 const CHANGELOG = [
+  {v: 'v1.2.27', d: '2026-12-18', items: [
+    ['chg', '〔デザイナーの演出〕を、デザイナーごとに別々のネタに'],
+    ['fix', '「思い出の演出」で先に見ていると、初めての機種を登録しても新しいイベントが出なかったのを修正（手元で初めての1台なら出ます）'],
+    ['fix', '〔テカるフラッグシップ〕を登録すると、デザイナーの演出だけになっていたのを修正（両方が順に出ます）'],
+  ]},
   {v: 'v1.2.26', d: '2026-12-18', items: [
     ['new', 'ニコンのボディを212機種追加：COOLPIX 163機種、フイルムの一眼レフ・レンジファインダー、ニュービス、E2〜E3s、Z の ZR'],
     ['new', 'ボディに撮像素子の種類（CCD・CMOS・Foveon）を追加'],
@@ -7682,19 +7713,37 @@ function k01Fx() {
 /* デザイナーズカメラ（出典を確認できた組み合わせのみ） */
 const DESIGNERS = [
   {id: 'giugiaro', who: 'GIORGETTO GIUGIARO', ja: 'ジウジアーロ（イタルデザイン）', test: b => b.brand === 'nikon' && /^(F3|F4|F5|F6|ニコン EM|EM|D3|D4|D800|Df|D2H)\b/.test(b.model || '') || /L35AF/.test(b.model || '') || /(ニコン|nikon)\s*(F3|F4|F5|F6|EM|D3|D4|D800|Df|D2H)(?![\w])/i.test(b.name),
-   ochi: ['グリップに赤いライン1本。プロ機の風格が3割増し。……写りは1割も変わりません。', '自動車デザインの巨匠が仕上げた外観。持つたびに気分が上がる一台です。']},
+   ochi: ['グリップに赤いライン1本。プロ機の風格が3割増し。……写りは1割も変わりません。', '自動車デザインの巨匠が仕上げた外観。持つたびに気分が上がる一台です。'],
+   gag: {q: '赤いラインが入るようになったんだって！', v: 'red', o: ['※ 写りは変わりません。', '※ F3 から続く、ニコンのプロ機の目印です。']},
+   gagL35: {q: '「ピカイチ」なんだって！', v: 'pika', o: ['※ ピカイチなのは、愛称です。', '※ 愛称「ピカイチ」。いまも人気のコンパクトです。']}},
   {id: 'colani', who: 'LUIGI COLANI', ja: 'ルイジ・コラーニ', test: b => /T90/.test(`${b.model || ''} ${b.name}`) && (b.brand === 'canon' || /キヤノン|canon/i.test(b.name)),
-   ochi: ['バイオデザインの曲線。人間工学……のはず。愛称は「タンク」です。', '有機的な曲線のバイオデザイン。手に吸い付く造形が魅力です。']},
+   ochi: ['バイオデザインの曲線。人間工学……のはず。愛称は「タンク」です。', '有機的な曲線のバイオデザイン。手に吸い付く造形が魅力です。'],
+   gag: {q: 'カメラから角がなくなったんだって！', v: 'round', o: ['※ でも愛称は「タンク」です。', '※ 有機的な曲線の「バイオデザイン」。手になじむ形です。']}},
   {id: 'porsche', who: 'PORSCHE DESIGN', ja: 'ポルシェデザイン', test: b => /RTS（初代）|^コンタックス RTS$|ポルシェ/.test(`${b.model || ''} ${b.name}`) || /^(FinePix )?(4800|6800)Z/.test(b.model || ''),
-   ochi: ['ポルシェの名を冠したカメラ。速くはなりません。', 'ポルシェデザインの端正な造形。所有する喜びがあります。']},
+   ochi: ['ポルシェの名を冠したカメラ。速くはなりません。', 'ポルシェデザインの端正な造形。所有する喜びがあります。'],
+   gag: {q: 'ポルシェなんだって！', v: 'speed', o: ['※ 速くはなりません。', '※ 端正な造形。持つ喜びがあります。']}},
   {id: 'red', who: 'JONATHAN IVE & MARC NEWSON', ja: 'ジョナサン・アイブ＆マーク・ニューソン', test: b => /RED/.test(b.model || '') && b.brand === 'leica',
-   ochi: ['世界に1台。オークションで約180万ドル。シャッター音は普通のライカMです。', '世界に1台、チャリティーのために生まれた特別なライカです。']},
+   ochi: ['世界に1台。オークションで約180万ドル。シャッター音は普通のライカMです。', '世界に1台、チャリティーのために生まれた特別なライカです。'],
+   gag: {q: 'オークションで約180万ドルになったんだって！', v: 'auction', o: ['※ シャッター音は、ふつうのライカMです。', '※ チャリティーのために生まれた、世界に1台のライカです。']}},
   {id: 'newson', who: 'MARC NEWSON', ja: 'マーク・ニューソン', test: b => /K-01/.test(`${b.model || ''} ${b.name}`),
-   ochi: ['red dot デザイン賞を受賞。握りやすさは審査対象外でした。', 'red dot デザイン賞受賞の個性的な造形です。']},
+   ochi: ['red dot デザイン賞を受賞。握りやすさは審査対象外でした。', 'red dot デザイン賞受賞の個性的な造形です。'],
+   gag: {q: 'カメラがまっ四角になったんだって！', v: 'box', o: ['※ 握りやすさは、審査の対象外でした。', '※ red dot デザイン賞を受けた、個性的な形です。']}},
 ];
 const designerOf = b => DESIGNERS.find(d => d.test(b)) || null;
 function designerFx(d, camName) {
   d = d || DESIGNERS[0];
+  const g = d.id === 'giugiaro' && /L35AF/.test(camName || '') ? d.gagL35 : d.gag;
+  if (g) {   // デザイナーごとに、ゆるく1行で（「……よくわかんないけど、○○なんだって！」）
+    if (sePlay.pashi) sePlay.pashi();
+    const o = document.createElement('div'); o.className = `dz-ov dz-red dz-g-${g.v}`;
+    const V = {red: '<div class="dz-rl"></div>', round: '<div class="dz-sh"></div>', box: '<div class="dz-sh"></div>',
+      speed: '<div class="dz-sp"><i></i><i></i><i></i><b>🏎️</b></div>', auction: '<div class="dz-au"><b>🔨</b><span>$1,800,000</span></div>', pika: '<div class="dz-pk">✨</div>'};
+    o.innerHTML = `<div class="dz-by">DESIGNED BY ${esc(d.who)}</div>
+      <div class="dz-q"><small>${esc(String(camName || d.ja).replace(/(（RED）).*$/, '$1'))} は、${esc(d.ja)}が手がけたらしい。</small>……よくわかんないけど、<br>${esc(g.q)}</div>${V[g.v] || ''}
+      <div class="dz-ochi" style="margin-top:4px">${esc(T(g.o[0], g.o[1]))}</div>`;
+    document.body.appendChild(o); setTimeout(() => o.remove(), 6200);
+    return;
+  }
   if (sePlay.pashi) sePlay.pashi();
   const o = document.createElement('div'); o.className = 'dz-ov';
   o.style.setProperty('--sx', (20 + Math.random() * 60) + '%');
@@ -9105,7 +9154,7 @@ function renderCollection() {
   </div>
   <div class="cv-paper">
     <h1>機材台帳 — 手持ちリスト</h1>
-    <div class="cv-sub">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 現在${firstYm ? `　／　記録の始まり：${ymJa(firstYm)}` : ''}　／　カメラ機材SN比診断 v1.2.26</div>
+    <div class="cv-sub">${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日 現在${firstYm ? `　／　記録の始まり：${ymJa(firstYm)}` : ''}　／　カメラ機材SN比診断 v1.2.27</div>
     <div class="cv-stats">
       <div class="cv-stat"><span>現役ボディ</span><b>${sum(curB, it => qtyOf(it))}台</b><span>${f1(sum(curB, it => it.price))}万円</span></div>
       <div class="cv-stat"><span>現役レンズ</span><b>${curL.length}本</b><span>${f1(sum(curL, it => it.price))}万円</span></div>
@@ -9276,7 +9325,7 @@ function initDbView() {
   $('dbView').classList.remove('hidden');
   document.title = 'みんなでつくる機材DB — カメラ機材SN比診断';
   $('dbView').innerHTML = `<div class="dbv-paper"><div class="text-sm">読み込み中…</div></div>`;
-  Promise.all([loadDbScript('bodies.js?v=v1.2.26', '__BODYDB'), loadDbScript('lenses.js?v=v1.2.26', '__LENSDB')]).then(([b, l]) => {
+  Promise.all([loadDbScript('bodies.js?v=v1.2.27', '__BODYDB'), loadDbScript('lenses.js?v=v1.2.27', '__LENSDB')]).then(([b, l]) => {
     const rows = (d, cols) => d.rows.map(r => { const o = {}; cols.forEach((k, i) => o[k] = r[i]); return o; });
     DBV.rows.body = rows(b, b.cols || BODYDB_COLS); DBV.rows.lens = rows(l, l.cols || LENSDB_COLS);
     renderDbView(); loadKari();
